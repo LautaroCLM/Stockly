@@ -3,6 +3,8 @@ import { Plus, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { CASH_FIELD_CLASS } from '@/features/caja/components/CashModalShell';
 import type { Product } from '@/features/inventario/types';
+import { ProductSearchBox } from '@/features/inventario/components/ProductSearchBox';
+import { findProductByText } from '../productLookup';
 import { newItem } from '../documentForm';
 import { formatCurrencyInput } from '../formatInput';
 import type { DocType, ItemFormValues } from '../types';
@@ -16,31 +18,39 @@ interface DocumentItemsEditorProps {
   onChange: (items: ItemFormValues[]) => void;
 }
 
-const LIST_ID = 'document-product-options';
+const SEARCH_CLASS = `${CASH_FIELD_CLASS} !pl-9`;
 
-/** Líneas del documento: se elige un producto del inventario o se escribe una descripción libre. */
+/**
+ * Líneas del documento: se busca un producto del inventario por nombre, SKU o código de barras
+ * (igual que en Inventario: sugerencias al escribir, o Enter con el lector de códigos) o se escribe una descripción libre.
+ */
 export const DocumentItemsEditor: React.FC<DocumentItemsEditorProps> = ({ type, items, products, showPrices, disabled, onChange }) => {
   const active = products.filter((p) => p.isActive !== false);
 
   const update = (key: string, patch: Partial<ItemFormValues>) =>
     onChange(items.map((item) => (item.key === key ? { ...item, ...patch } : item)));
 
-  // Si el texto coincide con un producto, se enlaza y se sugiere su precio
+  const link = (item: ItemFormValues, match: Product) =>
+    update(item.key, {
+      description: match.name, productId: match.id,
+      unitPrice: showPrices && item.unitPrice === '' ? formatCurrencyInput(match.salePrice) : item.unitPrice,
+    });
+
+  // Escribir el nombre exacto enlaza el producto; el SKU o el código se enlazan al elegirlos o con Enter,
+  // para no pisar lo que se está tecleando ("A1" mientras se escribe "A10").
   const changeDescription = (item: ItemFormValues, text: string) => {
     const match = active.find((p) => p.name.toLowerCase() === text.trim().toLowerCase());
-    if (match) {
-      update(item.key, {
-        description: match.name, productId: match.id,
-        unitPrice: showPrices && item.unitPrice === '' ? formatCurrencyInput(match.salePrice) : item.unitPrice,
-      });
-    } else {
-      update(item.key, { description: text, productId: '' });
-    }
+    if (match) link(item, match);
+    else update(item.key, { description: text, productId: '' });
+  };
+
+  const resolve = (item: ItemFormValues, text: string) => {
+    const match = findProductByText(active, text);
+    if (match) link(item, match);
   };
 
   return (
     <div className="space-y-2">
-      <datalist id={LIST_ID}>{active.map((p) => <option key={p.id} value={p.name} />)}</datalist>
       <div className="flex items-center justify-between">
         <span className="font-semibold text-text-secondary">Ítems <span className="text-danger">*</span></span>
         <Button type="button" variant="secondary" size="sm" disabled={disabled || items.length >= 200}
@@ -54,9 +64,10 @@ export const DocumentItemsEditor: React.FC<DocumentItemsEditorProps> = ({ type, 
           <div key={item.key} className="p-2.5 rounded-xl bg-surface-2/40 border border-border space-y-2">
             <div className="grid grid-cols-12 gap-2 items-end">
               <div className="col-span-12 sm:col-span-6">
-                <input aria-label={`Descripción del ítem ${index + 1}`} list={LIST_ID} value={item.description} disabled={disabled}
-                  maxLength={200} placeholder="Producto del inventario o descripción libre"
-                  onChange={(e) => changeDescription(item, e.target.value)} className={CASH_FIELD_CLASS} />
+                <ProductSearchBox value={item.description} products={active} ariaLabel={`Descripción del ítem ${index + 1}`}
+                  placeholder="Nombre, SKU o código de barras, o una descripción libre" inputClassName={SEARCH_CLASS}
+                  onChange={(text) => !disabled && changeDescription(item, text.slice(0, 200))}
+                  onPick={(text) => !disabled && resolve(item, text)} onSubmit={() => !disabled && resolve(item, item.description)} />
               </div>
               <div className={showPrices ? 'col-span-4 sm:col-span-2' : 'col-span-10 sm:col-span-5'}>
                 <input aria-label={`Cantidad del ítem ${index + 1}`} inputMode="decimal" value={item.quantity} disabled={disabled}
