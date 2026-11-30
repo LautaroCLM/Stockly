@@ -1,7 +1,7 @@
 import React from 'react';
 import { Info } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/Card';
-import { formatCurrency } from '@/lib/formatters';
+import { formatCurrency, formatPercentValue } from '@/lib/formatters';
 import { toHundredths } from '@/lib/decimal';
 import { paymentMethodLabel } from '@/features/inventario/paymentMethods';
 
@@ -28,7 +28,7 @@ export const PaymentsBreakdown: React.FC<{ paymentsByMethod: Record<string, numb
                   <div className="flex justify-between gap-3">
                     <span className="text-text-secondary">{paymentMethodLabel(method)}</span>
                     <span className="tabular-nums text-text-primary">
-                      {formatCurrency(amount)} <span className="text-text-muted">({share.toFixed(0)}%)</span>
+                      {formatCurrency(amount)} <span className="text-text-muted">({formatPercentValue(share, 0)})</span>
                     </span>
                   </div>
                   <div className="h-1.5 rounded-full bg-surface-3 overflow-hidden">

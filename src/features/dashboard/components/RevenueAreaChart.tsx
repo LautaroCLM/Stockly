@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { RevenuePoint } from '@/types';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
-import { formatCurrency } from '@/lib/formatters';
+import { formatCurrency, formatCurrencyCompact } from '@/lib/formatters';
 import { fromHundredths, toHundredths } from '@/lib/decimal';
 import {
   AreaChart,
@@ -23,8 +23,7 @@ interface RevenueAreaChartProps {
   showCost?: boolean;
 }
 
-const formatAxisAmount = (value: number) =>
-  Math.abs(value) >= 1000 ? `$${(value / 1000).toFixed(0)}k` : `$${value.toFixed(0)}`;
+const formatAxisAmount = formatCurrencyCompact;
 
 export const RevenueAreaChart: React.FC<RevenueAreaChartProps> = ({ data, showCost = false }) => {
   const [period, setPeriod] = useState<'7D' | '14D' | '30D'>('14D');

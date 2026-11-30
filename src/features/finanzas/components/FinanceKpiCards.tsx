@@ -1,6 +1,6 @@
 import React from 'react';
 import { Card, CardContent } from '@/components/ui/Card';
-import { formatCurrency, formatPercent } from '@/lib/formatters';
+import { formatCurrency, formatPercent, formatPercentValue } from '@/lib/formatters';
 import { averageTicket, deltaPercent, grossMarginPercent, grossProfit, operatingResult } from '../financeMath';
 import type { FinancialSummary } from '../types';
 
@@ -54,7 +54,7 @@ export const FinanceKpiCards: React.FC<FinanceKpiCardsProps> = ({ current, previ
       <Kpi label="Costo de la mercadería vendida" value={formatCurrency(current.cogsTotal)}
         detail="Costo que tenía cada producto al momento de venderse" />
       <Kpi label="Ganancia bruta" value={formatCurrency(profit)} tone={profit >= 0 ? 'text-emerald-400' : 'text-danger'}
-        detail={<>{margin !== null ? `Margen ${margin.toFixed(1)}% sobre lo vendido` : 'Sin ventas en el período'}{previous && <><br /><Delta current={profit} previous={grossProfit(previous)} /></>}</>} />
+        detail={<>{margin !== null ? `Margen ${formatPercentValue(margin)} sobre lo vendido` : 'Sin ventas en el período'}{previous && <><br /><Delta current={profit} previous={grossProfit(previous)} /></>}</>} />
       <Kpi label="Gastos" value={formatCurrency(current.expensesTotal)}
         detail={<>{plural(current.expensesCount, 'gasto', 'gastos')}{previous && <><br /><Delta current={current.expensesTotal} previous={previous.expensesTotal} goodWhenUp={false} /></>}</>} />
       <Kpi label="Resultado después de gastos" value={formatCurrency(result)} tone={result >= 0 ? 'text-emerald-400' : 'text-danger'}

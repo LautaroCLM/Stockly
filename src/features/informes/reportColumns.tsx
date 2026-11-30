@@ -1,4 +1,4 @@
-import { formatCurrency, formatDateShort, formatNumber } from '@/lib/formatters';
+import { formatCurrency, formatDateShort, formatNumber, formatPercentValue } from '@/lib/formatters';
 import { fromHundredths, toHundredths } from '@/lib/decimal';
 import { EXPENSE_CATEGORY_LABELS } from '@/features/gastos/types';
 import type { ExpenseCategory } from '@/features/gastos/types';
@@ -17,7 +17,7 @@ export const lineProfit = (row: ProductSalesRow): number => fromHundredths(toHun
 export const lineMargin = (row: ProductSalesRow): number | null =>
   toHundredths(row.revenue) === 0 ? null : (toHundredths(lineProfit(row)) / toHundredths(row.revenue)) * 100;
 
-const marginText = (m: number | null) => (m === null ? '-' : `${m.toFixed(1)}%`);
+const marginText = (m: number | null) => (m === null ? '-' : formatPercentValue(m));
 
 export const SALES_COLUMNS: ReportColumn<SalesDayRow>[] = [
   { key: 'date', header: 'Fecha', render: (r) => formatDateShort(r.date), csv: (r) => r.date },
@@ -69,7 +69,7 @@ export const inventoryTotals = (rows: InventoryRow[]): Record<string, string> =>
 });
 
 export const expenseColumns = (totalCents: number): ReportColumn<ExpenseCategoryRow>[] => {
-  const share = (r: ExpenseCategoryRow) => (totalCents === 0 ? '0%' : `${((toHundredths(r.total) / totalCents) * 100).toFixed(1)}%`);
+  const share = (r: ExpenseCategoryRow) => (totalCents === 0 ? '0%' : formatPercentValue((toHundredths(r.total) / totalCents) * 100));
   return [
     { key: 'category', header: 'Categoría', render: (r) => categoryLabel(r.category), csv: (r) => categoryLabel(r.category) },
     { key: 'count', header: 'Gastos', align: 'right', render: (r) => r.count, csv: (r) => String(r.count) },

@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/Button';
 import { Switch } from '@/components/ui/Switch';
 import { CASH_FIELD_CLASS } from '@/features/caja/components/CashModalShell';
 import { parseHundredths, fromHundredths } from '@/lib/decimal';
+import { formatCurrencyInput } from '@/features/documentos/formatInput';
 import { saveCombo } from '../api/foodWriteApi';
 import type { FoodActions } from '../hooks/useFoodActions';
 import type { FoodCatalog, FoodCombo, FoodComboItem } from '../types';
@@ -21,7 +22,7 @@ interface Props {
 /** Combo: nombre, precio propio y los productos del inventario que descuenta al venderse. */
 export const ComboForm: React.FC<Props> = ({ companyId, catalog, actions, combo, onClose }) => {
   const [name, setName] = useState(combo?.name ?? '');
-  const [price, setPrice] = useState(combo ? String(combo.price) : '');
+  const [price, setPrice] = useState(combo ? formatCurrencyInput(combo.price) : '');
   const [inKitchen, setInKitchen] = useState(combo?.inKitchen ?? false);
   const [isActive, setIsActive] = useState(combo?.isActive ?? true);
   const [items, setItems] = useState<FoodComboItem[]>(combo?.items ?? []);

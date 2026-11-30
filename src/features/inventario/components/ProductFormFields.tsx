@@ -1,6 +1,6 @@
 import React from 'react';
 import { AlertTriangle } from 'lucide-react';
-import { formatCurrency } from '@/lib/formatters';
+import { formatCurrency, formatPercentValue } from '@/lib/formatters';
 import { VAT_RATES, formatVatRate } from '@/features/facturacion/vat';
 import { marginSummary, type ProductFormValues } from '../productForm';
 
@@ -159,7 +159,7 @@ export const MarginBox: React.FC<{ costPrice: string; salePrice: string }> = ({ 
       <div className="flex items-center justify-between text-xs">
         <span className="text-text-muted">Margen sobre precio de venta:</span>
         <span className={`font-bold tabular-nums ${marginClass}`}>
-          {margin !== null ? `${margin.toFixed(1)}%` : grossProfit === null ? 'No disponible (sin costo asignado)' : 'No calculable (Precio $0)'}
+          {margin !== null ? formatPercentValue(margin) : grossProfit === null ? 'No disponible (sin costo asignado)' : 'No calculable (Precio $0)'}
         </span>
       </div>
       {isNegativeMargin && (

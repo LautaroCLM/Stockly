@@ -15,9 +15,29 @@ export function formatNumber(value: number): string {
   return new Intl.NumberFormat('es-AR').format(value);
 }
 
+/** Porcentaje con coma decimal: 12,5%. El -0,0 se muestra como 0,0. */
+export function formatPercentValue(value: number, digits = 1): string {
+  const factor = 10 ** digits;
+  const rounded = Math.round(value * factor) / factor;
+  const number = new Intl.NumberFormat('es-AR', { minimumFractionDigits: digits, maximumFractionDigits: digits })
+    .format(rounded === 0 ? 0 : rounded); // evita el "-0,0"
+  return `${number}%`;
+}
+
+/** Variación con signo: +12,5% / -3,0%. */
 export function formatPercent(value: number): string {
-  const sign = value > 0 ? '+' : '';
-  return `${sign}${value.toFixed(1)}%`;
+  const text = formatPercentValue(value);
+  return value > 0 && !text.startsWith('-') && text !== '0,0%' ? `+${text}` : text;
+}
+
+/** Monto abreviado para ejes de gráficos: $ 500, $ 1,5 mil, $ 2 M (igual en todos los navegadores). */
+export function formatCurrencyCompact(amount: number): string {
+  const abs = Math.abs(amount);
+  const short = (n: number) => new Intl.NumberFormat('es-AR', { maximumFractionDigits: 1 }).format(n);
+  const sign = amount < 0 ? '-' : '';
+  if (abs >= 1_000_000) return `${sign}$ ${short(abs / 1_000_000)} M`;
+  if (abs >= 1_000) return `${sign}$ ${short(abs / 1_000)} mil`;
+  return `${sign}$ ${short(abs)}`;
 }
 
 const DATE_ONLY = /^(\d{4})-(\d{2})-(\d{2})$/;

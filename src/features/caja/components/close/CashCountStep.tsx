@@ -47,7 +47,7 @@ export const CashCountStep: React.FC<CashCountStepProps> = (p) => (
                   onChange={(e) => p.onCountChange(value, e.target.value)}
                   className={`${CASH_FIELD_CLASS} !h-8 !w-14 shrink-0 text-center ${isInvalid ? '!border-danger' : ''}`} />
                 <span className="flex-1 min-w-0 truncate text-right text-[11px] text-text-muted tabular-nums">
-                  {qty > 0 && !isInvalid ? `$ ${formatNumber(qty * value)}` : ''}
+                  {qty > 0 && !isInvalid ? formatCurrency(qty * value) : ''}
                 </span>
               </label>
             );

@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/Button';
 import { Switch } from '@/components/ui/Switch';
 import { CASH_FIELD_CLASS } from '@/features/caja/components/CashModalShell';
 import { fromHundredths, parseHundredths } from '@/lib/decimal';
+import { formatCurrencyInput } from '@/features/documentos/formatInput';
 import { createFoodProduct, setKitchenProduct, updateFoodProduct } from '../api/foodWriteApi';
 import type { FoodActions } from '../hooks/useFoodActions';
 import type { FoodCatalog, FoodProduct } from '../types';
@@ -17,7 +18,7 @@ interface Props {
 /** Fila de una promo de cocina: nombre y precio editables, cocina y activa. */
 const PromoRow: React.FC<{ promo: FoodProduct; companyId: string; inKitchen: boolean; actions: FoodActions }> = ({ promo, companyId, inKitchen, actions }) => {
   const [name, setName] = useState(promo.name);
-  const [price, setPrice] = useState(String(promo.price));
+  const [price, setPrice] = useState(formatCurrencyInput(promo.price));
   const cents = parseHundredths(price);
   const dirty = name.trim() !== promo.name || (cents !== null && fromHundredths(cents) !== promo.price);
   return (
