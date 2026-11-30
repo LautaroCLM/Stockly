@@ -83,7 +83,7 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       {/* Middle: búsqueda de productos */}
-      <div className="hidden md:flex items-center flex-1 max-w-md mx-4">
+      <div className="hidden md:flex items-center flex-1 min-w-0 max-w-md mx-4">
         <HeaderSearch onOpen={onOpenSearch} />
       </div>
 
@@ -119,7 +119,7 @@ export const Header: React.FC<HeaderProps> = ({
               </AnimatePresence>
             </div>
             {cartItemsCount > 0 && (
-              <AnimatedCurrency value={cartTotal} className="tabular-nums font-bold text-text-primary hidden sm:inline" />
+              <AnimatedCurrency value={cartTotal} className="tabular-nums font-bold text-text-primary hidden xl:inline" />
             )}
           </button>
         )}

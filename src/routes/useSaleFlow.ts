@@ -7,6 +7,7 @@ import { useOpenCartShortcut } from '@/features/inventario/hooks/useOpenCartShor
 import { useSaleNotice } from '@/features/ventas/hooks/useSaleNotice';
 import { useSalePricing } from '@/features/listas/hooks/useSalePricing';
 import { useSellers } from '@/features/comisiones/hooks/useSellers';
+import { useCheckoutInvoicing } from '@/features/facturacion/hooks/useCheckoutInvoicing';
 
 interface SaleFlowOptions {
   companyId: string;
@@ -18,10 +19,13 @@ interface SaleFlowOptions {
   canCancelSales: boolean;
   /** El Master Admin puede cambiar la lista de precios de una venta. */
   isAdmin: boolean;
+  /** Permiso de facturación (casilla "Facturar" del cobro). */
+  canInvoice: boolean;
 }
 
 /** Venta en mostrador: carrito abierto/cerrado, cobro, comprobante, aviso con Deshacer y atajo F4. */
-export function useSaleFlow({ companyId, cart, products, customers, reloadProducts, canCancelSales, isAdmin }: SaleFlowOptions) {
+export function useSaleFlow({ companyId, cart, products, customers, reloadProducts, canCancelSales, isAdmin, canInvoice }: SaleFlowOptions) {
+  const invoicing = useCheckoutInvoicing(companyId, canInvoice);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [receiptSale, setReceiptSale] = useState<Sale | null>(null);
 
@@ -32,9 +36,11 @@ export function useSaleFlow({ companyId, cart, products, customers, reloadProduc
   const notifySale = useSaleNotice({ companyId, canCancel: canCancelSales, onUndone: closeReceiptAndReload });
   const showReceipt = useCallback((sale: Sale | null) => {
     setIsCartOpen(false);
-    setReceiptSale(sale);
+    // Con "Facturar" marcado se abre la factura (que se emite sola) en lugar del ticket
+    if (sale && invoicing.takeSale(sale)) setReceiptSale(null);
+    else setReceiptSale(sale);
     if (sale) notifySale(sale);
-  }, [notifySale]);
+  }, [notifySale, invoicing]);
 
   const checkout = useCheckout({ companyId, cart, products, customers, reloadProducts, onSaleCompleted: showReceipt });
   const pricing = useSalePricing({
@@ -52,5 +58,5 @@ export function useSaleFlow({ companyId, cart, products, customers, reloadProduc
     [cart.items]
   );
 
-  return { isCartOpen, openCart, closeCart, receiptSale, setReceiptSale, checkout, pricing, sellers, getItemQuantityInCart };
+  return { isCartOpen, openCart, closeCart, receiptSale, setReceiptSale, checkout, pricing, sellers, invoicing, getItemQuantityInCart };
 }

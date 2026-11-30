@@ -4,6 +4,8 @@ import type { StockLotsState } from '@/features/vencimientos/hooks/useStockLots'
 import { WarehousesPage } from '@/features/depositos/components/WarehousesPage';
 import type { WarehousesState } from '@/features/depositos/hooks/useWarehouses';
 import { InventarioPage } from './InventarioPage';
+import { ProductRowExtrasProvider } from './components/ProductRowExtras';
+import { useInventoryExtras } from './useInventoryExtras';
 
 type Tab = 'productos' | 'vencimientos' | 'depositos';
 
@@ -35,7 +37,24 @@ const TAB_CLASS = (active: boolean) =>
 /** Inventario: catálogo de productos, vencimientos por lote y depósitos. */
 export const InventarioScreen: React.FC<Props> = ({ expiry, depositos, ...inventory }) => {
   const [tab, setTab] = useState<Tab>('productos');
-  if (!expiry && !depositos) return <InventarioPage {...inventory} />;
+  const view = useInventoryExtras(inventory.company.id, inventory.products, expiry?.lotsState, depositos?.warehouses);
+  const catalog = (
+    <ProductRowExtrasProvider value={view.extras}>
+      {view.isMulti && (
+        <div className="max-w-7xl mx-auto mb-3 flex items-center gap-2 text-xs text-text-secondary">
+          <label htmlFor="inventory-warehouse">Ver stock de</label>
+          <select id="inventory-warehouse" value={view.viewed?.id ?? ''} onChange={(e) => view.setViewWarehouseId(e.target.value || null)}
+            className="h-8 px-2 bg-surface-2 border border-border rounded-lg text-text-primary focus:outline-none focus:border-primary cursor-pointer">
+            <option value="">Todos los depósitos (total)</option>
+            {view.options.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}
+          </select>
+          {view.viewed && <span className="text-text-muted">Solo productos con stock en {view.viewed.name}.</span>}
+        </div>
+      )}
+      <InventarioPage {...inventory} products={view.visibleProducts} />
+    </ProductRowExtrasProvider>
+  );
+  if (!expiry && !depositos) return catalog;
 
   const attention = expiry ? expiry.lotsState.summary.expiredLots + expiry.lotsState.summary.soonLots : 0;
   const tabs: { key: Tab; label: string }[] = [
@@ -66,7 +85,7 @@ export const InventarioScreen: React.FC<Props> = ({ expiry, depositos, ...invent
             canTransfer={depositos.canTransfer} isMasterAdmin={depositos.isMasterAdmin} onStockChanged={depositos.onStockChanged} />
         </div>
       ) : (
-        <InventarioPage {...inventory} />
+        catalog
       )}
     </div>
   );

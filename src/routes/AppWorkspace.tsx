@@ -29,7 +29,9 @@ import { useWorkspaceNavigation } from './useWorkspaceNavigation';
 import { useStockLots } from '@/features/vencimientos/hooks/useStockLots';
 import { useWarehouses } from '@/features/depositos/hooks/useWarehouses';
 import { WarehouseSwitcher } from '@/features/depositos/components/WarehouseSwitcher';
+import { CurrentWarehouseProvider } from '@/features/depositos/currentWarehouse';
 import { CashReminder } from '@/features/caja/components/CashReminder';
+import { CheckoutInvoiceDialog } from '@/features/facturacion/components/CheckoutInvoice';
 import { WorkspaceCommandPalette } from '@/features/busqueda/components/WorkspaceCommandPalette';
 import { setErrorContext } from '@/lib/monitoring/errorReporting';
 
@@ -86,6 +88,7 @@ export const AppWorkspace: React.FC<AppWorkspaceProps> = ({
     reloadProducts: catalog.reloadProducts,
     canCancelSales: atLeast(effectiveLevel(isMasterAdmin, permissions.levels, 'anular_ventas'), 'operate'),
     isAdmin: isMasterAdmin,
+    canInvoice: atLeast(effectiveLevel(isMasterAdmin, permissions.levels, 'facturacion'), 'operate'),
   });
   const { checkout, receiptSale, setReceiptSale, getItemQuantityInCart } = sale;
 
@@ -117,8 +120,13 @@ export const AppWorkspace: React.FC<AppWorkspaceProps> = ({
     if (!isRouteVisible(activeRoute, isMasterAdmin, permissions.levels)) navigation.goHome();
   }, [activeRoute, isMasterAdmin, permissions.levels]);
 
+  const currentWarehouse = useMemo(() => ({
+    id: warehouses.current?.id ?? null,
+    name: warehouses.isMulti ? warehouses.current?.name ?? null : null,
+  }), [warehouses.current, warehouses.isMulti]);
+
   return (
-    <>
+    <CurrentWarehouseProvider value={currentWarehouse}>
       <AppShell
         sections={nav.visible}
         activeRoute={activeRoute}
@@ -207,10 +215,12 @@ export const AppWorkspace: React.FC<AppWorkspaceProps> = ({
         customers={customers.customers}
         pricing={sale.pricing}
         sellers={sale.sellers}
+        invoicing={sale.invoicing}
         onClose={() => checkout.setIsCheckoutOpen(false)}
         onConfirmSale={checkout.confirmSale}
       />
 
+      <CheckoutInvoiceDialog company={activeCompany} customers={customers.customers} invoicing={sale.invoicing} />
       <CashReminder companyId={companyId} notices={notices} onOpenCash={() => setActiveRoute('caja')} />
       <WorkspaceCommandPalette isOpen={searchOpen} setOpen={setSearchOpen} sections={nav.visible} products={catalog.products}
         customers={customers.customers} onNavigate={setActiveRoute} onSearchIn={navigation.searchIn} onOpenCart={sale.openCart}
@@ -223,6 +233,6 @@ export const AppWorkspace: React.FC<AppWorkspaceProps> = ({
         customerPhone={customers.customers.find((c) => c.id === receiptSale?.customerId)?.phone}
         onClose={() => setReceiptSale(null)}
       />
-    </>
+    </CurrentWarehouseProvider>
   );
 };

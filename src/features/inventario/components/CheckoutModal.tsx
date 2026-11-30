@@ -1,6 +1,8 @@
 import { CheckoutSeller } from '@/features/comisiones/components/CheckoutSeller';
 import type { SellersState } from '@/features/comisiones/hooks/useSellers';
 import type { SaleSellerArgs } from '@/features/comisiones/types';
+import { CheckoutInvoiceToggle } from '@/features/facturacion/components/CheckoutInvoice';
+import type { CheckoutInvoicing } from '@/features/facturacion/hooks/useCheckoutInvoicing';
 import React, { useState, useEffect } from 'react';
 import { AlertCircle, Banknote, CheckCircle2, X } from 'lucide-react';
 import type { Customer } from '@/features/clientes/types';
@@ -30,12 +32,14 @@ interface CheckoutModalProps {
   pricing?: SalePricing;
   /** Vendedor de la venta (comisiones). */
   sellers?: SellersState;
+  /** Casilla "Facturar" (factura electrónica al confirmar). */
+  invoicing?: CheckoutInvoicing;
 }
 
 const MODE_BUTTON = 'py-2 text-xs font-semibold rounded-lg transition-all';
 
 /** Cobro de la venta: cliente, medio de pago (único o dividido) y confirmación. */
-const CheckoutModalBody: React.FC<CheckoutModalProps> = ({ isOpen, total, customers = [], onClose, onConfirmSale, pricing, sellers }) => {
+const CheckoutModalBody: React.FC<CheckoutModalProps> = ({ isOpen, total, customers = [], onClose, onConfirmSale, pricing, sellers, invoicing }) => {
   const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(null);
   const [clientName, setClientName] = useState('Consumidor Final');
   const [paymentMode, setPaymentMode] = useState<'single' | 'split'>('single');
@@ -147,6 +151,7 @@ const CheckoutModalBody: React.FC<CheckoutModalProps> = ({ isOpen, total, custom
         />
         {pricing && <CheckoutPriceList pricing={pricing} disabled={isSubmitting} />}
         {sellers && <CheckoutSeller sellers={sellers} disabled={isSubmitting} />}
+        {invoicing && <CheckoutInvoiceToggle invoicing={invoicing} disabled={isSubmitting} />}
 
         <div className="space-y-2">
           <span className="text-xs font-semibold text-text-secondary">Modalidad de Pago:</span>

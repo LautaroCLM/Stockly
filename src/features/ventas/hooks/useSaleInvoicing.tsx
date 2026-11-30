@@ -15,7 +15,7 @@ type OpenDocument =
   | null;
 
 /** Factura electrónica en el historial de ventas: botones por venta y diálogo para emitir o ver comprobantes. */
-export function useSaleInvoicing(company: Company, sales: Sale[], canInvoice: boolean) {
+export function useSaleInvoicing(company: Company, sales: Sale[], canInvoice: boolean, phoneOf: (customerId: string | null | undefined) => string | null = () => null) {
   const saleIds = useMemo(() => sales.map((s) => s.id), [sales]);
   const refreshKey = useMemo(() => sales.map((s) => `${s.status}:${s.returnedAmount ?? 0}`).join(','), [sales]);
   const invoices = useSaleInvoices(company.id, saleIds, canInvoice, refreshKey);
@@ -43,7 +43,8 @@ export function useSaleInvoicing(company: Company, sales: Sale[], canInvoice: bo
     <AnimatePresence>
       {open && (
         <InvoiceDialog key={key} company={company} saleNumber={open.sale.saleNumber} invoiceId={open.invoiceId}
-          prepare={prepare} onClose={() => setOpen(null)} onChanged={() => void invoices.reload()} />
+          prepare={prepare} onClose={() => setOpen(null)} onChanged={() => void invoices.reload()}
+          customerPhone={phoneOf(open.sale.customerId)} />
       )}
     </AnimatePresence>
   );

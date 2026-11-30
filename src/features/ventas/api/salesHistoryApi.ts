@@ -47,12 +47,15 @@ export async function fetchSalesPage(
   companyId: string,
   filters: SalesFilters,
   offset: number,
-  limit: number = SALES_PAGE_SIZE
+  limit: number = SALES_PAGE_SIZE,
+  /** Solo ventas de estos clientes (módulo Municipio). */
+  onlyCustomerIds?: readonly string[]
 ): Promise<SalesPage> {
   let query = supabase
     .from('sales')
     .select(SALE_COLUMNS, { count: 'exact' })
     .eq('company_id', companyId);
+  if (onlyCustomerIds) query = query.in('customer_id', onlyCustomerIds.length > 0 ? [...onlyCustomerIds] : ['00000000-0000-0000-0000-000000000000']);
 
   const search = buildSearchOrFilter(filters.search, ['sale_number', 'notes'], {
     column: 'customer_id',

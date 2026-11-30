@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from 'react';
-import QRCode from 'qrcode';
+import React from 'react';
 import type { Company } from '@/types';
 import { formatCurrency, formatDateShort, formatNumber } from '@/lib/formatters';
 import { TAX_CONDITION_LABELS, type DocumentSettings } from '@/features/documentos/types';
@@ -7,6 +6,7 @@ import type { ArcaSettings } from '../types';
 import type { InvoiceDetail } from '../invoiceTypes';
 import { arcaQrUrl, displayUnitPrice, formatInvoiceNumber, receiverDocLabel } from '../invoiceFormat';
 import { CUSTOMER_VAT_CONDITION_LABELS, formatVatRate, toCustomerVatCondition, toVatRate } from '../vat';
+import { useArcaQr } from '../hooks/useArcaQr';
 
 const DIVIDER = 'border-b border-dashed border-black';
 const Row: React.FC<{ label: string; value: string }> = ({ label, value }) => (
@@ -23,16 +23,7 @@ interface Props {
 
 /** Factura o nota de crédito en rollo de 80 mm: emisor, receptor, ítems, IVA, CAE y QR de ARCA. */
 export const InvoiceTicket: React.FC<Props> = ({ invoice, company, settings, arca, logo }) => {
-  const [qr, setQr] = useState<string | null>(null);
-  const qrUrl = arcaQrUrl(invoice, company.cuit);
-  useEffect(() => {
-    if (!qrUrl) return setQr(null);
-    let alive = true;
-    QRCode.toDataURL(qrUrl, { margin: 1, width: 180, errorCorrectionLevel: 'M' })
-      .then((url) => alive && setQr(url))
-      .catch(() => alive && setQr(null));
-    return () => { alive = false; };
-  }, [qrUrl]);
+  const qr = useArcaQr(arcaQrUrl(invoice, company.cuit));
 
   const doc = receiverDocLabel(invoice.receiverDocType, invoice.receiverDocNumber);
   const condition = CUSTOMER_VAT_CONDITION_LABELS[toCustomerVatCondition(invoice.receiverVatCondition)];

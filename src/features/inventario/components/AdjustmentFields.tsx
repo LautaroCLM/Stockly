@@ -118,17 +118,18 @@ export const QuantityFields: React.FC<{
   );
 };
 
-export const AdjustmentPreviewBox: React.FC<{ product: Product; isPhysicalCount: boolean; preview: AdjustmentPreview }> = ({
-  product,
-  isPhysicalCount,
-  preview,
-}) => {
+export const AdjustmentPreviewBox: React.FC<{
+  product: Product; isPhysicalCount: boolean; preview: AdjustmentPreview;
+  /** Stock sobre el que se calcula (el del depósito de esta PC si hay varios). */
+  baseStock: number;
+  warehouseName: string | null;
+}> = ({ product, isPhysicalCount, preview, baseStock, warehouseName }) => {
   const { direction, deltaQuantity, projectedStock } = preview;
   return (
     <div className="bg-surface-2/60 border border-border rounded-xl p-3.5 space-y-1.5 text-xs">
       <div className="flex items-center justify-between text-text-muted">
-        <span>Stock actual en base:</span>
-        <span className="font-mono tabular-nums">{product.stock} {product.unit}</span>
+        <span>{warehouseName ? `Stock actual en ${warehouseName}:` : 'Stock actual en base:'}</span>
+        <span className="font-mono tabular-nums">{baseStock} {product.unit}</span>
       </div>
       <div className="flex items-center justify-between text-text-muted">
         <span>{isPhysicalCount ? 'Variación estimada:' : 'Variación calculada:'}</span>

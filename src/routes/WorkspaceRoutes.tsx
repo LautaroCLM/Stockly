@@ -154,7 +154,7 @@ export const WorkspaceRoutes: React.FC<WorkspaceRoutesProps> = (props) => {
     case 'cobros-pagos':
       return <CobrosPagosPage company={company} {...access('cobros_pagos')} customers={customers.customers} />;
     case 'municipio':
-      return <CobrosPagosPage company={company} {...access('cobros_pagos')} customers={customers.customers} onlyMunicipalities />;
+      return <CobrosPagosPage company={company} {...access('cobros_pagos')} customers={customers.customers} onlyMunicipalities onViewReceipt={props.onViewReceipt} />;
     case 'informes':
       return <InformesPage company={company} canView={access('informes').canView} />;
     case 'maquinas':

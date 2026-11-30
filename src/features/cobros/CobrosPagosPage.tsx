@@ -15,6 +15,8 @@ import type { AccountBalance } from './types';
 import { BalancesTable } from './components/BalancesTable';
 import { CollectionModal } from './components/CollectionModal';
 import { StatementModal } from './components/StatementModal';
+import { MunicipalitySales } from './components/MunicipalitySales';
+import type { Sale } from '@/features/inventario/types';
 
 interface CobrosPagosPageProps {
   company: Company;
@@ -24,12 +26,14 @@ interface CobrosPagosPageProps {
   customers: Customer[];
   /** Módulo Municipio: solo la cuenta de los clientes marcados como municipio. */
   onlyMunicipalities?: boolean;
+  /** Ver el ticket de una venta (lista de ventas del módulo Municipio). */
+  onViewReceipt?: (sale: Sale) => void;
 }
 
 const KINDS: AccountKind[] = ['customer', 'supplier'];
 
 /** Cobros y Pagos: cuenta corriente de clientes (lo que nos deben) y de proveedores (lo que debemos). */
-export const CobrosPagosPage: React.FC<CobrosPagosPageProps> = ({ company, canView, canOperate, customers, onlyMunicipalities = false }) => {
+export const CobrosPagosPage: React.FC<CobrosPagosPageProps> = ({ company, canView, canOperate, customers, onlyMunicipalities = false, onViewReceipt }) => {
   const [kindChoice, setKind] = useState<AccountKind>('customer');
   const kind: AccountKind = onlyMunicipalities ? 'customer' : kindChoice;
   const labels = ACCOUNT_LABELS[kind];
@@ -128,6 +132,8 @@ export const CobrosPagosPage: React.FC<CobrosPagosPageProps> = ({ company, canVi
         <BalancesTable kind={kind} balances={accounts.balances} onSettle={canOperate ? setSettling : undefined} onOpenStatement={setStatementOf}
           onRemind={kind === 'customer' ? remind : undefined} />
       )}
+
+      {onlyMunicipalities && <MunicipalitySales companyId={company.id} customerIds={[...municipalityIds]} onViewReceipt={onViewReceipt} />}
 
       <AnimatePresence>
         {settlingLive && <CollectionModal kind={kind} party={settlingLive} onClose={() => setSettling(null)} onSubmit={accounts.register} />}

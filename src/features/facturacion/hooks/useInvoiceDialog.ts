@@ -10,7 +10,9 @@ export type InvoiceStep = 'loading' | 'ready' | 'sending' | 'failed';
  * `existingId` abre un comprobante ya creado; si es null se llama a `prepare`.
  */
 export function useInvoiceDialog(
-  companyId: string, existingId: string | null, prepare: () => Promise<InvoiceValueResult<string>>, onChanged: () => void
+  companyId: string, existingId: string | null, prepare: () => Promise<InvoiceValueResult<string>>, onChanged: () => void,
+  /** Pedir el CAE apenas está preparada (casilla "Facturar" del cobro). */
+  autoEmit = false
 ) {
   const [invoice, setInvoice] = useState<InvoiceDetail | null>(null);
   const [step, setStep] = useState<InvoiceStep>('loading');
@@ -53,6 +55,15 @@ export function useInvoiceDialog(
     await load(invoice.id);
     onChanged();
   }, [companyId, invoice, load, onChanged]);
+
+  // "Facturar" en el cobro: apenas la factura queda lista (y pendiente), se pide el CAE una sola vez
+  const [autoTried, setAutoTried] = useState(false);
+  useEffect(() => {
+    if (autoEmit && !autoTried && step === 'ready' && invoice?.status === 'pending' && !invoice.arcaMessage) {
+      setAutoTried(true);
+      void emit();
+    }
+  }, [autoEmit, autoTried, step, invoice, emit]);
 
   return { invoice, step, message, emit };
 }

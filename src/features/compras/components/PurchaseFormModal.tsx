@@ -10,6 +10,7 @@ import type { CreatePurchaseInput, PurchaseActionResult, PurchaseDraftItem } fro
 import { draftTotal, newDraftItem, validatePurchaseDraft, withLot, withQuantity, withUnitCost } from '../purchaseDraft';
 import { PurchaseDraftTable } from './PurchaseDraftTable';
 import { ProductAdder, PurchaseHeaderFields } from './PurchaseFormFields';
+import { CurrentWarehouseNote } from '@/features/depositos/currentWarehouse';
 import { AnimatePresence, m } from 'motion/react';
 import { modalPanelVariants, overlayVariants } from '@/lib/motion';
 
@@ -128,6 +129,7 @@ const PurchaseFormModalBody: React.FC<PurchaseFormModalProps> = ({ isOpen, onClo
             <div>
               <h2 className="text-sm sm:text-base font-bold text-text-primary">Registrar Compra a Proveedor</h2>
               <p className="text-[11px] text-text-muted">Ingreso formal de stock con costos congelados</p>
+              <CurrentWarehouseNote label="Entra al depósito" />
             </div>
           </div>
           <button type="button" onClick={onClose} disabled={isSubmitting} aria-label="Cerrar"

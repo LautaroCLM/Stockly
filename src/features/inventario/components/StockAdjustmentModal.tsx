@@ -7,6 +7,8 @@ import type { Product, StockAdjustmentData, StockAdjustmentResult, StockMovement
 import { REASONS_REQUIRING_NOTES, previewAdjustment, validateAdjustmentForm } from '../adjustmentMath';
 import { ADJUSTMENT_REASONS, AdjustmentPreviewBox, QuantityFields, ReasonPicker } from './AdjustmentFields';
 import { ModalFrame } from '@/components/motion/ModalFrame';
+import { CurrentWarehouseNote, useCurrentWarehouse } from '@/features/depositos/currentWarehouse';
+import { useProductRowExtras } from './ProductRowExtras';
 import { AnimatePresence } from 'motion/react';
 
 interface StockAdjustmentModalProps {
@@ -32,6 +34,10 @@ const StockAdjustmentModalBody: React.FC<StockAdjustmentModalProps> = ({ isOpen,
   const [isSubmitting, setIsSubmitting] = useState(false);
   // Una clave por intención de ajuste: reintentar tras un corte no duplica el movimiento
   const idempotencyKeyRef = useRef<string>(crypto.randomUUID());
+  // Con varios depósitos, el ajuste y el conteo se hacen sobre el stock del depósito de esta PC
+  const pcStock = useProductRowExtras().pcStockOf(product?.id ?? '');
+  const warehouseName = useCurrentWarehouse().name;
+  const baseStock = pcStock ?? product?.stock ?? 0;
 
   useEffect(() => {
     if (!isOpen || !product) return;
@@ -43,8 +49,9 @@ const StockAdjustmentModalBody: React.FC<StockAdjustmentModalProps> = ({ isOpen,
     setReason('physical_count');
     setDirection('increase');
     setQuantityInput('1');
-    setPhysicalCountInput(product.stock.toString());
+    setPhysicalCountInput(baseStock.toString());
     idempotencyKeyRef.current = crypto.randomUUID();
+    // El stock base se toma al abrir; si cambia mientras se cuenta, la base recalcula la diferencia al guardar
   }, [isOpen, product]);
 
   useEffect(() => {
@@ -58,7 +65,7 @@ const StockAdjustmentModalBody: React.FC<StockAdjustmentModalProps> = ({ isOpen,
   if (!isOpen || !product) return null;
 
   const isPhysicalCount = reason === 'physical_count';
-  const preview = previewAdjustment(product.stock, reason, direction, isPhysicalCount ? physicalCountInput : quantityInput);
+  const preview = previewAdjustment(baseStock, reason, direction, isPhysicalCount ? physicalCountInput : quantityInput);
 
   // Si el usuario cambia algo tras un resultado incierto, es una intención nueva: nueva clave
   const editing = <T,>(setter: (value: T) => void) => (value: T) => {
@@ -122,6 +129,7 @@ const StockAdjustmentModalBody: React.FC<StockAdjustmentModalProps> = ({ isOpen,
             <span className="text-xs text-text-muted">
               {product.name} • <span className="font-mono text-text-secondary">{product.sku}</span>
             </span>
+            <CurrentWarehouseNote label="En el depósito" className="block mt-0.5" />
           </div>
         </div>
         <button onClick={onClose} disabled={isSubmitting} aria-label="Cerrar"
@@ -152,7 +160,7 @@ const StockAdjustmentModalBody: React.FC<StockAdjustmentModalProps> = ({ isOpen,
         <QuantityFields product={product} isPhysicalCount={isPhysicalCount} disabled={isSubmitting}
           value={isPhysicalCount ? physicalCountInput : quantityInput}
           onChange={editing(isPhysicalCount ? setPhysicalCountInput : setQuantityInput)} />
-        <AdjustmentPreviewBox product={product} isPhysicalCount={isPhysicalCount} preview={preview} />
+        <AdjustmentPreviewBox product={product} isPhysicalCount={isPhysicalCount} preview={preview} baseStock={baseStock} warehouseName={warehouseName} />
 
         <div className="space-y-1">
           <label className="text-xs font-semibold text-text-secondary">

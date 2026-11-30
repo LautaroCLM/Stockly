@@ -4,6 +4,7 @@ import { StockBadge } from './StockBadge';
 import { formatCurrency } from '@/lib/formatters';
 import { CartIndicator, ProductRowActions } from './ProductRowActions';
 import { isMinusKey, isPlusKey } from '../saleShortcuts';
+import { NextExpiry, WarehouseStock } from './ProductRowExtras';
 
 interface ProductTableRowProps {
   product: Product;
@@ -99,6 +100,7 @@ export const ProductTableRow: React.FC<ProductTableRowProps> = ({
           <span className="text-[11px] text-text-muted">
             {product.category}
           </span>
+          <NextExpiry productId={product.id} />
         </div>
       </td>
 
@@ -112,6 +114,7 @@ export const ProductTableRow: React.FC<ProductTableRowProps> = ({
       {/* Stock Level */}
       <td className="py-2.5 px-3 text-right">
         <StockBadge product={product} />
+        <WarehouseStock productId={product.id} unit={product.unit} />
       </td>
 
       {/* Cart Indicator */}

@@ -56,7 +56,7 @@ export const VentasPage: React.FC<VentasPageProps> = ({
   // Paginación y búsqueda se resuelven en el servidor (ver useSalesHistory)
   const { sales, total, hasMore, isLoading, isLoadingMore, error, setSearch, loadMore, reload } =
     useSalesHistory(company.id, customers);
-  const invoicing = useSaleInvoicing(company, sales, canInvoice);
+  const invoicing = useSaleInvoicing(company, sales, canInvoice, (id) => customers.find((c) => c.id === id)?.phone ?? null);
   const seller = useSaleSellerEdit(company.id, canEditSeller, reload);
 
   // El texto se envía al servidor recién cuando el usuario deja de escribir

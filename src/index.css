@@ -174,14 +174,22 @@
 /* ---------------------------------------------------------------------------
    Ventanas con formulario: los botones quedan fijos abajo mientras el formulario se desplaza.
    Se usa dentro de un <form> con padding p-6 (los márgenes negativos lo dejan a ras del borde).
+   El "bottom" negativo compensa ese padding: sin él, la barra quedaba 24 px arriba del borde y el
+   contenido se veía pasar por debajo de los botones. El margen de abajo va con prioridad porque los
+   formularios usan space-y-*, que lo pisaba y dejaba una franja vacía al final.
    --------------------------------------------------------------------------- */
 @layer components {
   .modal-sticky-footer {
-    @apply sticky bottom-0 z-10 -mx-6 -mb-6 mt-4 border-t border-border bg-surface px-6 py-4;
+    @apply sticky -bottom-6 z-10 -mx-6 mt-4 border-t border-border bg-surface px-6 py-4;
+    margin-bottom: -1.5rem !important;
   }
   /* Igual, para formularios con padding p-4 sm:p-5 */
   .modal-sticky-footer-compact {
-    @apply sticky bottom-0 z-10 -mx-4 -mb-4 mt-3 border-t border-border bg-surface px-4 py-3 sm:-mx-5 sm:-mb-5 sm:px-5;
+    @apply sticky -bottom-4 z-10 -mx-4 mt-3 border-t border-border bg-surface px-4 py-3 sm:-bottom-5 sm:-mx-5 sm:px-5;
+    margin-bottom: -1rem !important;
+  }
+  @media (min-width: 640px) {
+    .modal-sticky-footer-compact { margin-bottom: -1.25rem !important; }
   }
 }
 
