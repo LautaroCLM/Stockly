@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { EmptyGuide } from '@/components/shared/EmptyGuide';
 import { Company } from '@/types';
 import { Card, CardContent } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
@@ -153,22 +154,8 @@ export const ProveedoresPage: React.FC<ProveedoresPageProps> = ({
               <p className="text-xs">Cargando proveedores...</p>
             </div>
           ) : filteredSuppliers.length === 0 ? (
-            <div className="py-16 text-center text-text-muted space-y-3">
-              <Truck size={36} className="mx-auto text-text-muted/40" />
-              <p className="text-sm font-medium text-text-secondary">
-                {error && suppliers.length === 0
-                  ? 'No se pudieron cargar los proveedores.'
-                  : searchQuery
-                    ? 'No se encontraron proveedores que coincidan con la búsqueda.'
-                    : 'No hay proveedores registrados en esta empresa.'}
-              </p>
-              {isMasterAdmin && !searchQuery && !error && (
-                <Button variant="primary" size="sm" onClick={handleOpenCreate}>
-                  <Plus size={14} className="mr-1" />
-                  <span>Crear Primer Proveedor</span>
-                </Button>
-              )}
-            </div>
+            <EmptyGuide guide="proveedores" isDatasetEmpty={suppliers.length === 0} error={suppliers.length === 0 ? error : null}
+              canCreate={isMasterAdmin} onPrimary={handleOpenCreate} onClearFilters={() => setSearchQuery('')} />
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">

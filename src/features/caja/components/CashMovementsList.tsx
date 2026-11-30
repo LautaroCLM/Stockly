@@ -1,4 +1,5 @@
 import React from 'react';
+import { EmptyGuide } from '@/components/shared/EmptyGuide';
 import { Card, CardContent } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { formatCurrency, formatDateTime } from '@/lib/formatters';
@@ -10,7 +11,7 @@ export const CashMovementsList: React.FC<{ movements: CashMovement[] }> = ({ mov
     <CardContent className="p-5 text-xs">
       <h2 className="text-sm font-semibold text-text-primary mb-3">Ingresos y retiros del turno</h2>
       {movements.length === 0 ? (
-        <p className="text-text-muted">Todavía no hay ingresos ni retiros manuales en este turno.</p>
+        <EmptyGuide guide="caja-movimientos" compact />
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left">

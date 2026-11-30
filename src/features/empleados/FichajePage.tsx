@@ -53,7 +53,7 @@ export const FichajePage: React.FC<FichajePageProps> = ({ company }) => {
           today={clock.roster.today}
           onClockIn={clock.clockIn}
           onClockOut={clock.clockOut}
-          emptyMessage="Todavía no hay empleados cargados. Pedile al administrador que los agregue."
+          emptyGuide="fichaje"
         />
       )}
     </div>

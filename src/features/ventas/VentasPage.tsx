@@ -17,6 +17,7 @@ import { ReturnReceiptModal } from './components/ReturnReceiptModal';
 import { useReturnReceipts } from './hooks/useReturnReceipts';
 import { useToast } from '@/components/feedback/ToastProvider';
 import { useSaleInvoicing } from './hooks/useSaleInvoicing';
+import { EmptyGuide } from '@/components/shared/EmptyGuide';
 import { useSaleSellerEdit } from '@/features/comisiones/hooks/useSaleSellerEdit';
 
 interface VentasPageProps {
@@ -153,10 +154,9 @@ export const VentasPage: React.FC<VentasPageProps> = ({
                   </tr>
                 ) : sales.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="py-12 text-center text-text-muted">
-                      {error
-                        ? 'No se pudieron cargar las ventas. Usá Reintentar en el aviso de arriba.'
-                        : 'No se registraron ventas coincidentes para esta empresa.'}
+                    <td colSpan={7} className="py-4">
+                      <EmptyGuide guide="ventas" isDatasetEmpty={!searchQuery.trim()} error={error} onRetry={reload}
+                        onClearFilters={() => setSearchQuery('')} compact />
                     </td>
                   </tr>
                 ) : (

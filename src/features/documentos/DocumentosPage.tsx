@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { EmptyGuide } from '@/components/shared/EmptyGuide';
 import { AnimatePresence } from 'motion/react';
 import { AlertTriangle, FilePlus2, FileText, Loader2, Search, Settings2, ShieldAlert } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
@@ -117,9 +118,8 @@ export const DocumentosPage: React.FC<DocumentosPageProps> = ({ company, canView
       {list === null ? (
         !data.error && <p className="py-12 text-center text-xs text-text-muted"><Loader2 size={16} className="inline animate-spin mr-2 text-primary" />Cargando documentos...</p>
       ) : list.length === 0 ? (
-        <p className="py-12 text-center text-xs text-text-muted">
-          {hasFilters ? 'No hay documentos con esos filtros.' : canOperate ? 'Todavía no emitiste documentos. Elegí un tipo arriba para crear el primero.' : 'Todavía no hay documentos emitidos.'}
-        </p>
+        <EmptyGuide guide="documentos" isDatasetEmpty={!hasFilters} canCreate={canOperate}
+          onClearFilters={() => setFilters({ type: 'all', query: '', includeVoided: false })} />
       ) : (
         <DocumentsTable documents={list} onOpen={(doc) => openPreview(doc.id)} />
       )}

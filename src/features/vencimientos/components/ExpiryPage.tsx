@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
+import { EmptyGuide } from '@/components/shared/EmptyGuide';
 import { AnimatePresence } from 'motion/react';
-import { CalendarClock, Loader2, Search } from 'lucide-react';
+import { Loader2, Search } from 'lucide-react';
 import { lotStatus } from '../lotStatus';
 import { useLotActions } from '../hooks/useLotActions';
 import type { StockLotsState } from '../hooks/useStockLots';
@@ -75,11 +76,7 @@ export const ExpiryPage: React.FC<Props> = ({ companyId, lotsState, canOperate, 
       {!isLoaded ? (
         <p className="py-10 text-center text-xs text-text-muted"><Loader2 size={14} className="inline animate-spin mr-2" />Cargando vencimientos...</p>
       ) : shown.length === 0 ? (
-        <div className="py-12 text-center text-xs text-text-muted space-y-1">
-          <CalendarClock size={28} className="mx-auto" />
-          <p>{lots.length === 0 ? 'Todavía no hay productos con vencimiento y stock.' : 'No hay lotes en este filtro.'}</p>
-          {lots.length === 0 && <p>Editá un producto, marcá "Controla vencimiento" y cargá la fecha en cada compra.</p>}
-        </div>
+        <EmptyGuide guide="vencimientos" isDatasetEmpty={lots.length === 0} onClearFilters={() => { setFilter('all'); setQuery(''); }} />
       ) : (
         <LotsTable lots={shown} warningDays={warningDays} canOperate={canOperate} onAction={(lot, action) => setActive({ lot, action })} />
       )}

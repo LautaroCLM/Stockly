@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Boxes, CornerDownLeft, Search, type LucideIcon } from 'lucide-react';
+import { Boxes, CornerDownLeft, Keyboard, Search, type LucideIcon } from 'lucide-react';
 import { ModalFrame } from '@/components/motion/ModalFrame';
 import { NAV_ICONS } from '@/components/layout/navIcons';
 import { buildCommandGroups, type CommandItem, type CommandSources } from '../commandResults';
@@ -10,7 +10,7 @@ interface Props {
   onClose: () => void;
 }
 
-const EXTRA_ICONS: Record<string, LucideIcon> = { Boxes };
+const EXTRA_ICONS: Record<string, LucideIcon> = { Boxes, Keyboard };
 
 /** Paleta Ctrl+K: buscar productos, clientes, ventas y pantallas, y acciones rápidas. Todo con el teclado. */
 export const CommandPalette: React.FC<Props> = ({ sources, onSelect, onClose }) => {

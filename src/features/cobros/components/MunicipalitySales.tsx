@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { EmptyGuide } from '@/components/shared/EmptyGuide';
 import { Eye, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
@@ -54,7 +55,7 @@ export const MunicipalitySales: React.FC<Props> = ({ companyId, customerIds, onV
       {sales === null ? (
         !error && <p className="py-6 text-center text-xs text-text-muted"><Loader2 size={14} className="inline animate-spin mr-2" />Cargando ventas...</p>
       ) : sales.length === 0 ? (
-        <p className="py-6 text-center text-xs text-text-muted">Todavía no hay ventas a municipios.</p>
+        <EmptyGuide guide="municipio-ventas" compact />
       ) : (
         <div className="overflow-x-auto border border-border rounded-xl bg-surface">
           <table className="w-full text-xs min-w-[560px]">

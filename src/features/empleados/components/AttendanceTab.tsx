@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { EmptyGuide } from '@/components/shared/EmptyGuide';
 import { AnimatePresence } from 'motion/react';
 import { AlertTriangle, Ban, Loader2, Pencil, Plus } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
@@ -79,7 +80,7 @@ export const AttendanceTab: React.FC<AttendanceTabProps> = ({ companyId, employe
 
           <h2 className="text-sm font-semibold text-text-primary pt-2">Entradas y salidas</h2>
           {att.records.length === 0 ? (
-            <p className="py-8 text-center text-xs text-text-muted">No hay registros en este período.</p>
+            <EmptyGuide guide="asistencia" compact />
           ) : (
             <Card className="border-border bg-surface divide-y divide-border/60">
               {att.records.map((r) => (

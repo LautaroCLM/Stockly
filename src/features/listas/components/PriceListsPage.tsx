@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
+import { EmptyGuide } from '@/components/shared/EmptyGuide';
 import { AnimatePresence } from 'motion/react';
-import { Pencil, Plus, Tags } from 'lucide-react';
+import { Pencil, Plus } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import type { Company } from '@/types';
 import type { Product } from '@/features/inventario/types';
@@ -48,11 +49,7 @@ export const PriceListsPage: React.FC<Props> = ({ company, canOperate, products 
       </div>
       {error && <p role="alert" className="text-xs text-danger">{error}</p>}
       {isLoaded && lists.length === 0 ? (
-        <div className="py-12 text-center text-xs text-text-muted space-y-1">
-          <Tags size={28} className="mx-auto text-text-muted" />
-          <p>Todavía no hay listas de precios.</p>
-          {canOperate && <p>Creá una, por ejemplo "Mayorista" con -15 %.</p>}
-        </div>
+        <EmptyGuide guide="listas" canCreate={canOperate} onPrimary={() => setEditing('new')} />
       ) : (
         <div className="grid gap-4 lg:grid-cols-[260px_minmax(0,1fr)]">
           <div className="space-y-2" role="tablist" aria-label="Listas de precios">

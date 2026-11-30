@@ -13,7 +13,7 @@ interface ReportPanelProps<T> {
   totals?: Record<string, string>;
   rowKey: (row: T) => string;
   filename: string;
-  emptyText: string;
+  emptyText: React.ReactNode;
   onReload: () => void;
   /** Exportación a Excel (.xlsx), para los informes que la ofrecen. */
   onExportExcel?: () => void;
@@ -45,7 +45,7 @@ export function ReportPanel<T>({ rows, isLoading, error, columns, totals, rowKey
           </p>
         )
       ) : rows.length === 0 ? (
-        <p className="py-12 text-center text-xs text-text-muted">{emptyText}</p>
+        <div className="py-12 text-center text-xs text-text-muted">{emptyText}</div>
       ) : (
         <>
           <div className="flex items-center justify-between text-xs text-text-muted">

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { EmptyGuide } from '@/components/shared/EmptyGuide';
 import { AnimatePresence } from 'motion/react';
 import { FileSpreadsheet, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
@@ -61,7 +62,7 @@ export const CommissionsTab: React.FC<Props> = ({ companyId, employees, canOpera
       {report.summaries === null ? (
         !report.error && <p className="py-10 text-center text-xs text-text-muted"><Loader2 size={14} className="inline animate-spin mr-2" />Calculando comisiones...</p>
       ) : report.summaries.length === 0 ? (
-        <p className="py-10 text-center text-xs text-text-muted">No hay ventas con vendedor en este período. El vendedor se elige al cobrar.</p>
+        <EmptyGuide guide="comisiones" compact />
       ) : (
         <CommissionsTable summaries={report.summaries} canPay={canOperate} onPay={setPaying} />
       )}

@@ -1,4 +1,5 @@
 import React from 'react';
+import { EmptyGuide } from '@/components/shared/EmptyGuide';
 import { FlaskConical } from 'lucide-react';
 import { useToast } from '@/components/feedback/ToastProvider';
 import { downloadSpreadsheet } from '@/features/inventario/excel/excelIO';
@@ -40,7 +41,7 @@ export const VatBookPanel: React.FC<Props> = ({ report, filename }) => {
       <ReportPanel rows={report.rows} isLoading={report.isLoading} error={report.error} columns={VAT_BOOK_COLUMNS}
         totals={vatBookTotals(rows)} rowKey={(r) => r.invoiceId} filename={`${filename}.csv`}
         onReload={() => void report.reload()} onExportExcel={() => void exportExcel()}
-        emptyText="No hay comprobantes autorizados por ARCA en este período." />
+        emptyText={<EmptyGuide guide="libro-iva" compact />} />
     </div>
   );
 };

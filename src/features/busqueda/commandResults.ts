@@ -8,7 +8,7 @@ export type CommandTarget =
   | { kind: 'sale'; query: string }
   | { kind: 'action'; action: CommandAction };
 
-export type CommandAction = 'open-cart';
+export type CommandAction = 'open-cart' | 'show-shortcuts';
 
 export interface CommandItem {
   id: string;

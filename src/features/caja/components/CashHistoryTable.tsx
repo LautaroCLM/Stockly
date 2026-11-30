@@ -1,4 +1,5 @@
 import React from 'react';
+import { EmptyGuide } from '@/components/shared/EmptyGuide';
 import { AlertTriangle, Loader2 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
@@ -34,7 +35,7 @@ export const CashHistoryTable: React.FC<{ companyId: string }> = ({ companyId })
             Cargando historial de cajas...
           </p>
         ) : sessions.length === 0 ? (
-          !error && <p className="py-6 text-center text-text-muted">Todavía no se cerró ninguna caja.</p>
+          !error && <EmptyGuide guide="caja-cierres" compact />
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left">

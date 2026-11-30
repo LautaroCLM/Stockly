@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { EmptyGuide } from '@/components/shared/EmptyGuide';
 import { AnimatePresence } from 'motion/react';
 import { AlertTriangle, Loader2, Plus, ReceiptText, RotateCcw, ShieldAlert } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
@@ -103,9 +104,8 @@ export const GastosPage: React.FC<GastosPageProps> = ({ company, canView, canOpe
         </p>
       ) : exp.expenses.length === 0 ? (
         !exp.error && (
-          <p className="py-12 text-center text-xs text-text-muted">
-            {hasFilters ? 'No hay gastos con estos filtros.' : 'Todavía no registraste gastos. Usá "Registrar gasto" para cargar el primero.'}
-          </p>
+          <EmptyGuide guide="gastos" isDatasetEmpty={!hasFilters} canCreate={canOperate} onPrimary={() => setIsFormOpen(true)}
+            onClearFilters={() => exp.setFilters({ category: 'all', showVoided: false, machineId: 'all' })} />
         )
       ) : (
         <>

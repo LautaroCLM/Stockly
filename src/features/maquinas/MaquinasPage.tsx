@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { EmptyGuide } from '@/components/shared/EmptyGuide';
 import { AnimatePresence } from 'motion/react';
 import { AlertTriangle, Droplets, Loader2, Plus, RotateCcw, ShieldAlert, Tractor } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
@@ -26,12 +27,10 @@ const TEXTS = {
   all: {
     title: 'Máquinas', icon: Tractor, newLabel: 'Nueva máquina', spent: 'Gastado en máquinas en el período',
     hint: 'Para asociar un gasto a una máquina, elegila al registrarlo en Gastos.',
-    empty: 'Todavía no cargaste máquinas. Usá "Nueva máquina" para agregar la primera.',
   },
   atmosferico: {
     title: 'Atmosférico', icon: Droplets, newLabel: 'Nuevo atmosférico', spent: 'Gastado en atmosféricos en el período',
     hint: 'Los camiones atmosféricos (en Máquinas, tipo Atmosférico). Para cargarles un gasto, elegilos al registrarlo en Gastos.',
-    empty: 'Todavía no hay camiones atmosféricos. Usá "Nuevo atmosférico" o cargá una máquina de tipo Atmosférico.',
   },
 };
 
@@ -115,9 +114,12 @@ export const MaquinasPage: React.FC<MaquinasPageProps> = ({ company, canView, ca
           </p>
         )
       ) : visible.length === 0 ? (
-        <p className="py-12 text-center text-xs text-text-muted">
-          {ofType.length === 0 ? texts.empty : 'No hay máquinas operativas. Activá "Mostrar inactivas" para ver el resto.'}
-        </p>
+        ofType.length === 0 ? (
+          <EmptyGuide guide={onlyType === 'atmosferico' ? 'atmosferico' : 'maquinas'} canCreate={canOperate}
+            onPrimary={() => setEditing(onlyType ? { ...EMPTY_MACHINE, type: onlyType } : null)} />
+        ) : (
+          <p className="py-12 text-center text-xs text-text-muted">No hay máquinas operativas. Activá "Mostrar inactivas" para ver el resto.</p>
+        )
       ) : (
         <MachinesTable machines={visible} costs={costById} onEdit={(m: Machine) => setEditing(machineToInput(m))} canEdit={canOperate} />
       )}

@@ -31,6 +31,8 @@ import { useWarehouses } from '@/features/depositos/hooks/useWarehouses';
 import { WarehouseSwitcher } from '@/features/depositos/components/WarehouseSwitcher';
 import { CurrentWarehouseProvider } from '@/features/depositos/currentWarehouse';
 import { CashReminder } from '@/features/caja/components/CashReminder';
+import { GoToProvider } from '@/components/shared/GoToContext';
+import { ShortcutsHelpModal } from '@/features/busqueda/components/ShortcutsHelpModal';
 import { CheckoutInvoiceDialog } from '@/features/facturacion/components/CheckoutInvoice';
 import { WorkspaceCommandPalette } from '@/features/busqueda/components/WorkspaceCommandPalette';
 import { setErrorContext } from '@/lib/monitoring/errorReporting';
@@ -77,6 +79,7 @@ export const AppWorkspace: React.FC<AppWorkspaceProps> = ({
   const settings = useCompanySettings(companyId);
   const warehouses = useWarehouses(companyId);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
   // Cada error se informa con el usuario (solo su id), la empresa y la pantalla
   useEffect(() => setErrorContext({ userId: user.id, companyId, route: activeRoute }), [user.id, companyId, activeRoute]);
 
@@ -127,6 +130,7 @@ export const AppWorkspace: React.FC<AppWorkspaceProps> = ({
 
   return (
     <CurrentWarehouseProvider value={currentWarehouse}>
+      <GoToProvider onNavigate={setActiveRoute} permitted={nav.permitted}>
       <AppShell
         sections={nav.visible}
         activeRoute={activeRoute}
@@ -220,10 +224,11 @@ export const AppWorkspace: React.FC<AppWorkspaceProps> = ({
         onConfirmSale={checkout.confirmSale}
       />
 
+      <ShortcutsHelpModal isOpen={helpOpen} setOpen={setHelpOpen} />
       <CheckoutInvoiceDialog company={activeCompany} customers={customers.customers} invoicing={sale.invoicing} />
       <CashReminder companyId={companyId} notices={notices} onOpenCash={() => setActiveRoute('caja')} />
       <WorkspaceCommandPalette isOpen={searchOpen} setOpen={setSearchOpen} sections={nav.visible} products={catalog.products}
-        customers={customers.customers} onNavigate={setActiveRoute} onSearchIn={navigation.searchIn} onOpenCart={sale.openCart}
+        customers={customers.customers} onNavigate={setActiveRoute} onSearchIn={navigation.searchIn} onOpenCart={sale.openCart} onShowShortcuts={() => setHelpOpen(true)}
         onAddToCart={(product) => { cart.addItem(product, 1); cartFeedback(); }} />
 
       <ReceiptModal
@@ -233,6 +238,7 @@ export const AppWorkspace: React.FC<AppWorkspaceProps> = ({
         customerPhone={customers.customers.find((c) => c.id === receiptSale?.customerId)?.phone}
         onClose={() => setReceiptSale(null)}
       />
+      </GoToProvider>
     </CurrentWarehouseProvider>
   );
 };

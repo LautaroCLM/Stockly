@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { EmptyGuide } from '@/components/shared/EmptyGuide';
 import { AnimatePresence } from 'motion/react';
 import { AlertTriangle, CheckCircle2, Loader2, Percent, ShieldAlert } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
@@ -170,7 +171,7 @@ export const PreciosPage: React.FC<PreciosPageProps> = ({ company, canView, canO
         {history.batches === null ? (
           !history.error && <p className="py-6 text-center text-xs text-text-muted"><Loader2 size={16} className="inline animate-spin mr-2 text-primary" />Cargando historial...</p>
         ) : history.batches.length === 0 ? (
-          <p className="py-6 text-center text-xs text-text-muted">Todavía no se hicieron cambios de precios.</p>
+          <EmptyGuide guide="precios-historial" compact />
         ) : (
           <PriceHistory batches={history.batches} canOperate={canOperate} onRevert={history.revert}
             onResult={(message, kind) => { setNotice({ kind, message }); if (kind === 'ok') onPricesChanged(); void preview.reload(); }}

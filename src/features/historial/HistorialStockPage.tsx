@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { EmptyGuide } from '@/components/shared/EmptyGuide';
 import type { Product } from '../inventario/types';
 import { useMovementsHistory } from './hooks/useMovementsHistory';
 import type { Company } from '@/types';
@@ -157,10 +158,10 @@ export const HistorialStockPage: React.FC<HistorialStockPageProps> = ({
                   </tr>
                 ) : movements.length === 0 ? (
                   <tr>
-                    <td colSpan={8} className="py-12 text-center text-text-muted">
-                      {error
-                        ? 'No se pudieron cargar los movimientos. Usá Reintentar en el aviso de arriba.'
-                        : 'No se encontraron movimientos registrados con los filtros seleccionados.'}
+                    <td colSpan={8} className="py-4">
+                      <EmptyGuide guide="movimientos" isDatasetEmpty={filters.direction === 'all' && filters.reason === 'all' && !filters.search.trim()}
+                        error={error} onRetry={onReload} compact
+                        onClearFilters={() => { setSearchQuery(''); setFilters((prev) => ({ ...prev, direction: 'all', reason: 'all', search: '' })); }} />
                     </td>
                   </tr>
                 ) : (

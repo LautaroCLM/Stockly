@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Loader2, Plus, ShoppingCart } from 'lucide-react';
+import { EmptyGuide } from '@/components/shared/EmptyGuide';
+import { Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { CancelDocumentModal } from '@/components/shared/CancelDocumentModal';
 import { formatCurrency } from '@/lib/formatters';
@@ -111,31 +112,10 @@ export const ComprasPage: React.FC<ComprasPageProps> = ({
           <span className="text-xs">Cargando compras a proveedores...</span>
         </div>
       ) : error && purchases.length === 0 ? (
-        <div className="p-6 text-center border border-danger/20 rounded-2xl bg-danger/5 space-y-3">
-          <p className="text-xs text-danger font-medium">{error}</p>
-          <Button variant="secondary" size="sm" onClick={() => onReload()}>
-            Reintentar
-          </Button>
-        </div>
+        <EmptyGuide guide="compras" error={error} onRetry={() => onReload()} className="border border-danger/20 rounded-2xl bg-danger/5" />
       ) : purchases.length === 0 ? (
-        <div className="py-16 text-center border border-dashed border-border rounded-2xl bg-surface/40 space-y-3">
-          <ShoppingCart size={32} className="mx-auto text-text-muted opacity-50" />
-          <div className="space-y-1">
-            <p className="text-sm font-semibold text-text-primary">
-              {searchQuery ? 'No se encontraron compras' : 'Sin compras registradas'}
-            </p>
-            <p className="text-xs text-text-muted">
-              {searchQuery
-                ? 'Pruebe con otro término de búsqueda.'
-                : 'Registre la primera compra para ingresar stock formal a su inventario.'}
-            </p>
-          </div>
-          {!searchQuery && canOperate && (
-            <Button variant="primary" size="sm" onClick={() => setIsFormOpen(true)}>
-              <Plus size={14} className="mr-1.5" /> Registrar Primera Compra
-            </Button>
-          )}
-        </div>
+        <EmptyGuide guide="compras" isDatasetEmpty={!searchQuery} canCreate={canOperate} onPrimary={() => setIsFormOpen(true)}
+          onClearFilters={() => setSearchQuery('')} className="border border-dashed border-border rounded-2xl bg-surface/40" />
       ) : (
         <PurchasesTable
           purchases={purchases}

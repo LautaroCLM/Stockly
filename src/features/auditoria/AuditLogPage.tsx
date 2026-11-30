@@ -1,4 +1,5 @@
 import React from 'react';
+import { EmptyGuide } from '@/components/shared/EmptyGuide';
 import { AlertTriangle, Loader2, RotateCcw, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
@@ -110,8 +111,11 @@ export const AuditLogPage: React.FC<AuditLogPageProps> = ({ company, isMasterAdm
                 </tr>
               ) : entries.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="py-12 text-center text-xs text-text-muted">
-                    {!error && 'No hay registros con estos filtros.'}
+                  <td colSpan={5} className="py-4">
+                    {!error && (
+                      <EmptyGuide guide="auditoria" isDatasetEmpty={filters.tableName === 'all' && filters.action === 'all'} compact
+                        onClearFilters={() => setFilters({ tableName: 'all', action: 'all' })} />
+                    )}
                   </td>
                 </tr>
               ) : (

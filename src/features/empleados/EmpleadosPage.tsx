@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { EmptyGuide } from '@/components/shared/EmptyGuide';
 import { AnimatePresence } from 'motion/react';
 import { AlertTriangle, Loader2, Plus, RotateCcw, ShieldAlert, UserCheck } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
@@ -88,10 +89,11 @@ export const EmpleadosPage: React.FC<EmpleadosPageProps> = ({ company, canView, 
       {staff.employees === null ? (
         !staff.error && <p className="py-12 text-center text-xs text-text-muted"><Loader2 size={16} className="inline animate-spin mr-2 text-primary" />Cargando personal...</p>
       ) : tab === 'today' ? (
-        <TodayTab employees={employees} schedules={staff.schedules} today={staff.today} onClockIn={staff.clockIn} onClockOut={staff.clockOut} />
+        <TodayTab employees={employees} schedules={staff.schedules} today={staff.today} onClockIn={staff.clockIn} onClockOut={staff.clockOut}
+          onCreateEmployee={canOperate ? () => { setTab('staff'); setEditing(null); } : undefined} />
       ) : tab === 'staff' ? (
         employees.length === 0 ? (
-          <p className="py-12 text-center text-xs text-text-muted">Todavía no cargaste empleados. Usá "Nuevo empleado" para agregar el primero.</p>
+          <EmptyGuide guide="empleados" canCreate={canOperate} onPrimary={() => setEditing(null)} />
         ) : (
           <StaffTab employees={employees} schedules={staff.schedules} onEdit={(e) => setEditing(employeeToInput(e))} onSchedule={setScheduling} canEdit={canOperate} />
         )

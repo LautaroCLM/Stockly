@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { EmptyGuide } from '@/components/shared/EmptyGuide';
 import { Loader2, LogIn, LogOut } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
@@ -15,11 +16,14 @@ interface TodayTabProps {
   onClockIn: (employeeId: string) => Promise<HrActionResult>;
   onClockOut: (employeeId: string) => Promise<HrActionResult>;
   /** Texto cuando no hay empleados activos. */
-  emptyMessage?: string;
+  /** Qué guía mostrar si no hay empleados (Fichaje usa una sin botón de alta). */
+  emptyGuide?: 'empleados' | 'fichaje';
+  /** Alta de empleado (solo quien puede cargar personal). */
+  onCreateEmployee?: () => void;
 }
 
 /** Fichaje del día: quién está adentro, quién salió y quién todavía no llegó. */
-export const TodayTab: React.FC<TodayTabProps> = ({ employees, schedules, today, onClockIn, onClockOut, emptyMessage }) => {
+export const TodayTab: React.FC<TodayTabProps> = ({ employees, schedules, today, onClockIn, onClockOut, emptyGuide = 'empleados', onCreateEmployee }) => {
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState<{ message: string; uncertain?: boolean } | null>(null);
   const weekday = isoWeekday(new Date());
@@ -34,7 +38,7 @@ export const TodayTab: React.FC<TodayTabProps> = ({ employees, schedules, today,
   };
 
   if (active.length === 0) {
-    return <p className="py-12 text-center text-xs text-text-muted">{emptyMessage ?? 'No hay empleados activos. Cargalos en la pestaña "Personal".'}</p>;
+    return <EmptyGuide guide={emptyGuide} canCreate={Boolean(onCreateEmployee)} onPrimary={onCreateEmployee} />;
   }
 
   return (

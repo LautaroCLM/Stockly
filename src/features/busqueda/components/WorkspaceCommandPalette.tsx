@@ -17,6 +17,8 @@ interface Props {
   onNavigate: (route: RouteId) => void;
   onSearchIn: (route: SearchableRoute, query: string) => void;
   onOpenCart: () => void;
+  /** Abre la ayuda de atajos de teclado. */
+  onShowShortcuts: () => void;
   onAddToCart: (product: Product) => void;
 }
 
@@ -40,7 +42,10 @@ export const WorkspaceCommandPalette: React.FC<Props> = (props) => {
     routes,
     products,
     customers,
-    actions: [{ action: 'open-cart', label: 'Abrir el carrito', hint: 'F4', icon: 'ShoppingCart' }],
+    actions: [
+      { action: 'open-cart', label: 'Abrir el carrito', hint: 'F4', icon: 'ShoppingCart' },
+      { action: 'show-shortcuts', label: 'Ver atajos de teclado', hint: '?', icon: 'Keyboard' },
+    ],
     canSeeSales: routes.some((r) => r.id === 'ventas'),
   }), [routes, products, customers]);
 
@@ -50,7 +55,7 @@ export const WorkspaceCommandPalette: React.FC<Props> = (props) => {
     if (t.kind === 'route') props.onNavigate(t.route);
     else if (t.kind === 'customer') props.onSearchIn('clientes', t.query);
     else if (t.kind === 'sale') props.onSearchIn('ventas', t.query);
-    else if (t.kind === 'action') props.onOpenCart();
+    else if (t.kind === 'action') (t.action === 'show-shortcuts' ? props.onShowShortcuts : props.onOpenCart)();
     else {
       const product = products.find((p) => p.id === t.productId);
       if (addToCart && product) props.onAddToCart(product);

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { EmptyGuide } from '@/components/shared/EmptyGuide';
 import { AnimatePresence } from 'motion/react';
 import { AlertTriangle, ArrowLeftRight, Landmark, Loader2, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
@@ -120,13 +121,7 @@ export const CobrosPagosPage: React.FC<CobrosPagosPageProps> = ({ company, canVi
         </p>
       ) : accounts.balances.length === 0 ? (
         !accounts.error && (
-          <p className="py-12 text-center text-xs text-text-muted leading-relaxed">
-            {onlyMunicipalities
-              ? municipalityIds.size === 0
-                ? 'Todavía no hay clientes marcados como municipio. Editá el cliente en Clientes y marcá "Es municipio u organismo público".'
-                : 'Los municipios no tienen movimientos en cuenta corriente.'
-              : labels.emptyList}
-          </p>
+          <EmptyGuide guide={onlyMunicipalities ? (municipalityIds.size === 0 ? 'municipio' : 'municipio-cuenta') : kind === 'customer' ? 'cobros-clientes' : 'cobros-proveedores'} />
         )
       ) : (
         <BalancesTable kind={kind} balances={accounts.balances} onSettle={canOperate ? setSettling : undefined} onOpenStatement={setStatementOf}

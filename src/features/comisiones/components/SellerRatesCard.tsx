@@ -44,7 +44,7 @@ export const SellerRatesCard: React.FC<Props> = ({ companyId, employees, canOper
         <h2 className="text-sm font-bold text-text-primary">Porcentaje de cada vendedor</h2>
       </div>
       <p className="text-[11px] text-text-muted">Sobre el total cobrado de sus ventas. Dejalo vacío si no vende a comisión (no aparece para elegir al cobrar).</p>
-      {employees.length === 0 && <p className="text-xs text-text-muted">No hay empleados activos.</p>}
+      {employees.length === 0 && <p className="text-xs text-text-muted">No hay empleados activos. Cargalos en la pestaña "Personal y horarios" y volvé acá para ponerles su porcentaje.</p>}
       <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {employees.map((e) => {
           const value = drafts[e.id] ?? formatPct(e.percent);

@@ -1,4 +1,5 @@
 import React from 'react';
+import { EmptyGuide } from '@/components/shared/EmptyGuide';
 import { Loader2 } from 'lucide-react';
 import { useToast } from '@/components/feedback/ToastProvider';
 import { formatDateTime } from '@/lib/formatters';
@@ -37,7 +38,7 @@ export const WarehousesPage: React.FC<Props> = ({ companyId, warehouses, product
       {!data.stock ? (
         !data.error && <p className="py-8 text-center text-xs text-text-muted"><Loader2 size={14} className="inline animate-spin mr-2" />Cargando stock por depósito...</p>
       ) : active.length < 2 ? (
-        <p className="py-6 text-center text-xs text-text-muted">Con un solo depósito activo, todo el stock está en "{active[0]?.name ?? 'Principal'}". Agregá otro para empezar a transferir.</p>
+        <EmptyGuide guide="depositos" compact />
       ) : (
         <>
           {canTransfer && (
