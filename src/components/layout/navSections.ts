@@ -47,6 +47,12 @@ export const NAV_SECTIONS: NavSection[] = [
         path: '/caja',
         iconName: 'Wallet',
       },
+      {
+        id: 'comidas',
+        label: 'Comidas y Mostrador',
+        path: '/comidas',
+        iconName: 'UtensilsCrossed',
+      },
     ],
   },
   {

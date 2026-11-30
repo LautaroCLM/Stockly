@@ -62,6 +62,7 @@ export async function fetchProducts(
       .from('products')
       .select('id, company_id, sku, barcode, name, description, category_id, supplier_id, unit, selling_price, vat_rate, tracks_expiry, min_stock, current_stock, is_active, created_at, updated_at')
       .eq('company_id', companyId)
+      .eq('food_only', false) // las promos de cocina solo se ven en el módulo Comidas
       .order('name', { ascending: true })
       .order('id', { ascending: true })
       .range(from, to)

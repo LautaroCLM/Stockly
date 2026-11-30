@@ -8,12 +8,12 @@ export type GuideKey =
   | 'inventario' | 'clientes' | 'ventas' | 'caja-cierres' | 'caja-movimientos' | 'compras' | 'proveedores'
   | 'gastos' | 'cobros-clientes' | 'cobros-proveedores' | 'documentos' | 'empleados' | 'fichaje' | 'maquinas'
   | 'atmosferico' | 'comisiones' | 'listas' | 'vencimientos' | 'depositos' | 'municipio' | 'municipio-cuenta' | 'municipio-ventas'
-  | 'precios-historial' | 'libro-iva' | 'auditoria' | 'asistencia' | 'movimientos';
+  | 'precios-historial' | 'libro-iva' | 'auditoria' | 'asistencia' | 'movimientos' | 'comidas';
 
 export type EmptyIconName =
   | 'Boxes' | 'Users' | 'Receipt' | 'Wallet' | 'ShoppingCart' | 'Truck' | 'ReceiptText' | 'ArrowLeftRight' | 'FileText'
   | 'UserCheck' | 'Tractor' | 'Droplets' | 'Percent' | 'Tags' | 'CalendarClock' | 'Warehouse' | 'Landmark' | 'FileBarChart'
-  | 'ScrollText' | 'Clock' | 'History';
+  | 'ScrollText' | 'Clock' | 'History' | 'UtensilsCrossed';
 
 export interface Guide {
   icon: EmptyIconName;
@@ -32,6 +32,7 @@ export interface Guide {
 const ASK_ADMIN = 'Pedile al administrador que lo cargue.';
 
 export const GUIDES: Record<GuideKey, Guide> = {
+  comidas: { icon: 'UtensilsCrossed', title: 'Todavía no armaste tu pantalla de ventas', hint: 'En Configuración creá un grupo (por ejemplo "Parrilla" o "Snacks") y elegí qué productos y promos vende. Después alcanza con tocar los botones para armar el pedido.', primary: 'Armar mi pantalla', noPermission: 'Pedile al administrador que arme los grupos.' },
   inventario: { icon: 'Boxes', title: 'Todavía no hay productos cargados', hint: 'Creá el primer producto de esta empresa para empezar a vender y a controlar el stock.', primary: 'Nuevo producto', noPermission: ASK_ADMIN },
   clientes: { icon: 'Users', title: 'Todavía no hay clientes', hint: 'Cargá tus clientes para asociarlos a las ventas, darles lista de precios y llevar su cuenta corriente.', primary: 'Registrar primer cliente', noPermission: ASK_ADMIN },
   ventas: { icon: 'Receipt', title: 'Todavía no hay ventas', hint: 'Las ventas que cobres en el mostrador van a aparecer acá, con su ticket y su factura.', go: { label: 'Ir a vender', route: 'inventario' } },

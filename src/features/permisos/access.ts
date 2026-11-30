@@ -7,6 +7,7 @@ export const ROUTE_MODULE: Partial<Record<RouteId, ModuleKey>> = {
   caja: 'caja',
   documentos: 'documentos',
   precios: 'precios',
+  comidas: 'comidas',
   proveedores: 'proveedores',
   compras: 'compras',
   'cobros-pagos': 'cobros_pagos',

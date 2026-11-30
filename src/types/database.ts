@@ -705,6 +705,144 @@ isOneToOne: false
       referencedColumns: ["company_id","id"]
     }
                   ]
+                },"food_combo_items": {
+                  Row: {
+                    "combo_id": string,"company_id": string,"product_id": string,"quantity": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "combo_id": string,"company_id": string,"product_id": string,"quantity": number
+                  }
+                  Update: {
+                    "combo_id"?: string,"company_id"?: string,"product_id"?: string,"quantity"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "fk_food_combo_items_combo"
+      columns: ["company_id","combo_id"]
+isOneToOne: false
+      referencedRelation: "food_combos"
+      referencedColumns: ["company_id","id"]
+    },{
+      foreignKeyName: "fk_food_combo_items_product"
+      columns: ["company_id","product_id"]
+isOneToOne: false
+      referencedRelation: "products"
+      referencedColumns: ["company_id","id"]
+    }
+                  ]
+                },"food_combos": {
+                  Row: {
+                    "company_id": string,"created_at": string,"id": string,"in_kitchen": boolean,"is_active": boolean,"name": string,"price": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "company_id": string,"created_at"?: string,"id"?: string,"in_kitchen"?: boolean,"is_active"?: boolean,"name": string,"price": number,"updated_at"?: string
+                  }
+                  Update: {
+                    "company_id"?: string,"created_at"?: string,"id"?: string,"in_kitchen"?: boolean,"is_active"?: boolean,"name"?: string,"price"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "food_combos_company_id_fkey"
+      columns: ["company_id"]
+isOneToOne: false
+      referencedRelation: "companies"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"food_group_buttons": {
+                  Row: {
+                    "combo_id": string | null,"company_id": string,"group_id": string,"id": string,"position": number,"product_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "combo_id"?: string | null,"company_id": string,"group_id": string,"id"?: string,"position"?: number,"product_id"?: string | null
+                  }
+                  Update: {
+                    "combo_id"?: string | null,"company_id"?: string,"group_id"?: string,"id"?: string,"position"?: number,"product_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "fk_food_buttons_combo"
+      columns: ["company_id","combo_id"]
+isOneToOne: false
+      referencedRelation: "food_combos"
+      referencedColumns: ["company_id","id"]
+    },{
+      foreignKeyName: "fk_food_buttons_group"
+      columns: ["company_id","group_id"]
+isOneToOne: false
+      referencedRelation: "food_groups"
+      referencedColumns: ["company_id","id"]
+    },{
+      foreignKeyName: "fk_food_buttons_product"
+      columns: ["company_id","product_id"]
+isOneToOne: false
+      referencedRelation: "products"
+      referencedColumns: ["company_id","id"]
+    }
+                  ]
+                },"food_groups": {
+                  Row: {
+                    "company_id": string,"created_at": string,"id": string,"name": string,"position": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "company_id": string,"created_at"?: string,"id"?: string,"name": string,"position"?: number,"updated_at"?: string
+                  }
+                  Update: {
+                    "company_id"?: string,"created_at"?: string,"id"?: string,"name"?: string,"position"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "food_groups_company_id_fkey"
+      columns: ["company_id"]
+isOneToOne: false
+      referencedRelation: "companies"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"food_kitchen_products": {
+                  Row: {
+                    "company_id": string,"product_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "company_id": string,"product_id": string
+                  }
+                  Update: {
+                    "company_id"?: string,"product_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "fk_food_kitchen_product"
+      columns: ["company_id","product_id"]
+isOneToOne: true
+      referencedRelation: "products"
+      referencedColumns: ["company_id","id"]
+    }
+                  ]
+                },"food_orders": {
+                  Row: {
+                    "company_id": string,"created_at": string,"created_by": string,"customer_name": string | null,"id": string,"lines": NonNullable<Json>,"notes": string | null,"order_date": string,"order_number": number,"sale_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "company_id": string,"created_at"?: string,"created_by": string,"customer_name"?: string | null,"id"?: string,"lines"?: NonNullable<Json>,"notes"?: string | null,"order_date": string,"order_number": number,"sale_id": string
+                  }
+                  Update: {
+                    "company_id"?: string,"created_at"?: string,"created_by"?: string,"customer_name"?: string | null,"id"?: string,"lines"?: NonNullable<Json>,"notes"?: string | null,"order_date"?: string,"order_number"?: number,"sale_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "fk_food_orders_sale"
+      columns: ["company_id","sale_id"]
+isOneToOne: false
+      referencedRelation: "sales"
+      referencedColumns: ["company_id","id"]
+    }
+                  ]
                 },"invoice_items": {
                   Row: {
                     "company_id": string,"description": string,"id": string,"invoice_id": string,"line_total": number,"position": number,"quantity": number,"sale_item_id": string | null,"unit_price": number,"vat_rate": number
@@ -1025,14 +1163,14 @@ isOneToOne: false
                   ]
                 },"products": {
                   Row: {
-                    "barcode": string | null,"category_id": string | null,"company_id": string,"created_at": string,"current_stock": number,"description": string | null,"id": string,"is_active": boolean,"min_stock": number,"name": string,"selling_price": number,"sku": string,"supplier_id": string | null,"tracks_expiry": boolean,"unit": string,"updated_at": string,"vat_rate": number
+                    "barcode": string | null,"category_id": string | null,"company_id": string,"created_at": string,"current_stock": number,"description": string | null,"food_only": boolean,"id": string,"is_active": boolean,"min_stock": number,"name": string,"selling_price": number,"sku": string,"supplier_id": string | null,"tracks_expiry": boolean,"tracks_stock": boolean,"unit": string,"updated_at": string,"vat_rate": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "barcode"?: string | null,"category_id"?: string | null,"company_id": string,"created_at"?: string,"current_stock"?: number,"description"?: string | null,"id"?: string,"is_active"?: boolean,"min_stock"?: number,"name": string,"selling_price"?: number,"sku": string,"supplier_id"?: string | null,"tracks_expiry"?: boolean,"unit"?: string,"updated_at"?: string,"vat_rate"?: number
+                    "barcode"?: string | null,"category_id"?: string | null,"company_id": string,"created_at"?: string,"current_stock"?: number,"description"?: string | null,"food_only"?: boolean,"id"?: string,"is_active"?: boolean,"min_stock"?: number,"name": string,"selling_price"?: number,"sku": string,"supplier_id"?: string | null,"tracks_expiry"?: boolean,"tracks_stock"?: boolean,"unit"?: string,"updated_at"?: string,"vat_rate"?: number
                   }
                   Update: {
-                    "barcode"?: string | null,"category_id"?: string | null,"company_id"?: string,"created_at"?: string,"current_stock"?: number,"description"?: string | null,"id"?: string,"is_active"?: boolean,"min_stock"?: number,"name"?: string,"selling_price"?: number,"sku"?: string,"supplier_id"?: string | null,"tracks_expiry"?: boolean,"unit"?: string,"updated_at"?: string,"vat_rate"?: number
+                    "barcode"?: string | null,"category_id"?: string | null,"company_id"?: string,"created_at"?: string,"current_stock"?: number,"description"?: string | null,"food_only"?: boolean,"id"?: string,"is_active"?: boolean,"min_stock"?: number,"name"?: string,"selling_price"?: number,"sku"?: string,"supplier_id"?: string | null,"tracks_expiry"?: boolean,"tracks_stock"?: boolean,"unit"?: string,"updated_at"?: string,"vat_rate"?: number
                   }
                   Relationships: [
                     {
@@ -1153,17 +1291,23 @@ isOneToOne: false
                   ]
                 },"sale_items": {
                   Row: {
-                    "company_id": string,"created_at": string,"description": string | null,"id": string,"product_id": string | null,"quantity": number,"sale_id": string,"subtotal": number,"unit_price": number
+                    "combo_id": string | null,"company_id": string,"created_at": string,"description": string | null,"id": string,"product_id": string | null,"quantity": number,"sale_id": string,"subtotal": number,"unit_price": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "company_id": string,"created_at"?: string,"description"?: string | null,"id"?: string,"product_id"?: string | null,"quantity": number,"sale_id": string,"subtotal": number,"unit_price": number
+                    "combo_id"?: string | null,"company_id": string,"created_at"?: string,"description"?: string | null,"id"?: string,"product_id"?: string | null,"quantity": number,"sale_id": string,"subtotal": number,"unit_price": number
                   }
                   Update: {
-                    "company_id"?: string,"created_at"?: string,"description"?: string | null,"id"?: string,"product_id"?: string | null,"quantity"?: number,"sale_id"?: string,"subtotal"?: number,"unit_price"?: number
+                    "combo_id"?: string | null,"company_id"?: string,"created_at"?: string,"description"?: string | null,"id"?: string,"product_id"?: string | null,"quantity"?: number,"sale_id"?: string,"subtotal"?: number,"unit_price"?: number
                   }
                   Relationships: [
                     {
+      foreignKeyName: "fk_sale_items_combo"
+      columns: ["company_id","combo_id"]
+isOneToOne: false
+      referencedRelation: "food_combos"
+      referencedColumns: ["company_id","id"]
+    },{
       foreignKeyName: "fk_sale_items_product"
       columns: ["company_id","product_id"]
 isOneToOne: false
@@ -1689,6 +1833,9 @@ isOneToOne: false
 "create_expense":
 { Args: { "p_amount": number,"p_category": string,"p_company_id": string,"p_description": string,"p_expense_date": string,"p_machine_id"?: string,"p_pay_from_cash": boolean,"p_payment_method": string,"p_supplier_id": string }; Returns: Json
                            },
+"create_food_product":
+{ Args: { "p_company_id": string,"p_in_kitchen"?: boolean,"p_name": string,"p_price": number }; Returns: string
+                           },
 "create_product":
 { Args: { "p_barcode"?: string,"p_category_id"?: string,"p_company_id": string,"p_cost_price"?: number,"p_description"?: string,"p_min_stock"?: number,"p_name": string,"p_selling_price"?: number,"p_sku": string,"p_supplier_id"?: string,"p_unit"?: string }; Returns: string
                            },
@@ -1774,6 +1921,9 @@ isOneToOne: false
                            },
 "process_credit_purchase":
 { Args: { "p_company_id": string,"p_idempotency_key": string,"p_invoice_number"?: string,"p_items": Json,"p_notes"?: string,"p_purchase_date"?: string,"p_supplier_id": string }; Returns: Json
+                           },
+"process_food_sale":
+{ Args: { "p_company_id": string,"p_customer_id"?: string,"p_customer_name"?: string,"p_idempotency_key": string,"p_items": Json,"p_lines"?: Json,"p_notes"?: string,"p_payments": Json,"p_seller_employee_id"?: string }; Returns: Json
                            },
 "process_purchase":
 { Args: { "p_company_id": string,"p_idempotency_key": string,"p_invoice_number"?: string,"p_items": Json,"p_notes"?: string,"p_purchase_date"?: string,"p_supplier_id": string }; Returns: Json
@@ -1923,6 +2073,9 @@ isOneToOne: false
                            },
 "transfer_company_ownership":
 { Args: { "p_company_id": string,"p_new_owner_id": string }; Returns: undefined
+                           },
+"update_food_product":
+{ Args: { "p_company_id": string,"p_is_active": boolean,"p_name": string,"p_price": number,"p_product_id": string }; Returns: undefined
                            },
 "update_product":
 { Args: { "p_barcode"?: string,"p_category_id"?: string,"p_company_id": string,"p_description"?: string,"p_is_active"?: boolean,"p_min_stock": number,"p_name": string,"p_product_id": string,"p_selling_price": number,"p_sku": string,"p_supplier_id"?: string,"p_unit": string }; Returns: undefined

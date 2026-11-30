@@ -7,9 +7,9 @@ export const canHideRoute = (route: RouteId): boolean => !ALWAYS_VISIBLE_ROUTES.
 
 /**
  * Módulos que vienen ocultos: cada persona los activa en Mis preferencias si los usa
- * (son vistas de otros módulos pedidas para organizarse: Atmosférico y Municipio).
+ * (Atmosférico y Municipio son vistas de otros módulos; Comidas y Mostrador es para negocios con cocina).
  */
-export const OPT_IN_ROUTES: readonly RouteId[] = ['atmosferico', 'municipio'];
+export const OPT_IN_ROUTES: readonly RouteId[] = ['atmosferico', 'municipio', 'comidas'];
 
 /**
  * Quita del menú los módulos que la persona ocultó. Las secciones que quedan

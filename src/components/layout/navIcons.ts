@@ -23,6 +23,7 @@ import {
   Percent,
   Droplets,
   Landmark,
+  UtensilsCrossed,
 } from 'lucide-react';
 
 /** Íconos de los módulos del menú, por el nombre que usa navSections. */
@@ -48,6 +49,7 @@ export const NAV_ICONS: Record<string, LucideIcon> = {
   Percent,
   Droplets,
   Landmark,
+  UtensilsCrossed,
   Clock,
   KeyRound,
 };

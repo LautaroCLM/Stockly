@@ -50,25 +50,25 @@ describe('toggleHiddenRoute', () => {
 
 describe('parseHiddenRoutes', () => {
   it('descarta valores inválidos o módulos que ya no existen', () => {
-    expect(parseHiddenRoutes(['maquinas', 'modulo-viejo', 3, 'maquinas', 'gastos'])).toEqual(['atmosferico', 'gastos', 'maquinas', 'municipio']);
+    expect(parseHiddenRoutes(['maquinas', 'modulo-viejo', 3, 'maquinas', 'gastos'])).toEqual(['atmosferico', 'comidas', 'gastos', 'maquinas', 'municipio']);
   });
 
   it('sin datos devuelve una lista vacía', () => {
-    expect(parseHiddenRoutes(null)).toEqual(['atmosferico', 'municipio']);
-    expect(parseHiddenRoutes(undefined)).toEqual(['atmosferico', 'municipio']);
+    expect(parseHiddenRoutes(null)).toEqual(['atmosferico', 'comidas', 'municipio']);
+    expect(parseHiddenRoutes(undefined)).toEqual(['atmosferico', 'comidas', 'municipio']);
   });
 });
 
 describe('módulos que vienen ocultos', () => {
   it('Atmosférico y Municipio arrancan ocultos y se muestran solo si se activaron', () => {
-    expect(parseHiddenRoutes([])).toEqual(['atmosferico', 'municipio']);
-    expect(parseHiddenRoutes(['show:municipio'])).toEqual(['atmosferico']);
-    expect(parseHiddenRoutes(['show:atmosferico', 'show:municipio', 'gastos'])).toEqual(['gastos']);
+    expect(parseHiddenRoutes([])).toEqual(['atmosferico', 'comidas', 'municipio']);
+    expect(parseHiddenRoutes(['show:municipio'])).toEqual(['atmosferico', 'comidas']);
+    expect(parseHiddenRoutes(['show:atmosferico', 'show:municipio', 'show:comidas', 'gastos'])).toEqual(['gastos']);
   });
 
   it('guardar y volver a leer da lo mismo', () => {
-    const cases: RouteId[][] = [['atmosferico', 'municipio'], ['gastos'], ['atmosferico', 'gastos'], []];
+    const cases: RouteId[][] = [['atmosferico', 'comidas', 'municipio'], ['gastos'], ['atmosferico', 'gastos'], []];
     for (const hidden of cases) expect(parseHiddenRoutes(serializeHiddenRoutes(hidden))).toEqual([...hidden].sort());
-    expect(serializeHiddenRoutes(['gastos'])).toEqual(['gastos', 'show:atmosferico', 'show:municipio']);
+    expect(serializeHiddenRoutes(['gastos'])).toEqual(['gastos', 'show:atmosferico', 'show:comidas', 'show:municipio']);
   });
 });

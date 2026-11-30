@@ -21,6 +21,7 @@ export type RouteId =
   | 'documentos'
   | 'precios'
   | 'caja'
+  | 'comidas'
   | 'compras'
   | 'proveedores'
   | 'clientes'

@@ -2,7 +2,7 @@ import React from 'react';
 import {
   ArrowLeftRight, ArrowRight, Boxes, CalendarClock, Clock, Droplets, FileBarChart, FileText, History, Landmark, Percent,
   Plus, Receipt, ReceiptText, RotateCcw, ScrollText, ShoppingCart, Tags, Tractor, Truck, UserCheck, Users, Wallet, Warehouse,
-  WifiOff, SearchX, type LucideIcon,
+  UtensilsCrossed, WifiOff, SearchX, type LucideIcon,
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { GUIDES, emptyVariant, type EmptyIconName, type GuideKey } from './emptyGuides';
@@ -10,7 +10,7 @@ import { useGoTo } from './GoToContext';
 
 const ICONS: Record<EmptyIconName, LucideIcon> = {
   Boxes, Users, Receipt, Wallet, ShoppingCart, Truck, ReceiptText, ArrowLeftRight, FileText, UserCheck, Tractor, Droplets,
-  Percent, Tags, CalendarClock, Warehouse, Landmark, FileBarChart, ScrollText, Clock, History,
+  Percent, Tags, CalendarClock, Warehouse, Landmark, FileBarChart, ScrollText, Clock, History, UtensilsCrossed,
 };
 
 interface EmptyGuideProps {

@@ -14,6 +14,7 @@ import type { WarehousesState } from '@/features/depositos/hooks/useWarehouses';
 import { VentasPage } from '@/features/ventas/VentasPage';
 import { DocumentosPage } from '@/features/documentos/DocumentosPage';
 import { PreciosScreen } from '@/features/precios/PreciosScreen';
+import { ComidasPage } from '@/features/comidas/ComidasPage';
 import { HistorialStockPage } from '@/features/historial/HistorialStockPage';
 import { AuditLogPage } from '@/features/auditoria/AuditLogPage';
 import { CajaPage } from '@/features/caja/CajaPage';
@@ -157,6 +158,8 @@ export const WorkspaceRoutes: React.FC<WorkspaceRoutesProps> = (props) => {
       return <CobrosPagosPage company={company} {...access('cobros_pagos')} customers={customers.customers} />;
     case 'municipio':
       return <CobrosPagosPage company={company} {...access('cobros_pagos')} customers={customers.customers} onlyMunicipalities onViewReceipt={props.onViewReceipt} />;
+    case 'comidas':
+      return <ComidasPage company={company} {...access('comidas')} customers={customers.customers} onStockChanged={reloadCatalog(catalog, 'tras una venta de comidas')} />;
     case 'informes':
       return <InformesPage company={company} canView={access('informes').canView} />;
     case 'maquinas':
