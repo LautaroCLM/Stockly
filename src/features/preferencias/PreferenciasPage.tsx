@@ -1,9 +1,11 @@
 import React, { useCallback, useMemo } from 'react';
-import { AlertTriangle, Eye, EyeOff, Loader2, SlidersHorizontal } from 'lucide-react';
+import { AlertTriangle, Eye, EyeOff, Loader2, RotateCcw, SlidersHorizontal } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import type { NavSection, RouteId } from '@/types';
 import type { HiddenRoutesState } from './hooks/useHiddenRoutes';
+import type { MenuOrderState } from './hooks/useMenuOrder';
 import { useModuleToggle } from './hooks/useModuleToggle';
+import { useMenuReorder } from './hooks/useMenuReorder';
 import { ModuleVisibilityList } from './components/ModuleVisibilityList';
 import { CartEffectsCard } from './components/CartEffectsCard';
 
@@ -11,14 +13,16 @@ interface PreferenciasPageProps {
   /** Módulos que la persona tiene permitidos, agrupados como el menú. */
   sections: readonly NavSection[];
   preferences: HiddenRoutesState;
+  menuOrder: MenuOrderState;
 }
 
 /** Preferencias personales: qué módulos ve cada persona en su menú. Solo cambia su vista. */
-export const PreferenciasPage: React.FC<PreferenciasPageProps> = ({ sections, preferences }) => {
+export const PreferenciasPage: React.FC<PreferenciasPageProps> = ({ sections, preferences, menuOrder }) => {
   const { hiddenSet, isLoading, error } = preferences;
   const items = useMemo(() => sections.flatMap((s) => s.items), [sections]);
   const labelOf = useCallback((route: RouteId) => items.find((i) => i.id === route)?.label ?? 'El módulo', [items]);
   const modules = useModuleToggle(preferences, labelOf);
+  const reorder = useMenuReorder(menuOrder, sections);
 
   const hiddenCount = items.filter((i) => hiddenSet.has(i.id)).length;
   const visibleCount = items.length - hiddenCount;
@@ -32,8 +36,8 @@ export const PreferenciasPage: React.FC<PreferenciasPageProps> = ({ sections, pr
         <div>
           <h1 className="text-xl font-bold text-text-primary">Mis preferencias</h1>
           <p className="text-xs text-text-muted leading-relaxed">
-            Elegí qué módulos querés ver en tu menú. Los que apagues desaparecen solo de tu vista:
-            no cambia lo que podés hacer ni lo que ven los demás.
+            Elegí qué módulos ver en tu menú y en qué orden: usá las flechas para subir o bajar un grupo
+            o un módulo dentro de su grupo. Solo cambia tu vista: no cambia lo que podés hacer ni lo que ven los demás.
           </p>
         </div>
       </div>
@@ -60,19 +64,27 @@ export const PreferenciasPage: React.FC<PreferenciasPageProps> = ({ sections, pr
                 <EyeOff size={14} className="text-text-muted" /><strong className="text-text-primary tabular-nums">{hiddenCount}</strong> ocultos
               </span>
             </div>
+            <div className="flex items-center gap-2">
+            <Button variant="outline" size="sm" disabled={menuOrder.order.length === 0 || modules.isBusy || reorder.isBusy} onClick={() => void reorder.reset()}>
+              <RotateCcw size={13} />
+              <span>Restablecer orden</span>
+            </Button>
             <Button variant="outline" size="sm" disabled={hiddenCount === 0 || modules.isBusy} onClick={() => void modules.showAll()}>
               {modules.isSavingAll ? <Loader2 size={13} className="animate-spin" /> : <Eye size={13} />}
               <span>Mostrar todos</span>
             </Button>
+            </div>
           </div>
 
           <ModuleVisibilityList
             sections={sections}
             hidden={hiddenSet}
-            disabled={modules.isBusy}
+            disabled={modules.isBusy || reorder.isBusy}
             savingRoute={modules.savingRoute}
             savedRoute={modules.savedRoute}
             onToggle={(route, visible) => void modules.toggle(route, visible)}
+            onMoveRoute={(route, direction) => void reorder.moveRoute(route, direction)}
+            onMoveSection={(title, direction) => void reorder.moveSection(title, direction)}
           />
         </>
       )}

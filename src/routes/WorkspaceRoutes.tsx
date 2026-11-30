@@ -27,6 +27,7 @@ import { FichajePage } from '@/features/empleados/FichajePage';
 import { PermisosPage } from '@/features/permisos/PermisosPage';
 import { PreferenciasPage } from '@/features/preferencias/PreferenciasPage';
 import type { HiddenRoutesState } from '@/features/preferencias/hooks/useHiddenRoutes';
+import type { MenuOrderState } from '@/features/preferencias/hooks/useMenuOrder';
 import { atLeast, effectiveLevel } from '@/features/permisos/access';
 import type { ModuleKey, ModuleLevels } from '@/features/permisos/types';
 import { ProveedoresPage } from '@/features/proveedores/components/ProveedoresPage';
@@ -71,6 +72,7 @@ interface WorkspaceRoutesProps {
   /** Módulos permitidos (para elegir cuáles ocultar) y preferencias de la persona. */
   permittedSections: NavSection[];
   preferences: HiddenRoutesState;
+  menuOrder: MenuOrderState;
 }
 
 const reloadCatalog = (catalog: WorkspaceRoutesProps['catalog'], context: string) => () => {
@@ -166,7 +168,7 @@ export const WorkspaceRoutes: React.FC<WorkspaceRoutesProps> = (props) => {
     case 'fichaje':
       return <FichajePage company={company} />;
     case 'mis-preferencias':
-      return <PreferenciasPage sections={props.permittedSections} preferences={props.preferences} />;
+      return <PreferenciasPage sections={props.permittedSections} preferences={props.preferences} menuOrder={props.menuOrder} />;
     case 'config-permisos':
       return <PermisosPage company={company} isMasterAdmin={isMasterAdmin} />;
     case 'auditoria':

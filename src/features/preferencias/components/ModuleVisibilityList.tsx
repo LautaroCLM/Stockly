@@ -5,6 +5,8 @@ import type { NavSection, RouteId } from '@/types';
 import { NAV_ICONS } from '@/components/layout/navIcons';
 import { Switch } from '@/components/ui/Switch';
 import { OPT_IN_ROUTES, canHideRoute } from '../hiddenRoutes';
+import { canMoveRoute, canMoveSection, type Direction } from '../menuOrder';
+import { MoveButtons } from './MoveButtons';
 
 interface ModuleVisibilityListProps {
   /** Módulos que la persona tiene permitidos (los demás no se listan). */
@@ -15,6 +17,8 @@ interface ModuleVisibilityListProps {
   savingRoute: RouteId | null;
   savedRoute: RouteId | null;
   onToggle: (route: RouteId, visible: boolean) => void;
+  onMoveRoute: (route: RouteId, direction: Direction) => void;
+  onMoveSection: (title: string, direction: Direction) => void;
 }
 
 /** Estado de guardado de una fila: "Guardando…" y después un "Guardado" que se desvanece. */
@@ -34,12 +38,17 @@ const RowStatus: React.FC<{ saving: boolean; saved: boolean }> = ({ saving, save
   </AnimatePresence>
 );
 
-/** Lista de módulos agrupada como el menú, con un interruptor para mostrar u ocultar cada uno. */
-export const ModuleVisibilityList: React.FC<ModuleVisibilityListProps> = ({ sections, hidden, disabled, savingRoute, savedRoute, onToggle }) => (
+/** Lista de módulos agrupada como el menú, con un interruptor para mostrar u ocultar cada uno y flechas para ordenarlos. */
+export const ModuleVisibilityList: React.FC<ModuleVisibilityListProps> = ({ sections, hidden, disabled, savingRoute, savedRoute, onToggle, onMoveRoute, onMoveSection }) => (
   <div className="space-y-5">
     {sections.map((section) => (
       <section key={section.title} className="space-y-1.5">
-        <h2 className="px-1 text-[10px] font-semibold tracking-wider uppercase text-text-muted">{section.title}</h2>
+        <div className="flex items-center justify-between px-1">
+          <h2 className="text-[10px] font-semibold tracking-wider uppercase text-text-muted">{section.title}</h2>
+          <MoveButtons label={`el grupo ${section.title}`} disabled={disabled}
+            canUp={canMoveSection(sections, section.title, 'up')} canDown={canMoveSection(sections, section.title, 'down')}
+            onMove={(direction) => onMoveSection(section.title, direction)} />
+        </div>
         <ul className="rounded-xl border border-border bg-surface divide-y divide-border/60 overflow-hidden">
           {section.items.map((item) => {
             const Icon = NAV_ICONS[item.iconName] || Boxes;
@@ -59,6 +68,9 @@ export const ModuleVisibilityList: React.FC<ModuleVisibilityListProps> = ({ sect
                     {locked ? 'Siempre visible' : visible ? 'Se ve en tu menú' : OPT_IN_ROUTES.includes(item.id) ? 'Viene oculto: activalo si lo usás' : 'Oculto en tu menú'}
                   </span>
                 </label>
+                <MoveButtons label={item.label} disabled={disabled}
+                  canUp={canMoveRoute(sections, item.id, 'up')} canDown={canMoveRoute(sections, item.id, 'down')}
+                  onMove={(direction) => onMoveRoute(item.id, direction)} />
                 <RowStatus saving={savingRoute === item.id} saved={savedRoute === item.id} />
                 {locked ? (
                   <Lock size={14} className="text-text-muted shrink-0" aria-label="Siempre visible" />

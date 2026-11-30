@@ -22,6 +22,7 @@ import { PageEnter } from '@/components/motion/PageEnter';
 import { useModulePermissions } from '@/features/permisos/hooks/useModulePermissions';
 import { atLeast, effectiveLevel, isRouteVisible } from '@/features/permisos/access';
 import { useHiddenRoutes } from '@/features/preferencias/hooks/useHiddenRoutes';
+import { useMenuOrder } from '@/features/preferencias/hooks/useMenuOrder';
 import { useWorkspaceNav } from './useWorkspaceNav';
 import { useSaleFlow } from './useSaleFlow';
 import { useCartFeedback } from '@/features/inventario/hooks/useCartFeedback';
@@ -116,7 +117,8 @@ export const AppWorkspace: React.FC<AppWorkspaceProps> = ({
 
   // Menú: lo que permiten los permisos, menos lo que la persona ocultó en Mis preferencias
   const preferences = useHiddenRoutes(user.id);
-  const nav = useWorkspaceNav(isMasterAdmin, permissions.levels, preferences);
+  const menuOrder = useMenuOrder(user.id);
+  const nav = useWorkspaceNav(isMasterAdmin, permissions.levels, preferences, menuOrder.order);
 
   // Si le quitan el acceso a la pantalla en la que está, vuelve al inicio
   useEffect(() => {
@@ -187,6 +189,7 @@ export const AppWorkspace: React.FC<AppWorkspaceProps> = ({
           onViewReceipt={setReceiptSale}
           permittedSections={nav.permitted}
           preferences={preferences}
+          menuOrder={menuOrder}
         />
         </ErrorBoundary>
         </PageEnter>
