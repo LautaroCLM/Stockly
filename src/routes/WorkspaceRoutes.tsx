@@ -7,36 +7,38 @@ import type { useSuppliers } from '@/features/proveedores/hooks/useSuppliers';
 import type { useCustomers } from '@/features/clientes/hooks/useCustomers';
 import type { useCompanyMembers } from '@/features/companies/hooks/useCompanyMembers';
 import type { useCompanySettings } from '@/features/companies/hooks/useCompanySettings';
-import { DashboardPage } from '@/features/dashboard/DashboardPage';
 import { InventarioScreen } from '@/features/inventario/InventarioScreen';
 import type { StockLotsState } from '@/features/vencimientos/hooks/useStockLots';
 import type { WarehousesState } from '@/features/depositos/hooks/useWarehouses';
-import { VentasPage } from '@/features/ventas/VentasPage';
-import { DocumentosPage } from '@/features/documentos/DocumentosPage';
-import { PreciosScreen } from '@/features/precios/PreciosScreen';
-import { ComidasPage } from '@/features/comidas/ComidasPage';
-import { HistorialStockPage } from '@/features/historial/HistorialStockPage';
-import { AuditLogPage } from '@/features/auditoria/AuditLogPage';
-import { CajaPage } from '@/features/caja/CajaPage';
-import { FinanzasPage } from '@/features/finanzas/FinanzasPage';
-import { GastosPage } from '@/features/gastos/GastosPage';
-import { CobrosPagosPage } from '@/features/cobros/CobrosPagosPage';
-import { InformesPage } from '@/features/informes/InformesPage';
-import { MaquinasPage } from '@/features/maquinas/MaquinasPage';
-import { EmpleadosPage } from '@/features/empleados/EmpleadosPage';
-import { FichajePage } from '@/features/empleados/FichajePage';
-import { PermisosPage } from '@/features/permisos/PermisosPage';
-import { PreferenciasPage } from '@/features/preferencias/PreferenciasPage';
 import type { HiddenRoutesState } from '@/features/preferencias/hooks/useHiddenRoutes';
 import type { MenuOrderState } from '@/features/preferencias/hooks/useMenuOrder';
 import { atLeast, effectiveLevel } from '@/features/permisos/access';
 import type { ModuleKey, ModuleLevels } from '@/features/permisos/types';
-import { ProveedoresPage } from '@/features/proveedores/components/ProveedoresPage';
-import { ClientesPage } from '@/features/clientes/components/ClientesPage';
-import { ComprasPage } from '@/features/compras/components/ComprasPage';
-import { MembersPage } from '@/features/companies/components/MembersPage';
-import { CompanySettingsPage } from '@/features/companies/components/CompanySettingsPage';
 import { EmptyState } from '@/components/shared/EmptyState';
+import {
+  DashboardPage,
+  VentasPage,
+  DocumentosPage,
+  PreciosScreen,
+  ComidasPage,
+  HistorialStockPage,
+  AuditLogPage,
+  CajaPage,
+  FinanzasPage,
+  GastosPage,
+  CobrosPagosPage,
+  InformesPage,
+  MaquinasPage,
+  EmpleadosPage,
+  FichajePage,
+  PermisosPage,
+  PreferenciasPage,
+  ProveedoresPage,
+  ClientesPage,
+  ComprasPage,
+  MembersPage,
+  CompanySettingsPage,
+} from './lazyPages';
 
 interface WorkspaceRoutesProps {
   route: RouteId;

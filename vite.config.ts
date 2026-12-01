@@ -45,6 +45,21 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        // Las librerías que casi no cambian van aparte: se bajan en paralelo y, tras una actualización de
+        // Stockly, el equipo solo vuelve a bajar el código de la app y no estas.
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return undefined;
+          if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) return 'vendor-react';
+          if (/node_modules\/@supabase\//.test(id)) return 'vendor-supabase';
+          if (/node_modules\/(motion|motion-dom|motion-utils|framer-motion)\//.test(id)) return 'vendor-motion';
+          return undefined;
+        },
+      },
+    },
+  },
   server: {
     port: 3000,
     open: false,

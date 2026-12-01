@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import type { User } from '@supabase/supabase-js';
 import type { Company } from '@/types';
 import type { CompanyRole } from '@/features/companies/types';
@@ -17,6 +17,8 @@ import { CartDrawer } from '@/features/inventario/components/CartDrawer';
 import { CheckoutModal } from '@/features/inventario/components/CheckoutModal';
 import { ReceiptModal } from '@/features/inventario/components/ReceiptModal';
 import { WorkspaceRoutes } from './WorkspaceRoutes';
+import { preloadPagesWhenIdle } from './lazyPages';
+import { PageLoading } from '@/components/shared/PageLoading';
 import { ErrorBoundary } from '@/components/shared/ErrorBoundary';
 import { PageEnter } from '@/components/motion/PageEnter';
 import { useModulePermissions } from '@/features/permisos/hooks/useModulePermissions';
@@ -115,6 +117,9 @@ export const AppWorkspace: React.FC<AppWorkspaceProps> = ({
     expiry,
   });
 
+  // Con la app ya andando y el equipo desocupado, se bajan las demás pantallas para abrirlas al instante
+  useEffect(() => { preloadPagesWhenIdle(); }, []);
+
   // Menú: lo que permiten los permisos, menos lo que la persona ocultó en Mis preferencias
   const preferences = useHiddenRoutes(user.id);
   const menuOrder = useMenuOrder(user.id);
@@ -155,6 +160,7 @@ export const AppWorkspace: React.FC<AppWorkspaceProps> = ({
       >
         <PageEnter routeKey={activeRoute}>
         <ErrorBoundary scope="page" resetKey={activeRoute}>
+        <Suspense fallback={<PageLoading />}>
         <WorkspaceRoutes
           route={activeRoute}
           onNavigate={setActiveRoute}
@@ -191,6 +197,7 @@ export const AppWorkspace: React.FC<AppWorkspaceProps> = ({
           preferences={preferences}
           menuOrder={menuOrder}
         />
+        </Suspense>
         </ErrorBoundary>
         </PageEnter>
       </AppShell>

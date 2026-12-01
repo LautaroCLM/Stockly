@@ -15,6 +15,12 @@ export type { ProductOperationResult } from './catalogContext';
 const REALTIME_TABLES: readonly DataTable[] = ['products', 'product_costs', 'stock_movements', 'categories'];
 
 /**
+ * Espera antes de releer el catálogo completo tras un cambio de otro usuario. Con varias cajas vendiendo,
+ * cada venta avisa a todas las demás: esperar unos segundos junta varios avisos en una sola lectura.
+ */
+const LIVE_RELOAD_DEBOUNCE_MS = 3000;
+
+/**
  * Catálogo de productos de la empresa activa: carga, refresco en vivo y operaciones
  * (altas y modificaciones en useProductMutations, stock en useStockOperations).
  */
@@ -26,6 +32,8 @@ export function useProducts(tenantId: TenantId, isMasterAdmin: boolean = true) {
 
   const isMountedRef = useRef<boolean>(true);
   const currentCompanyIdRef = useRef<string>(tenantId);
+  // Ya hubo una lectura completa: las siguientes son en segundo plano (sin volver a mostrar "cargando")
+  const hasLoadedRef = useRef<boolean>(false);
   currentCompanyIdRef.current = tenantId;
 
   const isCurrent = useCallback(
@@ -42,11 +50,12 @@ export function useProducts(tenantId: TenantId, isMasterAdmin: boolean = true) {
         setSyncWarning(null);
         return;
       }
-      setIsLoading(true);
+      if (!hasLoadedRef.current) setIsLoading(true);
       setError(null);
       try {
         const data = await fetchProducts(targetCompanyId, isMasterAdmin);
         if (isCurrent(targetCompanyId)) {
+          hasLoadedRef.current = true;
           setProducts(data);
           setSyncWarning(null);
         }
@@ -62,6 +71,7 @@ export function useProducts(tenantId: TenantId, isMasterAdmin: boolean = true) {
 
   useEffect(() => {
     isMountedRef.current = true;
+    hasLoadedRef.current = false;
     setProducts([]);
     void loadProducts(tenantId);
     return () => {
@@ -70,8 +80,10 @@ export function useProducts(tenantId: TenantId, isMasterAdmin: boolean = true) {
   }, [tenantId, loadProducts]);
 
   useOnDataChange(REALTIME_TABLES, () => {
+    // Con la pestaña oculta no se lee nada: al volver se pide recargar todo (ver useCompanyRealtime)
+    if (document.visibilityState === 'hidden') return;
     void loadProducts(tenantId);
-  });
+  }, LIVE_RELOAD_DEBOUNCE_MS);
 
   const fetchAndApply = useCallback(async () => {
     const fresh = await fetchProducts(tenantId, isMasterAdmin);
