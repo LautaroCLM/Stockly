@@ -3,11 +3,14 @@ import ReactDOM from 'react-dom/client';
 import App from './App';
 import { ErrorBoundary } from './components/shared/ErrorBoundary';
 import { applyTheme, getInitialTheme } from './lib/theme';
+import { applyLiteMode } from './lib/liteMode';
 import { initErrorReporting } from './lib/monitoring/errorReporting';
 import './index.css';
 
 // Se aplica antes de renderizar para que no parpadee el tema equivocado.
 applyTheme(getInitialTheme());
+// Modo liviano (equipos justos de recursos o elegido por la persona), también antes de dibujar
+applyLiteMode();
 
 // Alertas de errores (solo en producción y con clave de Sentry)
 initErrorReporting();

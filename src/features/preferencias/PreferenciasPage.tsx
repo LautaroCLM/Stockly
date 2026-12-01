@@ -8,6 +8,7 @@ import { useModuleToggle } from './hooks/useModuleToggle';
 import { useMenuReorder } from './hooks/useMenuReorder';
 import { ModuleVisibilityList } from './components/ModuleVisibilityList';
 import { CartEffectsCard } from './components/CartEffectsCard';
+import { LiteModeCard } from './components/LiteModeCard';
 
 interface PreferenciasPageProps {
   /** Módulos que la persona tiene permitidos, agrupados como el menú. */
@@ -43,6 +44,7 @@ export const PreferenciasPage: React.FC<PreferenciasPageProps> = ({ sections, pr
       </div>
 
       <CartEffectsCard />
+      <LiteModeCard />
 
       {isLoading ? (
         <div className="flex items-center justify-center gap-2 py-16 text-sm text-text-muted">
