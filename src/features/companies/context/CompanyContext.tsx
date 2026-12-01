@@ -30,11 +30,11 @@ export const CompanyProvider: React.FC<{ children: ReactNode }> = ({ children })
       const list = await fetchUserCompanies(userId);
       if (!isCurrent()) return;
       setCompanies(list);
-      const selected = pickActiveCompany(list, preferredCompanyId, readSavedCompanyId());
+      const selected = pickActiveCompany(list, preferredCompanyId, readSavedCompanyId(userId));
       setActiveCompany(selected);
       // Se guarda solo una empresa que el servidor confirmó para este usuario
-      if (selected) saveActiveCompanyId(selected.id);
-      else clearActiveCompanyId();
+      if (selected) saveActiveCompanyId(userId, selected.id);
+      else clearActiveCompanyId(userId);
     } catch (err) {
       // En un fallo de recarga se mantiene la selección previa
       if (isCurrent()) setError(toUserMessage(err, 'Error al consultar las empresas asociadas.'));
@@ -53,7 +53,7 @@ export const CompanyProvider: React.FC<{ children: ReactNode }> = ({ children })
       setActiveCompany(null);
       setIsLoading(false);
       setError(null);
-      clearActiveCompanyId();
+      // La empresa guardada se conserva: al volver a entrar se abre la misma
       return;
     }
     void loadCompanies(userId);
@@ -66,7 +66,7 @@ export const CompanyProvider: React.FC<{ children: ReactNode }> = ({ children })
     const found = companiesRef.current.find((c) => c.id === companyId);
     if (!found) return;
     setActiveCompany(found);
-    saveActiveCompanyId(found.id);
+    if (currentUserIdRef.current) saveActiveCompanyId(currentUserIdRef.current, found.id);
   }, []);
 
   const refreshCompanies = useCallback(async () => {

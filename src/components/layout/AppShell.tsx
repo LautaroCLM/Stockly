@@ -4,6 +4,8 @@ import { Sidebar } from './Sidebar';
 import { Header } from './Header';
 import type { Notice } from '@/features/avisos/types';
 import { withCartBadge } from './navSections';
+import { StatusBar } from './StatusBar';
+import { useFullscreen } from './useFullscreen';
 
 interface AppShellProps {
   sections: NavSection[];
@@ -47,9 +49,11 @@ export const AppShell: React.FC<AppShellProps> = ({
   headerContext,
 }) => {
   const [isOpenMobile, setIsOpenMobile] = useState(false);
+  // En pantalla completa real (F11) se muestra la barra de estado; se reserva su lugar abajo
+  const isFullscreen = useFullscreen();
 
   return (
-    <div className="min-h-screen bg-bg text-text-primary flex">
+    <div className="min-h-screen bg-bg text-text-primary flex" style={{ paddingBottom: 'var(--statusbar-h)' }}>
       {/* Sidebar navigation */}
       <Sidebar
         sections={withCartBadge(sections, cartItemsCount)}
@@ -83,6 +87,7 @@ export const AppShell: React.FC<AppShellProps> = ({
           {children}
         </main>
       </div>
+      {isFullscreen && <StatusBar />}
     </div>
   );
 };

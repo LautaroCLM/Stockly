@@ -99,6 +99,14 @@
   display: none;
 }
 
+/* Barra de estado (solo en pantalla completa real): alto que se reserva abajo */
+:root {
+  --statusbar-h: 0px;
+}
+html.statusbar-on {
+  --statusbar-h: 1.75rem;
+}
+
 @page {
   size: 80mm auto;
   margin: 0;
