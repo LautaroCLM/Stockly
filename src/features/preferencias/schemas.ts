@@ -6,29 +6,35 @@ const KNOWN_ROUTES: ReadonlySet<string> = new Set(NAV_SECTIONS.flatMap((s) => s.
 
 const isKnownRoute = (value: unknown): value is RouteId => typeof value === 'string' && KNOWN_ROUTES.has(value);
 
-/** Marca guardada para un módulo que viene oculto y la persona activó (ej. "show:municipio"). */
+/** Marca guardada para un módulo que viene oculto y la persona mostró (ej. "show:municipio"). */
 const SHOW_PREFIX = 'show:';
-const OPT_IN: ReadonlySet<RouteId> = new Set(OPT_IN_ROUTES);
+
+/** Lo que viene de la base, limpio: solo textos (cualquier otra cosa se descarta). */
+export function parseStoredRoutes(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string') : [];
+}
 
 /**
- * Lo que viene de la base, como lista de módulos ocultos. Los que vienen ocultos por defecto
- * están ocultos salvo que haya una marca "show:". Un módulo que ya no existe en la app
+ * Módulos ocultos de una persona: los que vienen ocultos por defecto (`defaults`, según el tipo de negocio),
+ * salvo los que ella mostró ("show:"), más los que ella ocultó. Un módulo que ya no existe en la app
  * (por ejemplo, uno renombrado) o un valor inválido se descarta en vez de romper el menú.
  */
-export function parseHiddenRoutes(value: unknown): RouteId[] {
-  const stored = Array.isArray(value) ? value : [];
-  const shown = new Set(
-    stored.filter((v): v is string => typeof v === 'string' && v.startsWith(SHOW_PREFIX)).map((v) => v.slice(SHOW_PREFIX.length))
-  );
-  const hidden = new Set(stored.filter(isKnownRoute).filter((r) => !OPT_IN.has(r)));
-  for (const route of OPT_IN_ROUTES) if (!shown.has(route)) hidden.add(route);
+export function parseHiddenRoutes(value: unknown, defaults: readonly RouteId[] = OPT_IN_ROUTES): RouteId[] {
+  const stored = parseStoredRoutes(value);
+  const shown = new Set(stored.filter((v) => v.startsWith(SHOW_PREFIX)).map((v) => v.slice(SHOW_PREFIX.length)));
+  const hidden = new Set<RouteId>(defaults.filter((route) => !shown.has(route)));
+  for (const route of stored.filter(isKnownRoute)) hidden.add(route);
   return [...hidden].sort();
 }
 
-/** Lista de módulos ocultos a lo que se guarda: los que vienen ocultos se guardan solo si se activaron. */
-export function serializeHiddenRoutes(hidden: readonly RouteId[]): string[] {
-  const set = new Set(hidden);
-  const normal = [...set].filter((r) => !OPT_IN.has(r));
-  const shown = OPT_IN_ROUTES.filter((r) => !set.has(r)).map((r) => `${SHOW_PREFIX}${r}`);
-  return [...normal, ...shown].sort();
+/**
+ * Lo que se guarda: solo lo que la persona cambió respecto del valor por defecto. Un módulo oculto
+ * que no viene oculto se guarda tal cual; uno que viene oculto y ella mostró, como "show:".
+ */
+export function serializeHiddenRoutes(hidden: readonly RouteId[], defaults: readonly RouteId[] = OPT_IN_ROUTES): string[] {
+  const hiddenSet = new Set(hidden);
+  const defaultSet = new Set(defaults);
+  const hiddenByPerson = [...hiddenSet].filter((r) => !defaultSet.has(r));
+  const shownByPerson = defaults.filter((r) => !hiddenSet.has(r)).map((r) => `${SHOW_PREFIX}${r}`);
+  return [...hiddenByPerson, ...shownByPerson].sort();
 }

@@ -15,10 +15,12 @@ interface PreferenciasPageProps {
   sections: readonly NavSection[];
   preferences: HiddenRoutesState;
   menuOrder: MenuOrderState;
+  /** Módulos que vienen ocultos según el tipo de negocio de la empresa. */
+  defaultHidden: readonly RouteId[];
 }
 
 /** Preferencias personales: qué módulos ve cada persona en su menú. Solo cambia su vista. */
-export const PreferenciasPage: React.FC<PreferenciasPageProps> = ({ sections, preferences, menuOrder }) => {
+export const PreferenciasPage: React.FC<PreferenciasPageProps> = ({ sections, preferences, menuOrder, defaultHidden }) => {
   const { hiddenSet, isLoading, error } = preferences;
   const items = useMemo(() => sections.flatMap((s) => s.items), [sections]);
   const labelOf = useCallback((route: RouteId) => items.find((i) => i.id === route)?.label ?? 'El módulo', [items]);
@@ -37,7 +39,7 @@ export const PreferenciasPage: React.FC<PreferenciasPageProps> = ({ sections, pr
         <div>
           <h1 className="text-xl font-bold text-text-primary">Mis preferencias</h1>
           <p className="text-xs text-text-muted leading-relaxed">
-            Elegí qué módulos ver en tu menú y en qué orden: usá las flechas para subir o bajar un grupo
+            Elegí qué módulos ver en tu menú y en qué orden (viene preparado según el tipo de negocio de la empresa): usá las flechas para subir o bajar un grupo
             o un módulo dentro de su grupo. Solo cambia tu vista: no cambia lo que podés hacer ni lo que ven los demás.
           </p>
         </div>
@@ -71,6 +73,9 @@ export const PreferenciasPage: React.FC<PreferenciasPageProps> = ({ sections, pr
               <RotateCcw size={13} />
               <span>Restablecer orden</span>
             </Button>
+            <Button variant="outline" size="sm" disabled={modules.isBusy} onClick={() => void modules.resetToDefaults(defaultHidden)}>
+              <span>Menú del tipo de negocio</span>
+            </Button>
             <Button variant="outline" size="sm" disabled={hiddenCount === 0 || modules.isBusy} onClick={() => void modules.showAll()}>
               {modules.isSavingAll ? <Loader2 size={13} className="animate-spin" /> : <Eye size={13} />}
               <span>Mostrar todos</span>
@@ -85,6 +90,7 @@ export const PreferenciasPage: React.FC<PreferenciasPageProps> = ({ sections, pr
             savingRoute={modules.savingRoute}
             savedRoute={modules.savedRoute}
             onToggle={(route, visible) => void modules.toggle(route, visible)}
+            defaultHidden={defaultHidden}
             onMoveRoute={(route, direction) => void reorder.moveRoute(route, direction)}
             onMoveSection={(title, direction) => void reorder.moveSection(title, direction)}
           />

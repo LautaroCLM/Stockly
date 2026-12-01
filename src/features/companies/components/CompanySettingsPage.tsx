@@ -7,6 +7,7 @@ import type { CompanySettings } from '../types';
 import { NegativeStockModal } from './NegativeStockModal';
 import { NegativeStockPolicyCard } from './NegativeStockPolicyCard';
 import { CompanyIdentityCard } from './CompanyIdentityCard';
+import { BusinessTypeCard } from './BusinessTypeCard';
 import { IssuerDataCard } from '@/features/documentos/components/IssuerDataCard';
 import { ArcaSettingsCard } from '@/features/facturacion/components/ArcaSettingsCard';
 import { CompanyLogoCard } from '@/features/logo/components/CompanyLogoCard';
@@ -116,6 +117,8 @@ export const CompanySettingsPage: React.FC<CompanySettingsPageProps> = ({
 
       <NegativeStockPolicyCard allowNegative={currentAllowNegative} isMasterAdmin={isMasterAdmin} isLoading={isLoading}
         onChangePolicy={() => setIsModalOpen(true)} />
+
+      <BusinessTypeCard company={company} isMasterAdmin={isMasterAdmin} onSaved={showNotification} />
 
       <CompanyLogoCard company={company} isMasterAdmin={isMasterAdmin} />
 

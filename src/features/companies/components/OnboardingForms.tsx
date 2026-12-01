@@ -4,6 +4,9 @@ import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { useCompany } from '../hooks/useCompany';
 import { validateCuit, formatCuit } from '../utils/cuitValidator';
+import { BusinessTypePicker } from './BusinessTypePicker';
+import { DEFAULT_BUSINESS_TYPE, type BusinessType } from '../businessTypes';
+import { setCompanyBusinessTypeRpc } from '../api/companiesApi';
 import { PermissionsEditor } from '@/features/permisos/components/PermissionsEditor';
 import { saveModulePermissions } from '@/features/permisos/api/permissionsApi';
 import { DEFAULT_LEVELS, MODULE_KEYS } from '@/features/permisos/types';
@@ -37,7 +40,8 @@ const SubmitLabel: React.FC<{ busy: boolean; busyText: string; text: string }> =
 
 /** Alta de una empresa nueva (nombre y CUIT opcional). */
 export const CreateCompanyForm: React.FC<OnboardingFormProps> = ({ isSubmitting, setSubmitting, error, setError, onDone, onCancel }) => {
-  const { createCompany } = useCompany();
+  const { createCompany, refreshCompanies } = useCompany();
+  const [businessType, setBusinessType] = useState<BusinessType>(DEFAULT_BUSINESS_TYPE);
   const [companyName, setCompanyName] = useState('');
   const [cuit, setCuit] = useState('');
   const [cuitError, setCuitError] = useState<string | null>(null);
@@ -67,6 +71,10 @@ export const CreateCompanyForm: React.FC<OnboardingFormProps> = ({ isSubmitting,
         // Solo se guarda si el dueño cambió algo: sin configuración rige lo de siempre. Si falla, se edita después en Permisos.
         const changed = MODULE_KEYS.some((k) => levels[k] !== DEFAULT_LEVELS[k]);
         if (changed && result.companyId) await saveModulePermissions(result.companyId, levels);
+        // El tipo de negocio es solo visual: si no se puede guardar, queda "general" y se cambia después en Datos de Empresa
+        if (businessType !== DEFAULT_BUSINESS_TYPE && result.companyId) {
+          try { await setCompanyBusinessTypeRpc(result.companyId, businessType); await refreshCompanies(); } catch { /* se puede elegir después */ }
+        }
         onDone();
       } else setError(result.error || 'No se pudo crear la empresa.');
     } catch {
@@ -108,6 +116,11 @@ export const CreateCompanyForm: React.FC<OnboardingFormProps> = ({ isSubmitting,
           <span className="block text-[10px] uppercase font-mono text-text-muted">Zona Horaria</span>
           <span className="font-semibold text-text-secondary truncate block">Buenos Aires</span>
         </div>
+      </div>
+      <div className="space-y-1.5">
+        <span className="block text-xs font-semibold text-text-primary">¿Qué tipo de negocio es?</span>
+        <BusinessTypePicker value={businessType} onChange={setBusinessType} disabled={isSubmitting} />
+        <p className="text-[10px] text-text-muted">Elige qué módulos ves en el menú. En cualquier momento podés activar o desactivar otros.</p>
       </div>
       <div className="space-y-2">
         <button type="button" onClick={() => setShowPermissions((v) => !v)} aria-expanded={showPermissions}

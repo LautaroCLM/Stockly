@@ -1,11 +1,10 @@
 import { supabase } from '@/lib/supabase';
 import { toUserMessage } from '@/lib/errorMessages';
-import type { RouteId } from '@/types';
-import { parseHiddenRoutes, serializeHiddenRoutes } from '../schemas';
+import { parseStoredRoutes } from '../schemas';
 import { parseMenuOrder } from '../menuOrder';
 
-/** Módulos que la persona ocultó de su menú. Sin fila guardada: ninguno (todo visible). */
-export async function fetchHiddenRoutes(userId: string): Promise<RouteId[]> {
+/** Lo guardado de la persona sobre su menú (módulos ocultados y mostrados). Sin fila guardada: nada. */
+export async function fetchStoredHiddenRoutes(userId: string): Promise<string[]> {
   const { data, error } = await supabase
     .from('user_preferences')
     .select('hidden_routes')
@@ -14,16 +13,16 @@ export async function fetchHiddenRoutes(userId: string): Promise<RouteId[]> {
   // PGRST205: la tabla todavía no existe en el servidor (falta aplicar la migración)
   if (error?.code === 'PGRST205') throw new Error('Esta opción todavía no está activada en el servidor.');
   if (error) throw new Error(toUserMessage(error, 'No se pudieron cargar tus preferencias.'));
-  return parseHiddenRoutes(data?.hidden_routes);
+  return parseStoredRoutes(data?.hidden_routes);
 }
 
 export type SavePreferencesResult = { ok: true } | { ok: false; message: string };
 
-export async function saveHiddenRoutes(userId: string, hidden: readonly RouteId[]): Promise<SavePreferencesResult> {
+export async function saveStoredHiddenRoutes(userId: string, stored: readonly string[]): Promise<SavePreferencesResult> {
   try {
     const { error } = await supabase
       .from('user_preferences')
-      .upsert({ user_id: userId, hidden_routes: serializeHiddenRoutes(hidden) }, { onConflict: 'user_id' });
+      .upsert({ user_id: userId, hidden_routes: [...stored] }, { onConflict: 'user_id' });
     if (error) return { ok: false, message: toUserMessage(error, 'No se pudieron guardar tus preferencias.') };
     return { ok: true };
   } catch {

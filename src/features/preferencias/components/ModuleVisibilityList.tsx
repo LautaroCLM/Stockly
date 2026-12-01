@@ -4,7 +4,7 @@ import { Boxes, Check, Loader2, Lock } from 'lucide-react';
 import type { NavSection, RouteId } from '@/types';
 import { NAV_ICONS } from '@/components/layout/navIcons';
 import { Switch } from '@/components/ui/Switch';
-import { OPT_IN_ROUTES, canHideRoute } from '../hiddenRoutes';
+import { canHideRoute } from '../hiddenRoutes';
 import { canMoveRoute, canMoveSection, type Direction } from '../menuOrder';
 import { MoveButtons } from './MoveButtons';
 
@@ -17,6 +17,8 @@ interface ModuleVisibilityListProps {
   savingRoute: RouteId | null;
   savedRoute: RouteId | null;
   onToggle: (route: RouteId, visible: boolean) => void;
+  /** Módulos que vienen ocultos según el tipo de negocio de la empresa. */
+  defaultHidden: readonly RouteId[];
   onMoveRoute: (route: RouteId, direction: Direction) => void;
   onMoveSection: (title: string, direction: Direction) => void;
 }
@@ -39,7 +41,7 @@ const RowStatus: React.FC<{ saving: boolean; saved: boolean }> = ({ saving, save
 );
 
 /** Lista de módulos agrupada como el menú, con un interruptor para mostrar u ocultar cada uno y flechas para ordenarlos. */
-export const ModuleVisibilityList: React.FC<ModuleVisibilityListProps> = ({ sections, hidden, disabled, savingRoute, savedRoute, onToggle, onMoveRoute, onMoveSection }) => (
+export const ModuleVisibilityList: React.FC<ModuleVisibilityListProps> = ({ sections, hidden, disabled, savingRoute, savedRoute, onToggle, defaultHidden, onMoveRoute, onMoveSection }) => (
   <div className="space-y-5">
     {sections.map((section) => (
       <section key={section.title} className="space-y-1.5">
@@ -65,7 +67,7 @@ export const ModuleVisibilityList: React.FC<ModuleVisibilityListProps> = ({ sect
                 <label htmlFor={switchId} className={`flex-1 min-w-0 ${locked || disabled ? 'cursor-default' : 'cursor-pointer'}`}>
                   <span className={`block text-sm transition-colors duration-200 ${visible ? 'text-text-primary' : 'text-text-muted'}`}>{item.label}</span>
                   <span className="block text-[11px] text-text-muted">
-                    {locked ? 'Siempre visible' : visible ? 'Se ve en tu menú' : OPT_IN_ROUTES.includes(item.id) ? 'Viene oculto: activalo si lo usás' : 'Oculto en tu menú'}
+                    {locked ? 'Siempre visible' : visible ? 'Se ve en tu menú' : defaultHidden.includes(item.id) ? 'Viene oculto para tu tipo de negocio: activalo si lo usás' : 'Oculto en tu menú'}
                   </span>
                 </label>
                 <MoveButtons label={item.label} disabled={disabled}

@@ -58,5 +58,18 @@ export function useModuleToggle(preferences: HiddenRoutesState, labelOf: (route:
     notify({ message: 'Volviste a ver todos tus módulos', undo: { run: undoTo(previous) } });
   }, [hidden, save, notify, undoTo]);
 
-  return { toggle, showAll, savingRoute, savedRoute, isBusy: savingRoute !== null || isSavingAll, isSavingAll };
+  /** Vuelve al menú que viene con el tipo de negocio (borra lo que la persona mostró u ocultó). */
+  const resetToDefaults = useCallback(async (defaults: readonly RouteId[]) => {
+    const previous = hidden;
+    setIsSavingAll(true);
+    const result = await save([...defaults]);
+    setIsSavingAll(false);
+    if (!result.ok) {
+      notify({ message: result.message, tone: 'error' });
+      return;
+    }
+    notify({ message: 'Volviste al menú de tu tipo de negocio', undo: { run: undoTo(previous) } });
+  }, [hidden, save, notify, undoTo]);
+
+  return { toggle, showAll, resetToDefaults, savingRoute, savedRoute, isBusy: savingRoute !== null || isSavingAll, isSavingAll };
 }

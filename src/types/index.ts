@@ -11,6 +11,8 @@ export interface Company {
   timezone?: string;
   role?: 'master_admin' | 'employee';
   isOwner?: boolean;
+  /** Tipo de negocio (define los módulos visibles por defecto); ver features/companies/businessTypes. */
+  businessType?: string;
 }
 
 

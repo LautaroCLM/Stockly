@@ -42,6 +42,7 @@ export async function fetchUserCompanies(userId: string): Promise<Company[]> {
         timezone,
         is_active,
         owner_id,
+        business_type,
         created_at,
         updated_at
       )
@@ -71,6 +72,7 @@ export async function fetchUserCompanies(userId: string): Promise<Company[]> {
         timezone: comp.timezone,
         role: row.role as CompanyRole,
         isOwner: comp.owner_id === userId,
+        businessType: comp.business_type,
       });
     }
   }
@@ -124,4 +126,10 @@ export async function acceptCompanyInvitationRpc(token: string): Promise<string>
   }
 
   return data;
+}
+
+/** Cambia el tipo de negocio (módulos visibles por defecto). Solo el administrador; es solo visual. */
+export async function setCompanyBusinessTypeRpc(companyId: string, businessType: string): Promise<void> {
+  const { error } = await supabase.rpc('set_company_business_type', { p_company_id: companyId, p_business_type: businessType });
+  if (error) throw new Error(sanitizeRpcError(error, 'No se pudo cambiar el tipo de negocio.'));
 }

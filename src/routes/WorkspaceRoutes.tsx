@@ -15,6 +15,7 @@ import type { MenuOrderState } from '@/features/preferencias/hooks/useMenuOrder'
 import { atLeast, effectiveLevel } from '@/features/permisos/access';
 import type { ModuleKey, ModuleLevels } from '@/features/permisos/types';
 import { EmptyState } from '@/components/shared/EmptyState';
+import { defaultHiddenRoutes, toBusinessType } from '@/features/companies/businessTypes';
 import {
   DashboardPage,
   VentasPage,
@@ -173,7 +174,7 @@ export const WorkspaceRoutes: React.FC<WorkspaceRoutesProps> = (props) => {
     case 'fichaje':
       return <FichajePage company={company} />;
     case 'mis-preferencias':
-      return <PreferenciasPage sections={props.permittedSections} preferences={props.preferences} menuOrder={props.menuOrder} />;
+      return <PreferenciasPage sections={props.permittedSections} preferences={props.preferences} menuOrder={props.menuOrder} defaultHidden={defaultHiddenRoutes(toBusinessType(company.businessType))} />;
     case 'config-permisos':
       return <PermisosPage company={company} isMasterAdmin={isMasterAdmin} />;
     case 'auditoria':
