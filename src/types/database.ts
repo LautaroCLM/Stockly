@@ -1889,6 +1889,9 @@ isOneToOne: false
 "local_today":
 { Args: { "p_company_id": string }; Returns: string
                            },
+"log_backup_download":
+{ Args: { "p_company_id": string,"p_period": string,"p_sheets": (string)[] }; Returns: undefined
+                           },
 "machine_costs":
 { Args: { "p_company_id": string,"p_from": string,"p_to": string }; Returns: {
               "expenses_count": number,"fuel_total": number,"machine_id": string,"machine_name": string,"machine_type": string,"maintenance_total": number,"other_total": number,"status": string,"total": number

@@ -88,12 +88,8 @@ function downloadWithLink(blob: Blob, fileName: string): void {
   }, 60_000);
 }
 
-/**
- * Genera el .xlsx y lo guarda. Donde el navegador lo permite (Chrome, Edge, la app de escritorio) abre
- * el cuadro "Guardar como"; si no, lo descarga. El encabezado va en negrita y las columnas con un ancho cómodo.
- */
-export async function downloadSpreadsheet(table: ExportTable, fileName: string): Promise<SaveOutcome> {
-  const { default: writeXlsxFile } = await import('write-excel-file/universal');
+/** Datos de una hoja: encabezado en negrita y columnas con un ancho cómodo. */
+function sheetData(table: ExportTable) {
   const data = [
     table.headers.map((header) => ({ value: header, fontWeight: 'bold' as const })),
     ...table.rows.map((row) => row.map((cell) => (cell === null ? null : cell))),
@@ -102,8 +98,27 @@ export async function downloadSpreadsheet(table: ExportTable, fileName: string):
     const longest = table.rows.reduce((max, row) => Math.max(max, String(row[index] ?? '').length), header.length);
     return { width: Math.min(Math.max(longest + 2, 12), 50) };
   });
-  const blob = await writeXlsxFile(data, { columns }).toBlob();
+  return { data, columns };
+}
 
+/** Un archivo .xlsx con una hoja (o varias, cada una con su nombre). */
+export async function buildWorkbook(sheets: readonly { name: string; table: ExportTable }[]): Promise<Blob> {
+  const { default: writeXlsxFile } = await import('write-excel-file/universal');
+  if (sheets.length === 1) {
+    const { data, columns } = sheetData(sheets[0].table);
+    return writeXlsxFile(data, { columns }).toBlob();
+  }
+  return writeXlsxFile(sheets.map((sheet) => {
+    const { data, columns } = sheetData(sheet.table);
+    return { data, sheet: sheet.name, columns, stickyRowsCount: 1 };
+  })).toBlob();
+}
+
+/**
+ * Guarda el archivo. Donde el navegador lo permite (Chrome, Edge, la app de escritorio) abre
+ * el cuadro "Guardar como"; si no, lo descarga.
+ */
+export async function saveXlsxBlob(blob: Blob, fileName: string): Promise<SaveOutcome> {
   const picker = (window as unknown as { showSaveFilePicker?: SavePicker }).showSaveFilePicker;
   if (picker) {
     try {
@@ -119,4 +134,9 @@ export async function downloadSpreadsheet(table: ExportTable, fileName: string):
   }
   downloadWithLink(blob, fileName);
   return 'downloaded';
+}
+
+/** Genera el .xlsx de una tabla y lo guarda. */
+export async function downloadSpreadsheet(table: ExportTable, fileName: string): Promise<SaveOutcome> {
+  return saveXlsxBlob(await buildWorkbook([{ name: 'Hoja1', table }]), fileName);
 }

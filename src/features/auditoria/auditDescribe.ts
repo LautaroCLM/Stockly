@@ -26,6 +26,7 @@ export const AUDIT_TABLE_LABELS: Record<string, string> = {
   employees: 'Empleado',
   employee_schedules: 'Horario de empleado',
   attendance_records: 'Asistencia',
+  backup_exports: 'Respaldo de datos descargado',
 };
 
 export const AUDIT_ACTION_LABELS: Record<AuditAction, string> = {
