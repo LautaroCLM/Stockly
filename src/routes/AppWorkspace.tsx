@@ -25,6 +25,7 @@ import { useModulePermissions } from '@/features/permisos/hooks/useModulePermiss
 import { atLeast, effectiveLevel, isRouteVisible } from '@/features/permisos/access';
 import { useHiddenRoutes } from '@/features/preferencias/hooks/useHiddenRoutes';
 import { useMenuOrder } from '@/features/preferencias/hooks/useMenuOrder';
+import { useShortcuts } from '@/features/accesos/hooks/useShortcuts';
 import { defaultHiddenRoutes, toBusinessType } from '@/features/companies/businessTypes';
 import { useWorkspaceNav } from './useWorkspaceNav';
 import { useSaleFlow } from './useSaleFlow';
@@ -124,6 +125,7 @@ export const AppWorkspace: React.FC<AppWorkspaceProps> = ({
   // Menú: lo que permiten los permisos, menos lo que la persona ocultó en Mis preferencias
   const preferences = useHiddenRoutes(user.id, defaultHiddenRoutes(toBusinessType(activeCompany.businessType)));
   const menuOrder = useMenuOrder(user.id);
+  const shortcuts = useShortcuts(user.id);
   const nav = useWorkspaceNav(isMasterAdmin, permissions.levels, preferences, menuOrder.order);
 
   // Si le quitan el acceso a la pantalla en la que está, vuelve al inicio
@@ -197,6 +199,8 @@ export const AppWorkspace: React.FC<AppWorkspaceProps> = ({
           permittedSections={nav.permitted}
           preferences={preferences}
           menuOrder={menuOrder}
+          visibleSections={nav.visible}
+          shortcuts={shortcuts}
         />
         </Suspense>
         </ErrorBoundary>

@@ -12,6 +12,7 @@ import type { StockLotsState } from '@/features/vencimientos/hooks/useStockLots'
 import type { WarehousesState } from '@/features/depositos/hooks/useWarehouses';
 import type { HiddenRoutesState } from '@/features/preferencias/hooks/useHiddenRoutes';
 import type { MenuOrderState } from '@/features/preferencias/hooks/useMenuOrder';
+import type { ShortcutsState } from '@/features/accesos/hooks/useShortcuts';
 import { atLeast, effectiveLevel } from '@/features/permisos/access';
 import type { ModuleKey, ModuleLevels } from '@/features/permisos/types';
 import { EmptyState } from '@/components/shared/EmptyState';
@@ -77,6 +78,9 @@ interface WorkspaceRoutesProps {
   permittedSections: NavSection[];
   preferences: HiddenRoutesState;
   menuOrder: MenuOrderState;
+  /** Módulos visibles en el menú de la persona y sus accesos rápidos del Dashboard. */
+  visibleSections: NavSection[];
+  shortcuts: ShortcutsState;
 }
 
 const reloadCatalog = (catalog: WorkspaceRoutesProps['catalog'], context: string) => () => {
@@ -101,7 +105,8 @@ export const WorkspaceRoutes: React.FC<WorkspaceRoutesProps> = (props) => {
       return (
         <DashboardPage company={company} products={catalog.products} isMasterAdmin={isMasterAdmin}
           onNavigateToInventario={goTo('inventario')} onNavigateToHistorial={goTo('historial')} onNavigate={onNavigate}
-          onRestock={access('compras').canView ? props.onRequestRestock : undefined} />
+          onRestock={access('compras').canView ? props.onRequestRestock : undefined}
+          availableItems={props.visibleSections.flatMap((s) => s.items)} shortcuts={props.shortcuts} />
       );
     case 'inventario':
       return (

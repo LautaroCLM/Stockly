@@ -8,7 +8,9 @@ import { RecentActivityList } from './components/RecentActivityList';
 import { useDashboardData } from './hooks/useDashboardData';
 import { Button } from '@/components/ui/Button';
 import { ShoppingCart, RefreshCw, AlertTriangle, Loader2 } from 'lucide-react';
-import type { RouteId } from '@/types';
+import type { NavItem, RouteId } from '@/types';
+import { ShortcutsRow } from '@/features/accesos/components/ShortcutsRow';
+import type { ShortcutsState } from '@/features/accesos/hooks/useShortcuts';
 import { SetupGuideCard } from '@/features/guia/components/SetupGuideCard';
 import { useSetupGuide } from '@/features/guia/hooks/useSetupGuide';
 
@@ -23,6 +25,9 @@ interface DashboardPageProps {
   onNavigate: (route: RouteId) => void;
   /** Abre "Reponer stock bajo" en Compras (solo si se tiene acceso a Compras). */
   onRestock?: () => void;
+  /** Módulos que la persona ve en su menú: de ahí salen los accesos rápidos. */
+  availableItems: NavItem[];
+  shortcuts: ShortcutsState;
 }
 
 export const DashboardPage: React.FC<DashboardPageProps> = ({
@@ -33,6 +38,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
   onNavigateToHistorial,
   onNavigate,
   onRestock,
+  availableItems,
+  shortcuts,
 }) => {
   const { kpis, revenueHistory, criticalStock, activity, isLoading, error, reload } =
     useDashboardData(company.id, products);
@@ -77,6 +84,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           </Button>
         </div>
       </div>
+
+      <ShortcutsRow available={availableItems} businessType={company.businessType} shortcuts={shortcuts} onNavigate={onNavigate} />
 
       {error && (
         <div className="p-3.5 bg-danger/10 border border-danger/30 rounded-xl flex items-center justify-between text-xs text-danger">
