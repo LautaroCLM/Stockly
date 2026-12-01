@@ -9,6 +9,7 @@ import { NegativeStockPolicyCard } from './NegativeStockPolicyCard';
 import { CompanyIdentityCard } from './CompanyIdentityCard';
 import { BusinessTypeCard } from './BusinessTypeCard';
 import { BackupCard } from '@/features/respaldo/BackupCard';
+import { ClearInventoryCard } from '@/features/vaciado/ClearInventoryCard';
 import { IssuerDataCard } from '@/features/documentos/components/IssuerDataCard';
 import { ArcaSettingsCard } from '@/features/facturacion/components/ArcaSettingsCard';
 import { CompanyLogoCard } from '@/features/logo/components/CompanyLogoCard';
@@ -130,6 +131,8 @@ export const CompanySettingsPage: React.FC<CompanySettingsPageProps> = ({
       <ArcaSettingsCard company={company} isMasterAdmin={isMasterAdmin} />
 
       <CompanyIdentityCard company={company} settings={settings} />
+
+      {isMasterAdmin && <ClearInventoryCard company={company} />}
 
       {/* Modal para cambiar política de stock negativo */}
       <NegativeStockModal

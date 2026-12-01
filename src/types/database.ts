@@ -1805,6 +1805,9 @@ isOneToOne: false
 "cash_session_summary":
 { Args: { "p_company_id": string,"p_session_id": string }; Returns: Json
                            },
+"clear_inventory":
+{ Args: { "p_company_id": string,"p_confirm_name": string,"p_limit"?: number,"p_mode": string }; Returns: Json
+                           },
 "clock_in":
 { Args: { "p_company_id": string,"p_employee_id": string }; Returns: string
                            },
