@@ -2,8 +2,8 @@ import type { ColumnMapping, ImportField } from './columns';
 import { FIELD_INFO } from './columns';
 import { INDIVISIBLE_UNITS, cellText, parseDecimal, parseUnit } from './values';
 
-/** Máximo de productos por importación (el mismo límite que la base). */
-export const MAX_IMPORT_ROWS = 2000;
+/** Máximo de productos por archivo. Se envían en tandas (ver importChunks.ts); cada tanda tiene su propio tope en la base. */
+export const MAX_IMPORT_ROWS = 10000;
 
 export interface ImportOptions {
   /** Con qué se reconoce un producto que ya existe. */
@@ -217,7 +217,7 @@ export function buildImportPlan(
 
   plan.newCategories = [...newCategoryNames.values()];
   if (plan.rows.length + plan.toSkip > MAX_IMPORT_ROWS) {
-    plan.issues.unshift({ row: 0, message: `El archivo tiene más de ${MAX_IMPORT_ROWS} productos: dividilo en archivos más chicos.` });
+    plan.issues.unshift({ row: 0, message: `El archivo tiene más de ${MAX_IMPORT_ROWS.toLocaleString('es-AR')} productos: dividilo en archivos más chicos.` });
   }
   if (plan.rows.length === 0 && plan.toSkip === 0 && plan.issues.length === 0) {
     plan.issues.push({ row: 0, message: 'No se encontraron productos para importar: revisá las columnas elegidas.' });

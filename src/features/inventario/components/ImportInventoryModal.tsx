@@ -8,7 +8,7 @@ import type { ImportOptions } from '../excel/buildImport';
 import { detectMapping } from '../excel/columns';
 import type { ColumnMapping, ImportField } from '../excel/columns';
 import { readSpreadsheet } from '../excel/excelIO';
-import { importInventoryRpc } from '../api/inventoryImportApi';
+import { importInventoryInChunks } from '../api/inventoryImportApi';
 import type { InventoryImportResult } from '../api/inventoryImportApi';
 import type { Product } from '../types';
 import { ImportMappingTable } from './ImportMappingTable';
@@ -38,6 +38,7 @@ const ImportInventoryModalBody: React.FC<ImportInventoryModalProps> = ({ onClose
   const [acceptIssues, setAcceptIssues] = useState(false);
   const [isReading, setIsReading] = useState(false);
   const [isImporting, setIsImporting] = useState(false);
+  const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
   const [error, setError] = useState<{ message: string; uncertain?: boolean } | null>(null);
   const [result, setResult] = useState<InventoryImportResult | null>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -104,8 +105,10 @@ const ImportInventoryModalBody: React.FC<ImportInventoryModalProps> = ({ onClose
     if (!plan || blocked) return;
     setIsImporting(true);
     setError(null);
-    const outcome = await importInventoryRpc(companyId, plan.rows, options, idempotencyKeyRef.current);
+    setProgress({ done: 0, total: plan.rows.length });
+    const outcome = await importInventoryInChunks(companyId, plan.rows, options, idempotencyKeyRef.current, (done, total) => setProgress({ done, total }));
     setIsImporting(false);
+    setProgress(null);
     if (outcome.ok) {
       setResult(outcome.result);
       setStage('done');
@@ -140,7 +143,7 @@ const ImportInventoryModalBody: React.FC<ImportInventoryModalProps> = ({ onClose
             >
               {isReading ? <Loader2 size={28} className="mx-auto animate-spin text-primary" /> : <Upload size={28} className="mx-auto text-text-muted" />}
               <p className="text-sm font-semibold text-text-primary">{isReading ? 'Leyendo el archivo...' : 'Arrastrá tu archivo acá o elegilo'}</p>
-              <p className="text-xs text-text-muted leading-relaxed">Excel (.xlsx) o CSV, con una fila de encabezados y hasta 2.000 productos.</p>
+              <p className="text-xs text-text-muted leading-relaxed">Excel (.xlsx) o CSV, con una fila de encabezados y hasta 10.000 productos.</p>
               <input ref={fileInputRef} type="file" accept=".xlsx,.csv,.txt" className="hidden" aria-label="Archivo a importar"
                 onChange={(e) => { void loadFile(e.target.files?.[0]); e.target.value = ''; }} />
               <Button variant="primary" size="sm" disabled={isReading} onClick={() => fileInputRef.current?.click()}>Elegir archivo</Button>
@@ -174,6 +177,15 @@ const ImportInventoryModalBody: React.FC<ImportInventoryModalProps> = ({ onClose
               {result.stockEntries > 0 && <li>Stock sumado a {result.stockEntries} {result.stockEntries === 1 ? 'producto' : 'productos'} (queda en Movimientos de Stock)</li>}
               {result.categoriesCreated > 0 && <li>{result.categoriesCreated} {result.categoriesCreated === 1 ? 'categoría creada' : 'categorías creadas'}</li>}
             </ul>
+          </div>
+        )}
+
+        {progress && progress.total > 500 && (
+          <div className="space-y-1.5" role="status" aria-live="polite">
+            <div className="h-2 rounded-full bg-surface-2 overflow-hidden" role="progressbar" aria-valuemin={0} aria-valuemax={progress.total} aria-valuenow={progress.done}>
+              <div className="h-full bg-primary transition-all" style={{ width: `${Math.round((progress.done / progress.total) * 100)}%` }} />
+            </div>
+            <p className="text-[11px] text-text-muted">Importando… {progress.done.toLocaleString('es-AR')} de {progress.total.toLocaleString('es-AR')} productos. No cierres esta ventana.</p>
           </div>
         )}
 

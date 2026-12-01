@@ -2,6 +2,7 @@ import { supabase } from '@/lib/supabase';
 import { isNetworkOrUncertainError } from '@/lib/errorMessages';
 import type { Json } from '@/types/database';
 import type { ImportOptions, ImportRowPayload } from '../excel/buildImport';
+import { chunkIdempotencyKey, splitIntoChunks } from '../excel/importChunks';
 
 export interface InventoryImportResult {
   created: number;
@@ -31,8 +32,45 @@ function toUserMessage(message: string): string {
   return clean;
 }
 
+const emptyResult = (): InventoryImportResult => ({ created: 0, updated: 0, skipped: 0, stockEntries: 0, categoriesCreated: 0 });
+
 /**
- * Importa el inventario en una sola operación (todo o nada). La misma clave en un reintento
+ * Importa el archivo en tandas, una tras otra. Cada tanda es todo o nada; si una falla, las anteriores quedan guardadas
+ * y el mensaje lo dice. Reintentar con la misma clave devuelve lo ya guardado de cada tanda sin repetirlo.
+ */
+export async function importInventoryInChunks(
+  companyId: string,
+  rows: ImportRowPayload[],
+  options: ImportOptions,
+  baseKey: string,
+  onProgress: (done: number, total: number) => void
+): Promise<InventoryImportOutcome> {
+  const chunks = splitIntoChunks(rows);
+  const total = rows.length;
+  const sum = emptyResult();
+  let saved = 0;
+  onProgress(0, rows.length);
+  for (const [index, chunk] of chunks.entries()) {
+    const outcome = await importInventoryRpc(companyId, chunk, options, chunkIdempotencyKey(baseKey, index));
+    if (!outcome.ok) {
+      const progress = saved > 0
+        ? ` Se guardaron ${saved.toLocaleString('es-AR')} de ${total.toLocaleString('es-AR')} productos antes del problema; volvé a importar el mismo archivo para seguir (lo ya guardado no se repite).`
+        : '';
+      return { ...outcome, message: `${outcome.message}${progress}` };
+    }
+    saved += chunk.length;
+    sum.created += outcome.result.created;
+    sum.updated += outcome.result.updated;
+    sum.skipped += outcome.result.skipped;
+    sum.stockEntries += outcome.result.stockEntries;
+    sum.categoriesCreated += outcome.result.categoriesCreated;
+    onProgress(saved, rows.length);
+  }
+  return { ok: true, result: sum };
+}
+
+/**
+ * Importa un bloque de filas en una sola operación (todo o nada). La misma clave en un reintento
  * devuelve el resultado ya guardado, así que el stock no se suma dos veces.
  */
 export async function importInventoryRpc(

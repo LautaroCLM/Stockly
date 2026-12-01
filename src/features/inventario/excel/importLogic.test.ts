@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildImportPlan } from './buildImport';
 import type { ImportOptions } from './buildImport';
+import { chunkIdempotencyKey, splitIntoChunks } from './importChunks';
 import { detectMapping, normalizeHeader } from './columns';
 import { parseDecimal, parseUnit } from './values';
 
@@ -176,11 +177,25 @@ describe('plan de importación', () => {
     expect(empty.issues[0]?.message).toContain('No se encontraron productos');
   });
 
-  it('rechaza archivos con más de 2000 productos', () => {
-    const rows = Array.from({ length: 2001 }, (_, i) => [`S-${i}`, `P ${i}`, 1]);
-    const plan = buildImportPlan([header, ...rows], mapping, update, [], []);
+  it('acepta hasta 10.000 productos y rechaza más', () => {
+    const make = (n: number) => Array.from({ length: n }, (_, i) => [`S-${i}`, `P ${i}`, 1]);
+    const ok = buildImportPlan([header, ...make(10000)], mapping, update, [], []);
+    expect(ok.issues).toHaveLength(0);
+    expect(ok.rows).toHaveLength(10000);
+    const plan = buildImportPlan([header, ...make(10001)], mapping, update, [], []);
     expect(plan.issues[0]).toMatchObject({ row: 0 });
-    expect(plan.issues[0]?.message).toContain('más de 2000');
+    expect(plan.issues[0]?.message).toContain('más de 10.000');
+  });
+
+  it('parte las filas en tandas y deriva una clave estable por tanda', () => {
+    const chunks = splitIntoChunks(Array.from({ length: 1201 }, (_, i) => i));
+    expect(chunks.map((c) => c.length)).toEqual([500, 500, 201]);
+    expect(chunks.flat()[1200]).toBe(1200);
+    expect(splitIntoChunks([])).toEqual([]);
+    const base = '123e4567-e89b-42d3-a456-426614174000';
+    expect(chunkIdempotencyKey(base, 0)).toBe('123e4567-e89b-42d3-a456-426600000000');
+    expect(chunkIdempotencyKey(base, 19)).toBe('123e4567-e89b-42d3-a456-426600000013');
+    expect(chunkIdempotencyKey(base, 3)).toHaveLength(base.length);
   });
 
   it('los códigos de barras numéricos no salen en notación científica', () => {
