@@ -1,3 +1,5 @@
+import type { Sale } from '@/features/inventario/types';
+
 /** Producto del inventario (o promo de cocina) que se puede poner en un botón o en un combo. */
 export interface FoodProduct {
   id: string;
@@ -92,4 +94,18 @@ export interface PlacedOrder {
   notes: string;
   createdAt: string;
   kitchen: KitchenLine[];
+}
+
+/** Pedido ya cobrado, para el historial del mostrador. */
+export interface FoodHistoryOrder {
+  id: string;
+  saleId: string;
+  orderNumber: number;
+  orderDate: string;
+  createdAt: string;
+  customerName: string;
+  notes: string;
+  kitchen: KitchenLine[];
+  /** La venta con sus líneas y pagos (null si no se pudo leer). */
+  sale: Sale | null;
 }
