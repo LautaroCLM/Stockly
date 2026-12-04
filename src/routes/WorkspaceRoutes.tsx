@@ -40,7 +40,9 @@ import {
   ComprasPage,
   MembersPage,
   CompanySettingsPage,
+  PlataformaPage,
 } from './lazyPages';
+import { useIsPlatformAdmin } from '@/features/plataforma/context/PlatformAccessContext';
 
 interface WorkspaceRoutesProps {
   route: RouteId;
@@ -92,6 +94,7 @@ export const WorkspaceRoutes: React.FC<WorkspaceRoutesProps> = (props) => {
   const { route, onNavigate, company, isMasterAdmin, catalog, categories, suppliers, customers, members, settings, cart } =
     props;
   const goTo = (target: RouteId) => () => onNavigate(target);
+  const isPlatformAdmin = useIsPlatformAdmin();
   // Proveedores activos para elegir el habitual de cada producto
   const activeSuppliers = suppliers.suppliers.filter((s) => s.isActive).map((s) => ({ id: s.id, name: s.name }));
   // Acceso a un módulo configurable: ver (cargar la pantalla) y operar (modificar)
@@ -182,6 +185,8 @@ export const WorkspaceRoutes: React.FC<WorkspaceRoutesProps> = (props) => {
       return <PreferenciasPage sections={props.permittedSections} preferences={props.preferences} menuOrder={props.menuOrder} defaultHidden={defaultHiddenRoutes(toBusinessType(company.businessType))} />;
     case 'config-permisos':
       return <PermisosPage company={company} isMasterAdmin={isMasterAdmin} />;
+    case 'plataforma':
+      return isPlatformAdmin ? <PlataformaPage /> : <EmptyState routeId={route} onNavigateHome={goTo('dashboard')} />;
     case 'auditoria':
       return <AuditLogPage company={company} isMasterAdmin={isMasterAdmin} />;
     case 'proveedores':

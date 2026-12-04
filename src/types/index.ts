@@ -41,7 +41,8 @@ export type RouteId =
   | 'config-empresa'
   | 'config-miembros'
   | 'config-permisos'
-  | 'mis-preferencias';
+  | 'mis-preferencias'
+  | 'plataforma';
 
 export interface NavItem {
   id: RouteId;

@@ -1005,6 +1005,74 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"platform_admins": {
+                  Row: {
+                    "created_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"platform_company_payments": {
+                  Row: {
+                    "amount": number | null,"company_id": string,"created_at": string,"created_by": string | null,"id": string,"notes": string | null,"paid_on": string,"period": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount"?: number | null,"company_id": string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"notes"?: string | null,"paid_on": string,"period": string
+                  }
+                  Update: {
+                    "amount"?: number | null,"company_id"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"notes"?: string | null,"paid_on"?: string,"period"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "platform_company_payments_company_id_fkey"
+      columns: ["company_id"]
+isOneToOne: false
+      referencedRelation: "companies"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"platform_company_status": {
+                  Row: {
+                    "billing_mode": string,"billing_since": string,"company_id": string,"grace_days": number,"suspend_reason": string | null,"suspended_at": string | null,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "billing_mode"?: string,"billing_since"?: string,"company_id": string,"grace_days"?: number,"suspend_reason"?: string | null,"suspended_at"?: string | null,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "billing_mode"?: string,"billing_since"?: string,"company_id"?: string,"grace_days"?: number,"suspend_reason"?: string | null,"suspended_at"?: string | null,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "platform_company_status_company_id_fkey"
+      columns: ["company_id"]
+isOneToOne: true
+      referencedRelation: "companies"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"platform_user_status": {
+                  Row: {
+                    "suspend_reason": string | null,"suspended_at": string | null,"updated_at": string,"updated_by": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "suspend_reason"?: string | null,"suspended_at"?: string | null,"updated_at"?: string,"updated_by"?: string | null,"user_id": string
+                  }
+                  Update: {
+                    "suspend_reason"?: string | null,"suspended_at"?: string | null,"updated_at"?: string,"updated_by"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"price_change_batches": {
                   Row: {
                     "category_ids": (string)[],"company_id": string,"created_at": string,"created_by": string,"id": string,"items_count": number,"note": string | null,"percent": number,"reverted_at": string | null,"reverted_by": string | null,"reverted_items": number | null,"rounding_step": number,"status": string,"supplier_ids": (string)[]
@@ -1877,6 +1945,9 @@ isOneToOne: false
               "employee_level": string,"module": string
             }[]
                            },
+"get_my_platform_access":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "import_initial_stock":
 { Args: { "p_company_id": string,"p_idempotency_key": string,"p_items": Json }; Returns: Json
                            },
@@ -1888,6 +1959,9 @@ isOneToOne: false
                            },
 "invite_user_to_company":
 { Args: { "p_company_id": string,"p_email": string,"p_role": string }; Returns: string
+                           },
+"is_platform_admin":
+{ Args: Record<PropertyKey, never>; Returns: boolean
                            },
 "local_today":
 { Args: { "p_company_id": string }; Returns: string
@@ -1910,6 +1984,41 @@ isOneToOne: false
 { Args: { "p_company_id": string,"p_sale_ids": (string)[] }; Returns: {
               "amount": number,"return_number": string,"sale_id": string,"sale_return_id": string
             }[]
+                           },
+"platform_delete_payment":
+{ Args: { "p_payment_id": string }; Returns: undefined
+                           },
+"platform_list_companies":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "access_state": string,"access_until": string,"billing_mode": string,"billing_since": string,"company_id": string,"created_at": string,"grace_days": number,"is_active": boolean,"last_paid_on": string,"last_paid_period": string,"member_count": number,"name": string,"owner_email": string,"suspend_reason": string,"suspended_at": string,"tax_id": string
+            }[]
+                           },
+"platform_list_members":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "company_id": string,"is_active": boolean,"joined_at": string,"role": string,"user_id": string
+            }[]
+                           },
+"platform_list_payments":
+{ Args: { "p_company_id": string }; Returns: {
+              "amount": number,"created_at": string,"id": string,"notes": string,"paid_on": string,"period": string
+            }[]
+                           },
+"platform_list_users":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "created_at": string,"email": string,"full_name": string,"is_platform_admin": boolean,"last_sign_in_at": string,"suspend_reason": string,"suspended_at": string,"user_id": string
+            }[]
+                           },
+"platform_record_payment":
+{ Args: { "p_amount"?: number,"p_company_id": string,"p_notes"?: string,"p_paid_on": string,"p_period": string }; Returns: string
+                           },
+"platform_set_billing":
+{ Args: { "p_billing_mode": string,"p_company_id": string,"p_grace_days": number }; Returns: undefined
+                           },
+"platform_set_company_suspended":
+{ Args: { "p_company_id": string,"p_reason"?: string,"p_suspended": boolean }; Returns: undefined
+                           },
+"platform_set_user_suspended":
+{ Args: { "p_reason"?: string,"p_suspended": boolean,"p_user_id": string }; Returns: undefined
                            },
 "prepare_credit_note":
 { Args: { "p_company_id": string,"p_sale_id": string,"p_sale_return_id": string }; Returns: string

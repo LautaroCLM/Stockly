@@ -1,6 +1,7 @@
 import React from 'react';
 import { AuthProvider } from '@/features/auth/hooks/useAuth';
 import { CompanyProvider } from '@/features/companies/hooks/useCompany';
+import { PlatformAccessProvider } from '@/features/plataforma/context/PlatformAccessContext';
 import { AppAuthShell } from '@/routes/AppAuthShell';
 import { MotionProvider } from '@/lib/motion';
 import { PwaStatus } from '@/features/pwa/PwaStatus';
@@ -11,10 +12,12 @@ export const App: React.FC = () => (
   <MotionProvider>
     <ToastProvider>
       <AuthProvider>
-        <CompanyProvider>
-          <AppAuthShell />
-          <PwaStatus />
-        </CompanyProvider>
+        <PlatformAccessProvider>
+          <CompanyProvider>
+            <AppAuthShell />
+            <PwaStatus />
+          </CompanyProvider>
+        </PlatformAccessProvider>
       </AuthProvider>
     </ToastProvider>
   </MotionProvider>

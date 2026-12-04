@@ -38,6 +38,7 @@ export const DocumentosPage = lazyPage(() => import('@/features/documentos/Docum
 export const PreciosScreen = lazyPage(() => import('@/features/precios/PreciosScreen'), 'PreciosScreen');
 export const ComidasPage = lazyPage(() => import('@/features/comidas/ComidasPage'), 'ComidasPage');
 export const HistorialStockPage = lazyPage(() => import('@/features/historial/HistorialStockPage'), 'HistorialStockPage');
+export const PlataformaPage = lazyPage(() => import('@/features/plataforma/PlataformaPage'), 'PlataformaPage');
 export const AuditLogPage = lazyPage(() => import('@/features/auditoria/AuditLogPage'), 'AuditLogPage');
 export const CajaPage = lazyPage(() => import('@/features/caja/CajaPage'), 'CajaPage');
 export const FinanzasPage = lazyPage(() => import('@/features/finanzas/FinanzasPage'), 'FinanzasPage');

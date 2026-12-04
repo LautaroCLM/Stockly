@@ -1,12 +1,16 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 import { Building2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { StocklyLoadingScreen } from '@/components/shared/StocklyLoadingScreen';
+import { PageLoading } from '@/components/shared/PageLoading';
 import { useAuth } from '@/features/auth/hooks/useAuth';
 import { LoginPage } from '@/features/auth/components/LoginPage';
 import { useCompany } from '@/features/companies/hooks/useCompany';
 import { NoCompanyPage } from '@/features/companies/components/NoCompanyPage';
 import { WhatsNewGate } from '@/features/novedades/components/WhatsNewGate';
+import { usePlatformAccess } from '@/features/plataforma/context/PlatformAccessContext';
+import { AccountSuspendedScreen, CompanyBlockedScreen } from '@/features/plataforma/components/BlockedScreens';
+import { PlataformaPage } from '@/routes/lazyPages';
 import { AppWorkspace } from './AppWorkspace';
 
 const CompanyErrorScreen: React.FC<{ message: string; onRetry: () => void; onSignOut: () => void }> = ({
@@ -77,7 +81,16 @@ export const AppAuthShell: React.FC = () => {
   const { companies, activeCompany, userRole, isLoading: isCompanyLoading, error, selectCompany, refreshCompanies } =
     useCompany();
 
-  const isBooting = isAuthLoading || Boolean(user && isCompanyLoading);
+  const { access, isLoading: isPlatformLoading, refresh: refreshPlatform } = usePlatformAccess();
+  const [platformOpen, setPlatformOpen] = useState(false);
+
+  // Si la empresa abierta quedó bloqueada, se recargan las empresas (la base ya no la muestra)
+  const activeIsBlocked = Boolean(activeCompany && access?.blockedCompanies.some((c) => c.id === activeCompany.id));
+  useEffect(() => {
+    if (activeIsBlocked) void refreshCompanies();
+  }, [activeIsBlocked, refreshCompanies]);
+
+  const isBooting = isAuthLoading || Boolean(user && (isCompanyLoading || isPlatformLoading));
   const splash = useSplash(isBooting);
 
   // Después de la bienvenida, una recarga posterior de empresas muestra la pantalla sin fundido
@@ -86,8 +99,22 @@ export const AppAuthShell: React.FC = () => {
   let content: React.ReactNode;
   if (!user) {
     content = <LoginPage />;
+  } else if (access?.userSuspended) {
+    content = <AccountSuspendedScreen onSignOut={signOut} />;
+  } else if (platformOpen && access?.isPlatformAdmin) {
+    content = (
+      <Suspense fallback={<PageLoading />}>
+        <div className="min-h-screen bg-bg"><PlataformaPage onExit={() => setPlatformOpen(false)} /></div>
+      </Suspense>
+    );
   } else if (error) {
     content = <CompanyErrorScreen message={error} onRetry={refreshCompanies} onSignOut={signOut} />;
+  } else if ((!activeCompany || companies.length === 0) && access && access.blockedCompanies.length > 0) {
+    content = (
+      <CompanyBlockedScreen companies={access.blockedCompanies} isPlatformAdmin={access.isPlatformAdmin}
+        onOpenPlatform={() => setPlatformOpen(true)} onSignOut={signOut}
+        onRetry={() => { void refreshPlatform(); void refreshCompanies(); }} />
+    );
   } else if (!activeCompany || companies.length === 0) {
     content = <NoCompanyPage userEmail={user.email} userName={profile?.full_name} onSignOut={signOut} onRefresh={refreshCompanies} />;
   } else {
