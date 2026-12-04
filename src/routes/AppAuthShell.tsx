@@ -6,6 +6,7 @@ import { useAuth } from '@/features/auth/hooks/useAuth';
 import { LoginPage } from '@/features/auth/components/LoginPage';
 import { useCompany } from '@/features/companies/hooks/useCompany';
 import { NoCompanyPage } from '@/features/companies/components/NoCompanyPage';
+import { WhatsNewGate } from '@/features/novedades/components/WhatsNewGate';
 import { AppWorkspace } from './AppWorkspace';
 
 const CompanyErrorScreen: React.FC<{ message: string; onRetry: () => void; onSignOut: () => void }> = ({
@@ -91,15 +92,18 @@ export const AppAuthShell: React.FC = () => {
     content = <NoCompanyPage userEmail={user.email} userName={profile?.full_name} onSignOut={signOut} onRefresh={refreshCompanies} />;
   } else {
     content = (
-      <AppWorkspace
-        user={user}
-        profile={profile}
-        companies={companies}
-        activeCompany={activeCompany}
-        userRole={userRole}
-        onSelectCompany={(comp) => selectCompany(comp.id)}
-        onSignOut={signOut}
-      />
+      <>
+        <AppWorkspace
+          user={user}
+          profile={profile}
+          companies={companies}
+          activeCompany={activeCompany}
+          userRole={userRole}
+          onSelectCompany={(comp) => selectCompany(comp.id)}
+          onSignOut={signOut}
+        />
+        <WhatsNewGate />
+      </>
     );
   }
 
