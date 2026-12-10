@@ -261,14 +261,14 @@ isOneToOne: false
                   ]
                 },"companies": {
                   Row: {
-                    "allow_negative_stock": boolean,"business_type": string,"created_at": string,"created_by": string,"currency": string,"expiry_warning_days": number,"id": string,"is_active": boolean,"name": string,"owner_id": string,"tax_id": string | null,"timezone": string,"updated_at": string
+                    "allow_negative_stock": boolean,"business_type": string,"created_at": string,"created_by": string,"currency": string,"expiry_warning_days": number,"food_kitchen_enabled": boolean,"id": string,"is_active": boolean,"name": string,"owner_id": string,"tax_id": string | null,"timezone": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "allow_negative_stock"?: boolean,"business_type"?: string,"created_at"?: string,"created_by": string,"currency"?: string,"expiry_warning_days"?: number,"id"?: string,"is_active"?: boolean,"name": string,"owner_id": string,"tax_id"?: string | null,"timezone"?: string,"updated_at"?: string
+                    "allow_negative_stock"?: boolean,"business_type"?: string,"created_at"?: string,"created_by": string,"currency"?: string,"expiry_warning_days"?: number,"food_kitchen_enabled"?: boolean,"id"?: string,"is_active"?: boolean,"name": string,"owner_id": string,"tax_id"?: string | null,"timezone"?: string,"updated_at"?: string
                   }
                   Update: {
-                    "allow_negative_stock"?: boolean,"business_type"?: string,"created_at"?: string,"created_by"?: string,"currency"?: string,"expiry_warning_days"?: number,"id"?: string,"is_active"?: boolean,"name"?: string,"owner_id"?: string,"tax_id"?: string | null,"timezone"?: string,"updated_at"?: string
+                    "allow_negative_stock"?: boolean,"business_type"?: string,"created_at"?: string,"created_by"?: string,"currency"?: string,"expiry_warning_days"?: number,"food_kitchen_enabled"?: boolean,"id"?: string,"is_active"?: boolean,"name"?: string,"owner_id"?: string,"tax_id"?: string | null,"timezone"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -2128,6 +2128,9 @@ isOneToOne: false
                            },
 "set_company_business_type":
 { Args: { "p_business_type": string,"p_company_id": string }; Returns: undefined
+                           },
+"set_company_food_kitchen":
+{ Args: { "p_company_id": string,"p_enabled": boolean }; Returns: undefined
                            },
 "set_company_logo":
 { Args: { "p_company_id": string,"p_image": string }; Returns: undefined

@@ -3,7 +3,7 @@ import { groupsWithItems, sellablesByGroup } from './sellables';
 import type { FoodCatalog, FoodProduct } from './types';
 
 const product = (id: string, over: Partial<FoodProduct> = {}): FoodProduct => ({
-  id, name: id, sku: id, price: 100, stock: 5, isActive: true, tracksStock: true, foodOnly: false, ...over,
+  id, name: id, sku: id, barcode: '', price: 100, stock: 5, isActive: true, tracksStock: true, foodOnly: false, ...over,
 });
 
 const catalog = (over: Partial<FoodCatalog> = {}): FoodCatalog => ({
@@ -34,6 +34,10 @@ describe('sellablesByGroup', () => {
   it('un combo sin stock de un componente no se puede vender', () => {
     const map = sellablesByGroup(catalog({ products: [product('placer'), product('alfajor', { stock: 0 })] }));
     expect(map.get('g1')?.find((s) => s.id === 'c1')?.outOfStock).toBe(true);
+  });
+  it('sin comanda de cocina (kiosco) nada va a cocina', () => {
+    const map = sellablesByGroup(catalog(), false);
+    expect(map.get('g2')?.[0].inKitchen).toBe(false);
   });
   it('los productos y combos desactivados no aparecen', () => {
     const map = sellablesByGroup(catalog({ products: [product('placer', { isActive: false }), product('alfajor'), product('asado', { tracksStock: false })],

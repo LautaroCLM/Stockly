@@ -1,8 +1,9 @@
 import { supabase } from '@/lib/supabase';
 
-/** Línea de producto del catálogo, o artículo varios (descripción y precio, sin producto). */
+/** Línea de producto del catálogo, combo de Comidas (precio de la base) o artículo varios (descripción y precio, sin producto). */
 export type ProcessSaleItemPayload =
   | { product_id: string; quantity: number }
+  | { combo_id: string; quantity: number }
   | { description: string; unit_price: number; quantity: number };
 
 export interface ProcessSalePaymentPayload {

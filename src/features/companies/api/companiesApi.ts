@@ -43,6 +43,7 @@ export async function fetchUserCompanies(userId: string): Promise<Company[]> {
         is_active,
         owner_id,
         business_type,
+        food_kitchen_enabled,
         created_at,
         updated_at
       )
@@ -73,6 +74,7 @@ export async function fetchUserCompanies(userId: string): Promise<Company[]> {
         role: row.role as CompanyRole,
         isOwner: comp.owner_id === userId,
         businessType: comp.business_type,
+        foodKitchenEnabled: comp.food_kitchen_enabled,
       });
     }
   }
@@ -132,4 +134,10 @@ export async function acceptCompanyInvitationRpc(token: string): Promise<string>
 export async function setCompanyBusinessTypeRpc(companyId: string, businessType: string): Promise<void> {
   const { error } = await supabase.rpc('set_company_business_type', { p_company_id: companyId, p_business_type: businessType });
   if (error) throw new Error(sanitizeRpcError(error, 'No se pudo cambiar el tipo de negocio.'));
+}
+
+/** Prende o apaga la comanda de cocina del mostrador (apagada: venta rápida de kiosco). Solo el administrador. */
+export async function setCompanyFoodKitchenRpc(companyId: string, enabled: boolean): Promise<void> {
+  const { error } = await supabase.rpc('set_company_food_kitchen', { p_company_id: companyId, p_enabled: enabled });
+  if (error) throw new Error(sanitizeRpcError(error, 'No se pudo cambiar la comanda de cocina.'));
 }

@@ -11,7 +11,7 @@ export async function fetchFoodCatalog(companyId: string): Promise<FoodCatalog> 
   const [products, combos, comboItems, groups, buttons, kitchen] = await Promise.all([
     fetchAllRows((from, to) =>
       supabase.from('products')
-        .select('id, name, sku, selling_price, current_stock, is_active, tracks_stock, food_only')
+        .select('id, name, sku, barcode, selling_price, current_stock, is_active, tracks_stock, food_only')
         .eq('company_id', companyId).order('name', { ascending: true }).order('id', { ascending: true }).range(from, to)),
     supabase.from('food_combos').select('id, name, price, in_kitchen, is_active').eq('company_id', companyId).order('name'),
     supabase.from('food_combo_items').select('combo_id, product_id, quantity').eq('company_id', companyId),
@@ -32,7 +32,7 @@ export async function fetchFoodCatalog(companyId: string): Promise<FoodCatalog> 
 
   return {
     products: products.data.map((r): FoodProduct => ({
-      id: r.id, name: r.name, sku: r.sku, price: Number(r.selling_price), stock: Number(r.current_stock),
+      id: r.id, name: r.name, sku: r.sku, barcode: r.barcode ?? '', price: Number(r.selling_price), stock: Number(r.current_stock),
       isActive: r.is_active, tracksStock: r.tracks_stock, foodOnly: r.food_only,
     })),
     combos: (combos.data ?? []).map((r): FoodCombo => ({

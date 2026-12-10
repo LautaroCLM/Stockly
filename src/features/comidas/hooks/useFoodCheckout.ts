@@ -5,7 +5,7 @@ import { fromHundredths, toHundredths } from '@/lib/decimal';
 import { isIdempotencyMismatchError } from '@/features/inventario/saleIntent';
 import { useSaleIntent } from '@/features/inventario/hooks/useSaleIntent';
 import type { PaymentEntry, Sale } from '@/features/inventario/types';
-import { processFoodSale } from '../api/foodSaleApi';
+import { processQuickSale, processFoodSale, type FoodSaleResponse } from '../api/foodSaleApi';
 import { buildSaleItems, kitchenLines } from '../orderMath';
 import type { PlacedOrder } from '../types';
 import type { FoodOrderState } from './useFoodOrder';
@@ -13,6 +13,8 @@ import type { FoodOrderState } from './useFoodOrder';
 interface Options {
   companyId: string;
   order: FoodOrderState;
+  /** Con comanda de cocina: pedido numerado. Sin ella (kiosco): venta normal, sin pedido. */
+  kitchen: boolean;
   /** Una venta confirmada: pedido para la comanda y comprobante para el cliente. */
   onPlaced: (placed: PlacedOrder, sale: Sale) => void;
 }
@@ -23,7 +25,7 @@ type ConfirmResult = { success: boolean; error?: string };
  * Cobro del pedido: misma clave de idempotencia en los reintentos del mismo cobro
  * (el servidor no duplica la venta ni el número de pedido).
  */
-export function useFoodCheckout({ companyId, order, onPlaced }: Options) {
+export function useFoodCheckout({ companyId, order, kitchen, onPlaced }: Options) {
   const [isOpen, setIsOpen] = useState(false);
   const busyRef = useRef(false);
   const { acquireKey, markUncertain, reset } = useSaleIntent();
@@ -37,24 +39,28 @@ export function useFoodCheckout({ companyId, order, onPlaced }: Options) {
     busyRef.current = true;
     try {
       const items = buildSaleItems(lines);
-      const kitchen = kitchenLines(lines);
+      // Sin comanda (kiosco) no viajan cocina, nombre ni nota: es una venta común
+      const kitchenItems = kitchen ? kitchenLines(lines) : [];
       const request = {
-        companyId, items, kitchen, customerName: customerName.trim(), notes: notes.trim(), customerId: customerId ?? null,
+        companyId, items, kitchen: kitchenItems, customerId: customerId ?? null,
+        customerName: kitchen ? customerName.trim() : '', notes: kitchen ? notes.trim() : '',
         payments: payments.map((p) => ({ method: p.method, amount: p.amount })),
       };
       const key = acquireKey(companyId, JSON.stringify(request));
-      const res = await processFoodSale({ ...request, idempotencyKey: key });
+      const res: FoodSaleResponse = kitchen
+        ? await processFoodSale({ ...request, idempotencyKey: key })
+        : await processQuickSale({ ...request, idempotencyKey: key });
       reset();
       playSaleSound();
 
-      const name = customerName.trim();
+      const name = request.customerName;
       const placed: PlacedOrder = {
         saleId: res.sale_id, saleNumber: res.sale_number, orderNumber: res.order_number, orderDate: res.order_date,
-        customerName: name, notes: notes.trim(), createdAt: res.created_at, kitchen,
+        customerName: name, notes: request.notes, createdAt: res.created_at, kitchen: kitchenItems,
       };
       const sale: Sale = {
         id: res.sale_id, tenantId: companyId, saleNumber: res.sale_number, createdAt: res.created_at,
-        clientName: `Pedido N° ${res.order_number}${name ? ` · ${name}` : ''}`,
+        clientName: kitchen ? `Pedido N° ${res.order_number}${name ? ` · ${name}` : ''}` : 'Consumidor final',
         customerId: customerId ?? null,
         items: lines.map((l) => ({
           productId: l.refId, sku: '', name: l.name, unitPrice: l.unitPrice, quantity: l.quantity,
@@ -81,7 +87,7 @@ export function useFoodCheckout({ companyId, order, onPlaced }: Options) {
     } finally {
       busyRef.current = false;
     }
-  }, [companyId, lines, customerName, notes, order, onPlaced, acquireKey, markUncertain, reset]);
+  }, [companyId, kitchen, lines, customerName, notes, order, onPlaced, acquireKey, markUncertain, reset]);
 
   return { isOpen, open: useCallback(() => setIsOpen(true), []), close: useCallback(() => setIsOpen(false), []), confirm, total };
 }

@@ -24,8 +24,8 @@ export const BUSINESS_TYPES: readonly BusinessTypeInfo[] = [
   {
     id: 'kiosco',
     label: 'Kiosco o almacén',
-    description: 'Venta de mostrador y stock. Sin Máquinas, Atmosférico, Municipio ni Comidas.',
-    hiddenRoutes: ['maquinas', 'atmosferico', 'municipio', 'comidas'],
+    description: 'Venta rápida de mostrador (botones y lector de códigos) y stock. Sin Máquinas, Atmosférico ni Municipio.',
+    hiddenRoutes: ['maquinas', 'atmosferico', 'municipio'],
   },
   {
     id: 'ferreteria',

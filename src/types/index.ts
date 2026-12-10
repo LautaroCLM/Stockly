@@ -13,6 +13,8 @@ export interface Company {
   isOwner?: boolean;
   /** Tipo de negocio (define los módulos visibles por defecto); ver features/companies/businessTypes. */
   businessType?: string;
+  /** El mostrador usa comanda de cocina (pedido numerado). false: venta rápida de kiosco. */
+  foodKitchenEnabled?: boolean;
 }
 
 

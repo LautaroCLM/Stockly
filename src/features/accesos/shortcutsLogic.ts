@@ -11,7 +11,7 @@ const EXCLUDED: ReadonlySet<RouteId> = new Set<RouteId>(['dashboard']);
 const GENERAL: readonly RouteId[] = ['inventario', 'caja', 'ventas', 'compras', 'clientes', 'finanzas'];
 export const DEFAULT_SHORTCUTS: Record<BusinessType, readonly RouteId[]> = {
   general: GENERAL,
-  kiosco: ['inventario', 'caja', 'ventas', 'historial', 'compras', 'gastos'],
+  kiosco: ['comidas', 'inventario', 'caja', 'ventas', 'compras', 'gastos'],
   ferreteria: ['inventario', 'documentos', 'ventas', 'compras', 'clientes', 'precios'],
   gastronomia: ['comidas', 'inventario', 'caja', 'ventas', 'compras', 'gastos'],
   constructora: ['documentos', 'compras', 'maquinas', 'gastos', 'clientes', 'finanzas'],

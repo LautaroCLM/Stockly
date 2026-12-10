@@ -22,9 +22,10 @@ export const CompanyProvider: React.FC<{ children: ReactNode }> = ({ children })
   const companiesRef = useRef<Company[]>([]);
   companiesRef.current = companies;
 
-  const loadCompanies = useCallback(async (userId: string, preferredCompanyId?: string) => {
+  /** silent: recarga sin pantalla de carga (la app sigue montada y no pierde la pantalla en la que estaba). */
+  const loadCompanies = useCallback(async (userId: string, preferredCompanyId?: string, silent = false) => {
     const isCurrent = () => isMountedRef.current && currentUserIdRef.current === userId;
-    setIsLoading(true);
+    if (!silent) setIsLoading(true);
     setError(null);
     try {
       const list = await fetchUserCompanies(userId);
@@ -70,7 +71,8 @@ export const CompanyProvider: React.FC<{ children: ReactNode }> = ({ children })
   }, []);
 
   const refreshCompanies = useCallback(async () => {
-    if (user?.id) await loadCompanies(user.id);
+    // Con empresas ya cargadas (ej. tras cambiar un ajuste) se recarga en silencio; si no, con pantalla de carga
+    if (user?.id) await loadCompanies(user.id, undefined, companiesRef.current.length > 0);
   }, [user?.id, loadCompanies]);
 
   /** Crea o canjea y, si el usuario sigue siendo el mismo, entra a la empresa resultante. */

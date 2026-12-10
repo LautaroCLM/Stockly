@@ -40,11 +40,11 @@ describe('packs de módulos', () => {
 describe('menú según el tipo de negocio', () => {
   const ids = (hidden: Set<string>) => applyHiddenRoutes(NAV_SECTIONS, hidden as never).flatMap((s) => s.items.map((i) => i.id));
 
-  it('un kiosco no ve Máquinas ni Comidas; una constructora ve Máquinas y no Comidas', () => {
+  it('un kiosco ve el Mostrador y no Máquinas; una constructora ve Máquinas y no Comidas', () => {
     const kiosco = ids(new Set(parseHiddenRoutes([], defaultHiddenRoutes('kiosco'))));
     const obra = ids(new Set(parseHiddenRoutes([], defaultHiddenRoutes('constructora'))));
     expect(kiosco).not.toContain('maquinas');
-    expect(kiosco).not.toContain('comidas');
+    expect(kiosco).toContain('comidas');
     expect(obra).toContain('maquinas');
     expect(obra).toContain('atmosferico');
     expect(obra).not.toContain('comidas');
@@ -58,9 +58,9 @@ describe('menú según el tipo de negocio', () => {
   it('lo que la persona mostró u ocultó pesa más que el pack', () => {
     const defaults = defaultHiddenRoutes('kiosco');
     // Muestra Máquinas (que el pack oculta) y oculta Gastos (que el pack muestra)
-    const stored = serializeHiddenRoutes(['atmosferico', 'municipio', 'comidas', 'gastos'], defaults);
+    const stored = serializeHiddenRoutes(['atmosferico', 'municipio', 'gastos'], defaults);
     expect(stored).toEqual(['gastos', 'show:maquinas']);
-    expect(parseHiddenRoutes(stored, defaults)).toEqual(['atmosferico', 'comidas', 'gastos', 'municipio']);
+    expect(parseHiddenRoutes(stored, defaults)).toEqual(['atmosferico', 'gastos', 'municipio']);
   });
   it('si no cambió nada, no se guarda nada', () => {
     const defaults = defaultHiddenRoutes('gastronomia');

@@ -1,4 +1,5 @@
 import { supabase } from '@/lib/supabase';
+import { processSaleRpc } from '@/features/inventario/api/salesApi';
 import type { KitchenLine } from '../types';
 import type { SaleItemPayload } from '../orderMath';
 
@@ -42,4 +43,19 @@ export async function processFoodSale(p: FoodSaleParams): Promise<FoodSaleRespon
   });
   if (error) throw new Error(error.message);
   return data as FoodSaleResponse;
+}
+
+/**
+ * Venta rápida sin comanda (kiosco): una venta común con process_sale, sin pedido de cocina.
+ * Devuelve la misma forma que la venta de comidas, con número de pedido 0.
+ */
+export async function processQuickSale(p: FoodSaleParams): Promise<FoodSaleResponse> {
+  const res = await processSaleRpc({
+    companyId: p.companyId, idempotencyKey: p.idempotencyKey, items: p.items, payments: p.payments,
+    customerId: p.customerId ?? null, sellerEmployeeId: p.sellerEmployeeId ?? null,
+  });
+  return {
+    sale_id: res.sale_id, sale_number: res.sale_number, total_amount: res.total_amount, subtotal: res.subtotal,
+    discount: res.discount, created_at: res.created_at, order_number: 0, order_date: '',
+  };
 }

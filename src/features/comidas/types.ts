@@ -5,6 +5,8 @@ export interface FoodProduct {
   id: string;
   name: string;
   sku: string;
+  /** Código de barras ('' si no tiene): para el lector del mostrador. */
+  barcode: string;
   price: number;
   stock: number;
   isActive: boolean;
