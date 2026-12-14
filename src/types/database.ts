@@ -927,6 +927,58 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"machine_expense_details": {
+                  Row: {
+                    "company_id": string,"created_at": string,"expense_id": string,"hour_meter": number | null,"liters": number | null,"maintenance_kind": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "company_id": string,"created_at"?: string,"expense_id": string,"hour_meter"?: number | null,"liters"?: number | null,"maintenance_kind"?: string | null
+                  }
+                  Update: {
+                    "company_id"?: string,"created_at"?: string,"expense_id"?: string,"hour_meter"?: number | null,"liters"?: number | null,"maintenance_kind"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "machine_expense_details_company_id_fkey"
+      columns: ["company_id"]
+isOneToOne: false
+      referencedRelation: "companies"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "machine_expense_details_expense_id_fkey"
+      columns: ["expense_id"]
+isOneToOne: true
+      referencedRelation: "expenses"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"machine_jobs": {
+                  Row: {
+                    "company_id": string,"created_at": string,"created_by": string,"customer_name": string | null,"end_time": string | null,"hours": number,"id": string,"job_date": string,"machine_id": string,"notes": string | null,"operator_name": string | null,"price_per_hour": number,"start_time": string | null,"status": string,"total": number | null,"void_reason": string | null,"voided_at": string | null,"voided_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "company_id": string,"created_at"?: string,"created_by": string,"customer_name"?: string | null,"end_time"?: string | null,"hours": number,"id"?: string,"job_date": string,"machine_id": string,"notes"?: string | null,"operator_name"?: string | null,"price_per_hour"?: number,"start_time"?: string | null,"status"?: string,"total"?: never,"void_reason"?: string | null,"voided_at"?: string | null,"voided_by"?: string | null
+                  }
+                  Update: {
+                    "company_id"?: string,"created_at"?: string,"created_by"?: string,"customer_name"?: string | null,"end_time"?: string | null,"hours"?: number,"id"?: string,"job_date"?: string,"machine_id"?: string,"notes"?: string | null,"operator_name"?: string | null,"price_per_hour"?: number,"start_time"?: string | null,"status"?: string,"total"?: never,"void_reason"?: string | null,"voided_at"?: string | null,"voided_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "fk_machine_jobs_machine"
+      columns: ["company_id","machine_id"]
+isOneToOne: false
+      referencedRelation: "machines"
+      referencedColumns: ["company_id","id"]
+    },{
+      foreignKeyName: "machine_jobs_company_id_fkey"
+      columns: ["company_id"]
+isOneToOne: false
+      referencedRelation: "companies"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"machines": {
                   Row: {
                     "brand": string | null,"company_id": string,"created_at": string,"created_by": string,"id": string,"identifier": string | null,"machine_type": string,"model": string | null,"model_year": number | null,"name": string,"notes": string | null,"status": string,"updated_at": string
@@ -1515,6 +1567,58 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"service_order_payments": {
+                  Row: {
+                    "amount": number,"cash_movement_id": string | null,"company_id": string,"created_at": string,"created_by": string,"id": string,"kind": string,"notes": string | null,"order_id": string,"payment_date": string,"payment_method": string,"status": string,"void_reason": string | null,"voided_at": string | null,"voided_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount": number,"cash_movement_id"?: string | null,"company_id": string,"created_at"?: string,"created_by": string,"id"?: string,"kind": string,"notes"?: string | null,"order_id": string,"payment_date": string,"payment_method": string,"status"?: string,"void_reason"?: string | null,"voided_at"?: string | null,"voided_by"?: string | null
+                  }
+                  Update: {
+                    "amount"?: number,"cash_movement_id"?: string | null,"company_id"?: string,"created_at"?: string,"created_by"?: string,"id"?: string,"kind"?: string,"notes"?: string | null,"order_id"?: string,"payment_date"?: string,"payment_method"?: string,"status"?: string,"void_reason"?: string | null,"voided_at"?: string | null,"voided_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "fk_service_payments_order"
+      columns: ["company_id","order_id"]
+isOneToOne: false
+      referencedRelation: "service_orders"
+      referencedColumns: ["company_id","id"]
+    },{
+      foreignKeyName: "service_order_payments_cash_movement_id_fkey"
+      columns: ["cash_movement_id"]
+isOneToOne: false
+      referencedRelation: "cash_movements"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "service_order_payments_company_id_fkey"
+      columns: ["company_id"]
+isOneToOne: false
+      referencedRelation: "companies"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"service_orders": {
+                  Row: {
+                    "address": string | null,"client_name": string | null,"client_phone": string | null,"company_id": string,"created_at": string,"created_by": string,"description": string | null,"due_date": string | null,"expedient_number": string | null,"id": string,"kind": string,"notes": string | null,"order_date": string,"order_number": number,"paid_total": number,"purchase_order": string | null,"status": string,"total": number,"updated_at": string,"void_reason": string | null,"voided_at": string | null,"voided_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "address"?: string | null,"client_name"?: string | null,"client_phone"?: string | null,"company_id": string,"created_at"?: string,"created_by": string,"description"?: string | null,"due_date"?: string | null,"expedient_number"?: string | null,"id"?: string,"kind": string,"notes"?: string | null,"order_date": string,"order_number": number,"paid_total"?: number,"purchase_order"?: string | null,"status"?: string,"total": number,"updated_at"?: string,"void_reason"?: string | null,"voided_at"?: string | null,"voided_by"?: string | null
+                  }
+                  Update: {
+                    "address"?: string | null,"client_name"?: string | null,"client_phone"?: string | null,"company_id"?: string,"created_at"?: string,"created_by"?: string,"description"?: string | null,"due_date"?: string | null,"expedient_number"?: string | null,"id"?: string,"kind"?: string,"notes"?: string | null,"order_date"?: string,"order_number"?: number,"paid_total"?: number,"purchase_order"?: string | null,"status"?: string,"total"?: number,"updated_at"?: string,"void_reason"?: string | null,"voided_at"?: string | null,"voided_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "service_orders_company_id_fkey"
+      columns: ["company_id"]
+isOneToOne: false
+      referencedRelation: "companies"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"stock_lot_allocations": {
                   Row: {
                     "company_id": string,"created_at": string,"direction": string,"id": string,"lot_id": string,"movement_id": string,"quantity": number
@@ -1907,6 +2011,9 @@ isOneToOne: false
 "create_food_product":
 { Args: { "p_company_id": string,"p_in_kitchen"?: boolean,"p_name": string,"p_price": number }; Returns: string
                            },
+"create_machine_job":
+{ Args: { "p_company_id": string,"p_customer_name": string,"p_end_time": string,"p_hours": number,"p_job_date": string,"p_machine_id": string,"p_notes": string,"p_operator_name": string,"p_price_per_hour": number,"p_start_time": string }; Returns: string
+                           },
 "create_product":
 { Args: { "p_barcode"?: string,"p_category_id"?: string,"p_company_id": string,"p_cost_price"?: number,"p_description"?: string,"p_min_stock"?: number,"p_name": string,"p_selling_price"?: number,"p_sku": string,"p_supplier_id"?: string,"p_unit"?: string }; Returns: string
                            },
@@ -1963,6 +2070,11 @@ isOneToOne: false
 "is_platform_admin":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
+"list_machine_expenses":
+{ Args: { "p_company_id": string,"p_from": string,"p_kind": string,"p_to": string }; Returns: {
+              "amount": number,"category": string,"created_at": string,"description": string,"expense_date": string,"expense_id": string,"hour_meter": number,"liters": number,"machine_id": string,"machine_name": string,"maintenance_kind": string,"payment_method": string
+            }[]
+                           },
 "local_today":
 { Args: { "p_company_id": string }; Returns: string
                            },
@@ -1972,6 +2084,11 @@ isOneToOne: false
 "machine_costs":
 { Args: { "p_company_id": string,"p_from": string,"p_to": string }; Returns: {
               "expenses_count": number,"fuel_total": number,"machine_id": string,"machine_name": string,"machine_type": string,"maintenance_total": number,"other_total": number,"status": string,"total": number
+            }[]
+                           },
+"machine_stats":
+{ Args: { "p_company_id": string,"p_from": string,"p_to": string }; Returns: {
+              "expenses_total": number,"fuel_liters": number,"fuel_total": number,"hours_total": number,"income_total": number,"jobs_count": number,"machine_id": string,"machine_name": string,"machine_type": string,"maintenance_total": number,"other_total": number,"status": string
             }[]
                            },
 "open_cash_session":
@@ -2068,8 +2185,14 @@ isOneToOne: false
 "register_customer_payment":
 { Args: { "p_company_id": string,"p_customer_id": string,"p_idempotency_key": string,"p_into_cash": boolean,"p_notes": string,"p_payments": Json }; Returns: Json
                            },
+"register_machine_expense":
+{ Args: { "p_amount": number,"p_company_id": string,"p_description": string,"p_expense_date": string,"p_hour_meter": number,"p_kind": string,"p_liters": number,"p_machine_id": string,"p_maintenance_kind": string,"p_pay_from_cash": boolean,"p_payment_method": string }; Returns: string
+                           },
 "register_physical_count":
 { Args: { "p_company_id": string,"p_counted_quantity": number,"p_idempotency_key": string,"p_notes"?: string,"p_product_id": string,"p_reference_doc"?: string }; Returns: Json
+                           },
+"register_service_payment":
+{ Args: { "p_amount": number,"p_company_id": string,"p_notes": string,"p_order_id": string,"p_payment_date": string,"p_payment_method": string }; Returns: Json
                            },
 "register_stock_adjustment":
 { Args: { "p_company_id": string,"p_direction": string,"p_idempotency_key": string,"p_notes"?: string,"p_product_id": string,"p_quantity": number,"p_reason": string,"p_reference_doc"?: string }; Returns: Json
@@ -2219,6 +2342,9 @@ isOneToOne: false
 "upsert_machine":
 { Args: { "p_brand": string,"p_company_id": string,"p_identifier": string,"p_machine_id": string,"p_machine_type": string,"p_model": string,"p_model_year": number,"p_name": string,"p_notes": string,"p_status": string }; Returns: string
                            },
+"upsert_service_order":
+{ Args: { "p_address": string,"p_client_name": string,"p_client_phone": string,"p_company_id": string,"p_description": string,"p_due_date": string,"p_expedient_number": string,"p_kind": string,"p_notes": string,"p_order_date": string,"p_order_id": string,"p_purchase_order": string,"p_total": number }; Returns: string
+                           },
 "upsert_supplier":
 { Args: { "p_address"?: string,"p_company_id": string,"p_contact_name"?: string,"p_email"?: string,"p_is_active"?: boolean,"p_name": string,"p_phone"?: string,"p_supplier_id"?: string,"p_tax_id"?: string }; Returns: string
                            },
@@ -2241,6 +2367,15 @@ isOneToOne: false
                            },
 "void_expense":
 { Args: { "p_company_id": string,"p_expense_id": string,"p_reason": string }; Returns: Json
+                           },
+"void_machine_job":
+{ Args: { "p_company_id": string,"p_job_id": string,"p_reason": string }; Returns: undefined
+                           },
+"void_service_order":
+{ Args: { "p_company_id": string,"p_order_id": string,"p_reason": string }; Returns: undefined
+                           },
+"void_service_payment":
+{ Args: { "p_company_id": string,"p_payment_id": string,"p_reason": string }; Returns: undefined
                            },
 "void_supplier_payment":
 { Args: { "p_company_id": string,"p_payment_id": string,"p_reason": string }; Returns: Json

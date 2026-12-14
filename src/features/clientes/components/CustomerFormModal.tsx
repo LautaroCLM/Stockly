@@ -194,7 +194,7 @@ const CustomerFormModalBody: React.FC<CustomerFormModalProps> = ({
           <CustomerPriceListField lists={priceLists} value={priceListId} disabled={isSubmitting} onChange={setPriceListId} />
           <label className="flex items-center gap-2 text-xs text-text-secondary cursor-pointer">
             <input type="checkbox" checked={isMunicipality} disabled={isSubmitting} onChange={(e) => setIsMunicipality(e.target.checked)} />
-            Es municipio u organismo público (aparece en el módulo Municipio)
+            Es municipio u organismo público
           </label>
 
           {/* Footer buttons */}

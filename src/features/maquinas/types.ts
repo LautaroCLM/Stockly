@@ -66,3 +66,88 @@ export interface MachineCost {
 }
 
 export type MachineActionResult = { ok: true } | { ok: false; message: string; uncertain?: boolean };
+
+/** Trabajo realizado con una máquina: horas x precio por hora = total generado. */
+export interface MachineJob {
+  id: string;
+  machineId: string;
+  machineName: string;
+  date: string;
+  customerName: string | null;
+  operatorName: string | null;
+  startTime: string | null;
+  endTime: string | null;
+  hours: number;
+  pricePerHour: number;
+  total: number;
+  notes: string | null;
+}
+
+/** Valores del formulario de trabajo, tal como los escribe el usuario. */
+export interface MachineJobInput {
+  machineId: string;
+  date: string;
+  customerName: string;
+  operatorName: string;
+  startTime: string;
+  endTime: string;
+  hours: string;
+  pricePerHour: string;
+  notes: string;
+}
+
+export const MACHINE_EXPENSE_KINDS = ['combustible', 'mantenimiento'] as const;
+export type MachineExpenseKind = (typeof MACHINE_EXPENSE_KINDS)[number];
+
+export const MAINTENANCE_KINDS = ['service', 'reparacion', 'repuesto', 'otro'] as const;
+export type MaintenanceKind = (typeof MAINTENANCE_KINDS)[number];
+
+export const MAINTENANCE_KIND_LABELS: Record<MaintenanceKind, string> = {
+  service: 'Service',
+  reparacion: 'Reparación',
+  repuesto: 'Repuesto',
+  otro: 'Otro',
+};
+
+/** Carga de combustible o mantenimiento (se guarda como gasto de la máquina). */
+export interface MachineExpense {
+  expenseId: string;
+  machineId: string;
+  machineName: string;
+  date: string;
+  description: string;
+  amount: number;
+  paymentMethod: string;
+  liters: number | null;
+  hourMeter: number | null;
+  maintenanceKind: MaintenanceKind | null;
+}
+
+export interface MachineExpenseInput {
+  kind: MachineExpenseKind;
+  machineId: string;
+  date: string;
+  description: string;
+  amount: string;
+  paymentMethod: 'efectivo' | 'transferencia' | 'tarjeta' | 'cheque' | 'otro';
+  payFromCash: boolean;
+  liters: string;
+  hourMeter: string;
+  maintenanceKind: MaintenanceKind;
+}
+
+/** Números de una máquina en un período: trabajos, gastos y litros. */
+export interface MachineStats {
+  machineId: string;
+  name: string;
+  type: MachineType;
+  status: MachineStatus;
+  jobsCount: number;
+  hours: number;
+  income: number;
+  fuel: number;
+  liters: number;
+  maintenance: number;
+  other: number;
+  expenses: number;
+}

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { EmptyGuide } from '@/components/shared/EmptyGuide';
 import { AnimatePresence } from 'motion/react';
-import { AlertTriangle, ArrowLeftRight, Landmark, Loader2, RotateCcw } from 'lucide-react';
+import { AlertTriangle, ArrowLeftRight, Loader2, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { formatCurrency } from '@/lib/formatters';
 import { toHundredths, fromHundredths } from '@/lib/decimal';
@@ -16,8 +16,6 @@ import type { AccountBalance } from './types';
 import { BalancesTable } from './components/BalancesTable';
 import { CollectionModal } from './components/CollectionModal';
 import { StatementModal } from './components/StatementModal';
-import { MunicipalitySales } from './components/MunicipalitySales';
-import type { Sale } from '@/features/inventario/types';
 
 interface CobrosPagosPageProps {
   company: Company;
@@ -25,25 +23,15 @@ interface CobrosPagosPageProps {
   canOperate: boolean;
   /** Clientes (para el celular del recordatorio por WhatsApp). */
   customers: Customer[];
-  /** Módulo Municipio: solo la cuenta de los clientes marcados como municipio. */
-  onlyMunicipalities?: boolean;
-  /** Ver el ticket de una venta (lista de ventas del módulo Municipio). */
-  onViewReceipt?: (sale: Sale) => void;
 }
 
 const KINDS: AccountKind[] = ['customer', 'supplier'];
 
 /** Cobros y Pagos: cuenta corriente de clientes (lo que nos deben) y de proveedores (lo que debemos). */
-export const CobrosPagosPage: React.FC<CobrosPagosPageProps> = ({ company, canView, canOperate, customers, onlyMunicipalities = false, onViewReceipt }) => {
-  const [kindChoice, setKind] = useState<AccountKind>('customer');
-  const kind: AccountKind = onlyMunicipalities ? 'customer' : kindChoice;
+export const CobrosPagosPage: React.FC<CobrosPagosPageProps> = ({ company, canView, canOperate, customers }) => {
+  const [kind, setKind] = useState<AccountKind>('customer');
   const labels = ACCOUNT_LABELS[kind];
-  const allAccounts = useAccounts(kind, company.id, canView);
-  // Municipio: la misma cuenta corriente, filtrada a los clientes marcados como municipio
-  const municipalityIds = new Set(customers.filter((c) => c.isMunicipality).map((c) => c.id));
-  const accounts = onlyMunicipalities
-    ? { ...allAccounts, balances: allAccounts.balances.filter((b) => municipalityIds.has(b.partyId)) }
-    : allAccounts;
+  const accounts = useAccounts(kind, company.id, canView);
   const [settling, setSettling] = useState<AccountBalance | null>(null);
   const [statementOf, setStatementOf] = useState<AccountBalance | null>(null);
 
@@ -69,14 +57,12 @@ export const CobrosPagosPage: React.FC<CobrosPagosPageProps> = ({ company, canVi
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-start gap-3">
           <div className="w-10 h-10 rounded-xl bg-surface-2 border border-border flex items-center justify-center">
-            {onlyMunicipalities ? <Landmark size={20} className="text-primary" /> : <ArrowLeftRight size={20} className="text-primary" />}
+            <ArrowLeftRight size={20} className="text-primary" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-text-primary">{onlyMunicipalities ? 'Municipio' : 'Cobros y Pagos'}</h1>
+            <h1 className="text-xl font-bold text-text-primary">Cobros y Pagos</h1>
             <p className="text-xs text-text-muted">
-              {onlyMunicipalities
-                ? 'Cuenta corriente de los clientes marcados como municipio u organismo público (se marcan en Clientes).'
-                : `${labels.intro} de ${company.name}.`}
+              {`${labels.intro} de ${company.name}.`}
             </p>
           </div>
         </div>
@@ -86,14 +72,14 @@ export const CobrosPagosPage: React.FC<CobrosPagosPageProps> = ({ company, canVi
         </Button>
       </div>
 
-      {!onlyMunicipalities && <div role="tablist" className="flex flex-wrap gap-1.5">
+      <div role="tablist" className="flex flex-wrap gap-1.5">
         {KINDS.map((k) => (
           <button key={k} role="tab" aria-selected={kind === k} onClick={() => changeKind(k)}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
               kind === k ? 'bg-primary/10 border-primary text-text-primary' : 'bg-surface-2 border-border text-text-secondary hover:text-text-primary'
             }`}>{ACCOUNT_LABELS[k].tabLabel}</button>
         ))}
-      </div>}
+      </div>
 
       <div data-stagger className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div className="p-4 rounded-xl bg-surface border border-border">
@@ -121,14 +107,12 @@ export const CobrosPagosPage: React.FC<CobrosPagosPageProps> = ({ company, canVi
         </p>
       ) : accounts.balances.length === 0 ? (
         !accounts.error && (
-          <EmptyGuide guide={onlyMunicipalities ? (municipalityIds.size === 0 ? 'municipio' : 'municipio-cuenta') : kind === 'customer' ? 'cobros-clientes' : 'cobros-proveedores'} />
+          <EmptyGuide guide={kind === 'customer' ? 'cobros-clientes' : 'cobros-proveedores'} />
         )
       ) : (
         <BalancesTable kind={kind} balances={accounts.balances} onSettle={canOperate ? setSettling : undefined} onOpenStatement={setStatementOf}
           onRemind={kind === 'customer' ? remind : undefined} />
       )}
-
-      {onlyMunicipalities && <MunicipalitySales companyId={company.id} customerIds={[...municipalityIds]} onViewReceipt={onViewReceipt} />}
 
       <AnimatePresence>
         {settlingLive && <CollectionModal kind={kind} party={settlingLive} onClose={() => setSettling(null)} onSubmit={accounts.register} />}

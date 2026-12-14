@@ -19,6 +19,7 @@ import { EmptyState } from '@/components/shared/EmptyState';
 import { defaultHiddenRoutes, toBusinessType } from '@/features/companies/businessTypes';
 import {
   DashboardPage,
+  ServiciosPage,
   VentasPage,
   DocumentosPage,
   PreciosScreen,
@@ -168,7 +169,7 @@ export const WorkspaceRoutes: React.FC<WorkspaceRoutesProps> = (props) => {
     case 'cobros-pagos':
       return <CobrosPagosPage company={company} {...access('cobros_pagos')} customers={customers.customers} />;
     case 'municipio':
-      return <CobrosPagosPage company={company} {...access('cobros_pagos')} customers={customers.customers} onlyMunicipalities onViewReceipt={props.onViewReceipt} />;
+      return <ServiciosPage company={company} kind="municipio" {...access('cobros_pagos')} />;
     case 'comidas':
       return <ComidasPage company={company} {...access('comidas')} customers={customers.customers} onStockChanged={reloadCatalog(catalog, 'tras una venta de comidas')} />;
     case 'informes':
@@ -176,7 +177,7 @@ export const WorkspaceRoutes: React.FC<WorkspaceRoutesProps> = (props) => {
     case 'maquinas':
       return <MaquinasPage company={company} {...access('maquinas')} />;
     case 'atmosferico':
-      return <MaquinasPage company={company} {...access('maquinas')} onlyType="atmosferico" />;
+      return <ServiciosPage company={company} kind="atmosferico" {...access('maquinas')} />;
     case 'personal':
       return <EmpleadosPage company={company} {...access('personal')} />;
     case 'fichaje':

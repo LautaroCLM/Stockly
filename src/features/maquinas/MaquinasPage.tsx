@@ -1,55 +1,56 @@
-import React, { useMemo, useState } from 'react';
-import { EmptyGuide } from '@/components/shared/EmptyGuide';
+import React, { useState } from 'react';
 import { AnimatePresence } from 'motion/react';
-import { AlertTriangle, Droplets, Loader2, Plus, RotateCcw, ShieldAlert, Tractor } from 'lucide-react';
+import { BarChart3, Clock, DollarSign, Fuel, List, Plus, RotateCcw, ShieldAlert, Tractor, Wrench } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
-import { formatCurrency } from '@/lib/formatters';
-import { fromHundredths, toHundredths } from '@/lib/decimal';
+import { formatDateShort } from '@/lib/formatters';
 import { localDateInputValue } from '@/lib/localDate';
 import { PERIOD_LABELS, periodRange } from '@/features/finanzas/financeMath';
 import type { PeriodKey } from '@/features/finanzas/types';
 import type { Company } from '@/types';
 import { useMachines } from './hooks/useMachines';
-import { EMPTY_MACHINE, machineToInput } from './machineForm';
-import type { Machine, MachineCost, MachineInput, MachineType } from './types';
+import { machineToInput } from './machineForm';
+import type { Machine, MachineInput } from './types';
+import { JobsTab } from './components/JobsTab';
+import { MachineExpenseTab } from './components/MachineExpenseTab';
 import { MachineFormModal } from './components/MachineFormModal';
-import { MachinesTable } from './components/MachinesTable';
+import { MachinesListTab } from './components/MachinesListTab';
+import { MachineStatsTabs } from './components/MachineStatsTabs';
 
 interface MaquinasPageProps {
   company: Company;
   canView: boolean;
   canOperate: boolean;
-  /** Muestra solo las máquinas de un tipo (módulo Atmosférico). */
-  onlyType?: MachineType;
 }
 
+type Tab = 'machines' | 'jobs' | 'fuel' | 'maintenance' | 'stats' | 'profit';
+const TABS: { id: Tab; label: string; icon: React.ElementType }[] = [
+  { id: 'machines', label: 'Máquinas', icon: List },
+  { id: 'jobs', label: 'Trabajos', icon: Clock },
+  { id: 'fuel', label: 'Combustible', icon: Fuel },
+  { id: 'maintenance', label: 'Mantenimiento', icon: Wrench },
+  { id: 'stats', label: 'Estadísticas', icon: BarChart3 },
+  { id: 'profit', label: 'Rentabilidad', icon: DollarSign },
+];
+
 const TEXTS = {
-  all: {
-    title: 'Máquinas', icon: Tractor, newLabel: 'Nueva máquina', spent: 'Gastado en máquinas en el período',
-    hint: 'Para asociar un gasto a una máquina, elegila al registrarlo en Gastos.',
-  },
-  atmosferico: {
-    title: 'Atmosférico', icon: Droplets, newLabel: 'Nuevo atmosférico', spent: 'Gastado en atmosféricos en el período',
-    hint: 'Los camiones atmosféricos (en Máquinas, tipo Atmosférico). Para cargarles un gasto, elegilos al registrarlo en Gastos.',
-  },
+  title: 'Máquinas', newLabel: 'Agregar máquina', spent: 'Gastado en máquinas en el período',
+  hint: 'Gestión de maquinaria, trabajos, combustible y mantenimiento.',
 };
 
-/** Máquinas y vehículos de la empresa, con lo gastado en cada una (combustible, repuestos, mantenimiento). */
-export const MaquinasPage: React.FC<MaquinasPageProps> = ({ company, canView, canOperate, onlyType }) => {
-  const texts = onlyType === 'atmosferico' ? TEXTS.atmosferico : TEXTS.all;
-  const TitleIcon = texts.icon;
+/** Máquinas: listado, trabajos, combustible, mantenimiento, estadísticas y rentabilidad. */
+export const MaquinasPage: React.FC<MaquinasPageProps> = ({ company, canView, canOperate }) => {
+  const texts = TEXTS;
+  const [tab, setTab] = useState<Tab>('machines');
   const [period, setPeriod] = useState<PeriodKey>('month');
   const { from, to } = periodRange(period, localDateInputValue());
   const data = useMachines(company.id, canView, from, to);
   const [editing, setEditing] = useState<MachineInput | null | undefined>(undefined);
-  const [showInactive, setShowInactive] = useState(false);
-
-  const costById = useMemo(() => Object.fromEntries(data.costs.map((c): [string, MachineCost] => [c.machineId, c])), [data.costs]);
-  const ofType = (data.machines ?? []).filter((m) => !onlyType || m.type === onlyType);
-  const typeIds = new Set(ofType.map((m) => m.id));
-  const visible = ofType.filter((m) => showInactive || m.status !== 'inactive');
-  const totalCents = data.costs.filter((c) => typeIds.has(c.machineId)).reduce((sum, c) => sum + toHundredths(c.total), 0);
-  const hiddenCount = ofType.length - visible.length;
+  const activeTab = tab;
+  const machines: Machine[] = data.machines ?? [];
+  const openNew = () => {
+    setTab('machines');
+    setEditing(null);
+  };
 
   if (!canView) {
     return (
@@ -65,11 +66,11 @@ export const MaquinasPage: React.FC<MaquinasPageProps> = ({ company, canView, ca
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-start gap-3">
           <div className="w-10 h-10 rounded-xl bg-surface-2 border border-border flex items-center justify-center">
-            <TitleIcon size={20} className="text-primary" />
+            <Tractor size={20} className="text-primary" />
           </div>
           <div>
             <h1 className="text-xl font-bold text-text-primary">{texts.title}</h1>
-            <p className="text-xs text-text-muted">{texts.hint}</p>
+            <p className="text-xs text-text-muted">{texts.hint} Período: {formatDateShort(from)} al {formatDateShort(to)}.</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -82,7 +83,7 @@ export const MaquinasPage: React.FC<MaquinasPageProps> = ({ company, canView, ca
             <span>Actualizar</span>
           </Button>
           {canOperate && (
-            <Button variant="primary" size="sm" onClick={() => setEditing(onlyType ? { ...EMPTY_MACHINE, type: onlyType } : null)} className="gap-1.5 h-9">
+            <Button variant="primary" size="sm" onClick={openNew} className="gap-1.5 h-9">
               <Plus size={14} />
               <span>{texts.newLabel}</span>
             </Button>
@@ -90,38 +91,29 @@ export const MaquinasPage: React.FC<MaquinasPageProps> = ({ company, canView, ca
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-4 text-xs text-text-muted">
-        <span>{texts.spent}: <strong className="text-text-primary">{formatCurrency(fromHundredths(totalCents))}</strong></span>
-        <label className="flex items-center gap-2 text-text-secondary cursor-pointer ml-auto">
-          <input type="checkbox" checked={showInactive} onChange={(e) => setShowInactive(e.target.checked)} />
-          Mostrar inactivas{hiddenCount > 0 && ` (${hiddenCount})`}
-        </label>
+      <div role="tablist" aria-label="Secciones de Máquinas" className="flex flex-wrap gap-1.5 p-1 rounded-xl bg-surface-2/60 border border-border w-fit">
+        {TABS.map(({ id, label, icon: Icon }) => (
+          <button key={id} type="button" role="tab" aria-selected={activeTab === id} onClick={() => setTab(id)}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+              activeTab === id ? 'bg-surface text-primary shadow-sm border border-border' : 'text-text-secondary hover:text-text-primary border border-transparent'
+            }`}>
+            <Icon size={14} />{label}
+          </button>
+        ))}
       </div>
 
-      {data.error && (
-        <div role="alert" className="p-3 rounded-xl bg-danger/10 border border-danger/30 text-danger text-xs flex items-center gap-2">
-          <AlertTriangle size={14} />
-          <span className="flex-1">{data.error}</span>
-          <Button variant="secondary" size="sm" onClick={() => void data.reload()}>Reintentar</Button>
-        </div>
+      {activeTab === 'machines' && (
+        <MachinesListTab machines={data.machines} costs={data.costs} error={data.error} onReload={() => void data.reload()}
+          spentLabel={texts.spent} canOperate={canOperate} onCreate={openNew}
+          onEdit={(m) => setEditing(machineToInput(m))} />
       )}
-
-      {data.machines === null ? (
-        !data.error && (
-          <p className="py-12 text-center text-xs text-text-muted">
-            <Loader2 size={16} className="inline animate-spin mr-2 text-primary" />
-            Cargando máquinas...
-          </p>
-        )
-      ) : visible.length === 0 ? (
-        ofType.length === 0 ? (
-          <EmptyGuide guide={onlyType === 'atmosferico' ? 'atmosferico' : 'maquinas'} canCreate={canOperate}
-            onPrimary={() => setEditing(onlyType ? { ...EMPTY_MACHINE, type: onlyType } : null)} />
-        ) : (
-          <p className="py-12 text-center text-xs text-text-muted">No hay máquinas operativas. Activá "Mostrar inactivas" para ver el resto.</p>
-        )
-      ) : (
-        <MachinesTable machines={visible} costs={costById} onEdit={(m: Machine) => setEditing(machineToInput(m))} canEdit={canOperate} />
+      {activeTab === 'jobs' && <JobsTab companyId={company.id} from={from} to={to} machines={machines} canOperate={canOperate} />}
+      {(activeTab === 'fuel' || activeTab === 'maintenance') && (
+        <MachineExpenseTab key={activeTab} kind={activeTab === 'fuel' ? 'combustible' : 'mantenimiento'} companyId={company.id}
+          from={from} to={to} machines={machines} canOperate={canOperate} />
+      )}
+      {(activeTab === 'stats' || activeTab === 'profit') && (
+        <MachineStatsTabs view={activeTab} companyId={company.id} from={from} to={to} />
       )}
 
       <AnimatePresence>{editing !== undefined && <MachineFormModal initial={editing} onClose={() => setEditing(undefined)} onSubmit={data.saveMachine} />}</AnimatePresence>

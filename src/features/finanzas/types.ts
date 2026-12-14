@@ -25,6 +25,10 @@ export interface FinancialSummary {
   expensesByCategory: Record<string, number>;
   creditSalesTotal: number;
   collectionsTotal: number;
+  /** Cobrado de servicios de Atmosférico y órdenes del Municipio en el período. */
+  serviceCollectionsTotal: number;
+  /** Saldo pendiente actual de servicios y órdenes (no depende del período). */
+  serviceReceivableTotal: number;
   receivableTotal: number;
   /** Compras del período que quedaron a pagar. */
   creditPurchasesTotal: number;

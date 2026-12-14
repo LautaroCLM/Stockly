@@ -17,6 +17,8 @@ const summary = (overrides: Partial<FinancialSummary> = {}): FinancialSummary =>
   expensesByCategory: {},
   creditSalesTotal: 0,
   collectionsTotal: 0,
+  serviceCollectionsTotal: 0,
+  serviceReceivableTotal: 0,
   receivableTotal: 0,
   creditPurchasesTotal: 0,
   supplierPaymentsTotal: 0,

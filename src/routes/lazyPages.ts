@@ -46,6 +46,7 @@ export const GastosPage = lazyPage(() => import('@/features/gastos/GastosPage'),
 export const CobrosPagosPage = lazyPage(() => import('@/features/cobros/CobrosPagosPage'), 'CobrosPagosPage');
 export const InformesPage = lazyPage(() => import('@/features/informes/InformesPage'), 'InformesPage');
 export const MaquinasPage = lazyPage(() => import('@/features/maquinas/MaquinasPage'), 'MaquinasPage');
+export const ServiciosPage = lazyPage(() => import('@/features/servicios/ServiciosPage'), 'ServiciosPage');
 export const EmpleadosPage = lazyPage(() => import('@/features/empleados/EmpleadosPage'), 'EmpleadosPage');
 export const FichajePage = lazyPage(() => import('@/features/empleados/FichajePage'), 'FichajePage');
 export const PermisosPage = lazyPage(() => import('@/features/permisos/PermisosPage'), 'PermisosPage');
@@ -58,7 +59,7 @@ export const CompanySettingsPage = lazyPage(() => import('@/features/companies/c
 
 const ALL_PAGES = [
   DashboardPage, VentasPage, CajaPage, ClientesPage, ComprasPage, ProveedoresPage, DocumentosPage, PreciosScreen, ComidasPage,
-  HistorialStockPage, FinanzasPage, GastosPage, CobrosPagosPage, InformesPage, MaquinasPage, EmpleadosPage, FichajePage,
+  HistorialStockPage, FinanzasPage, GastosPage, CobrosPagosPage, InformesPage, MaquinasPage, ServiciosPage, EmpleadosPage, FichajePage,
   PermisosPage, PreferenciasPage, AuditLogPage, MembersPage, CompanySettingsPage,
 ];
 

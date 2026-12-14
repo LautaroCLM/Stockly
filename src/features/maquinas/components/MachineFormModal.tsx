@@ -68,7 +68,7 @@ export const MachineFormModal: React.FC<MachineFormModalProps> = ({ initial, onC
         </div>
         <Field id="machine-notes" label="Notas">{input('machine-notes', 'notes', { maxLength: 500 })}</Field>
         {values.status === 'inactive' && (
-          <p className="text-text-muted">Una máquina inactiva conserva su historial, pero no se le pueden cargar gastos nuevos.</p>
+          <p className="text-text-muted">Una máquina inactiva conserva su historial, pero no se le pueden cargar gastos ni trabajos nuevos.</p>
         )}
         <CashFormError message={error?.message ?? null} uncertain={error?.uncertain} />
         <div className="modal-sticky-footer flex justify-end gap-2.5">

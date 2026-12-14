@@ -30,6 +30,8 @@ export async function fetchFinancialSummary(companyId: string, range: DateRange)
     expensesCount: num(s.expenses_count),
     creditSalesTotal: num(s.credit_sales_total),
     collectionsTotal: num(s.collections_total),
+    serviceCollectionsTotal: num(s.service_collections_total),
+    serviceReceivableTotal: num(s.service_receivable_total),
     receivableTotal: num(s.receivable_total),
     creditPurchasesTotal: num(s.credit_purchases_total),
     supplierPaymentsTotal: num(s.supplier_payments_total),

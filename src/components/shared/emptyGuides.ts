@@ -7,7 +7,7 @@ import type { RouteId } from '@/types';
 export type GuideKey =
   | 'inventario' | 'clientes' | 'ventas' | 'caja-cierres' | 'caja-movimientos' | 'compras' | 'proveedores'
   | 'gastos' | 'cobros-clientes' | 'cobros-proveedores' | 'documentos' | 'empleados' | 'fichaje' | 'maquinas'
-  | 'atmosferico' | 'comisiones' | 'listas' | 'vencimientos' | 'depositos' | 'municipio' | 'municipio-cuenta' | 'municipio-ventas'
+  | 'atmosferico' | 'comisiones' | 'listas' | 'vencimientos' | 'depositos' | 'municipio'
   | 'precios-historial' | 'libro-iva' | 'auditoria' | 'asistencia' | 'movimientos' | 'comidas' | 'comidas-historial';
 
 export type EmptyIconName =
@@ -49,14 +49,12 @@ export const GUIDES: Record<GuideKey, Guide> = {
   fichaje: { icon: 'Clock', title: 'Todavía no hay empleados cargados', hint: 'Para fichar tiene que haber personal cargado.', noPermission: ASK_ADMIN },
   asistencia: { icon: 'Clock', title: 'Sin registros en este período', hint: 'Probá con otras fechas. Los fichajes aparecen cuando el personal marca entrada y salida.' },
   maquinas: { icon: 'Tractor', title: 'Todavía no cargaste máquinas', hint: 'Cargá tus máquinas y vehículos para ver cuánto gastás en cada una (combustible, repuestos, mantenimiento).', primary: 'Nueva máquina', noPermission: ASK_ADMIN },
-  atmosferico: { icon: 'Droplets', title: 'Todavía no hay camiones atmosféricos', hint: 'Cargá tus camiones atmosféricos para ver lo que gastás en cada uno. Se cargan como máquinas de tipo Atmosférico.', primary: 'Nuevo atmosférico', noPermission: ASK_ADMIN },
+  atmosferico: { icon: 'Droplets', title: 'Todavía no cargaste servicios', hint: 'Cargá cada servicio con su total y la fecha estimada de cobro. Después registrás los cobros, parciales o totales, y ves lo pendiente en Próximos cobros.', primary: 'Nuevo servicio', noPermission: ASK_ADMIN },
   comisiones: { icon: 'Percent', title: 'No hay ventas con vendedor en este período', hint: 'El vendedor se elige al cobrar. Antes, cargá el porcentaje de cada uno en la lista de arriba.' },
   listas: { icon: 'Tags', title: 'Todavía no hay listas de precios', hint: 'Creá una lista, por ejemplo "Mayorista" con -15 %, y asignala a un cliente: sus ventas se cobran con esa lista.', primary: 'Nueva lista', noPermission: ASK_ADMIN },
   vencimientos: { icon: 'CalendarClock', title: 'Todavía no hay productos con vencimiento y stock', hint: 'Editá un producto y marcá "Controla vencimiento"; después cargá la fecha en cada compra.', go: { label: 'Ir a Productos', route: 'inventario' } },
   depositos: { icon: 'Warehouse', title: 'Tenés un solo depósito', hint: 'Agregá otro (por ejemplo "Salón") para llevar el stock por lugar y pasar mercadería de uno a otro.' },
-  municipio: { icon: 'Landmark', title: 'Todavía no hay clientes marcados como municipio', hint: 'Editá el cliente en Clientes y marcá "Es municipio u organismo público": su cuenta corriente y sus ventas aparecen acá.', go: { label: 'Ir a Clientes', route: 'clientes' } },
-  'municipio-cuenta': { icon: 'Landmark', title: 'Ningún municipio tiene deuda', hint: 'Cuando le vendas a cuenta corriente a un municipio, su deuda aparece acá para que registres los cobros.' },
-  'municipio-ventas': { icon: 'Landmark', title: 'Todavía no hay ventas a municipios', hint: 'Cuando le vendas a un cliente marcado como municipio, la venta aparece acá.' },
+  municipio: { icon: 'Landmark', title: 'Todavía no cargaste órdenes del municipio', hint: 'Cargá cada entrega con su expediente, orden de compra, total y fecha estimada de cobro. Después registrás los cobros, parciales o totales.', primary: 'Nueva orden', noPermission: ASK_ADMIN },
   'precios-historial': { icon: 'Percent', title: 'Todavía no se hicieron cambios de precios', hint: 'Subí o bajá precios de muchos productos a la vez. Cada cambio queda registrado acá.' },
   'libro-iva': { icon: 'FileBarChart', title: 'No hay comprobantes autorizados en este período', hint: 'El Libro IVA Ventas se arma con las facturas que autoriza ARCA. Probá con otro período o emití facturas desde una venta.', go: { label: 'Ir a Historial de Ventas', route: 'ventas' } },
   auditoria: { icon: 'ScrollText', title: 'No hay registros', hint: 'Acá queda anotado quién hizo cada cambio importante. Probá con otros filtros.' },

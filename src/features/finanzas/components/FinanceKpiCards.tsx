@@ -67,6 +67,10 @@ export const FinanceKpiCards: React.FC<FinanceKpiCardsProps> = ({ current, previ
         detail={`Parte de lo vendido que todavía no se cobró. Cobros de cuenta corriente del período: ${formatCurrency(current.collectionsTotal)}`} />
       <Kpi label="Total a cobrar a clientes" value={formatCurrency(current.receivableTotal)}
         detail="Saldo actual de todos los clientes con deuda (no depende del período)" tone={current.receivableTotal > 0 ? 'text-amber-400' : undefined} />
+      {(current.serviceCollectionsTotal > 0 || current.serviceReceivableTotal > 0) && (
+        <Kpi label="Cobrado de Atmosférico y Municipio" value={formatCurrency(current.serviceCollectionsTotal)}
+          detail={`Cobros de servicios y órdenes del período. Saldo pendiente actual: ${formatCurrency(current.serviceReceivableTotal)}`} />
+      )}
       <Kpi label="Compras a crédito" value={formatCurrency(current.creditPurchasesTotal)}
         detail={`Parte de las compras que quedó a pagar. Pagos a proveedores del período: ${formatCurrency(current.supplierPaymentsTotal)}`} />
       <Kpi label="Deuda con proveedores" value={formatCurrency(current.payablesTotal)}

@@ -18,7 +18,7 @@ export interface Customer {
   vatCondition: CustomerVatCondition;
   /** Lista de precios del cliente (null: precio normal). */
   priceListId: string | null;
-  /** Municipio u organismo público: aparece en el módulo Municipio. */
+  /** Municipio u organismo público (marca informativa; el módulo Municipio usa sus propias órdenes). */
   isMunicipality: boolean;
   email?: string | null;
   phone?: string | null;
