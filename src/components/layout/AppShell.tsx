@@ -6,6 +6,7 @@ import type { Notice } from '@/features/avisos/types';
 import { withCartBadge } from './navSections';
 import { StatusBar } from './StatusBar';
 import { useFullscreen } from './useFullscreen';
+import { useSidebarCollapsed } from './useSidebarCollapsed';
 
 interface AppShellProps {
   sections: NavSection[];
@@ -49,6 +50,8 @@ export const AppShell: React.FC<AppShellProps> = ({
   headerContext,
 }) => {
   const [isOpenMobile, setIsOpenMobile] = useState(false);
+  // En PC el menú se puede contraer a solo íconos (botón del encabezado o Ctrl+B)
+  const sidebar = useSidebarCollapsed();
   // En pantalla completa real (F11) se muestra la barra de estado; se reserva su lugar abajo
   const isFullscreen = useFullscreen();
 
@@ -61,18 +64,25 @@ export const AppShell: React.FC<AppShellProps> = ({
         onNavigate={onNavigate}
         isOpenMobile={isOpenMobile}
         onCloseMobile={() => setIsOpenMobile(false)}
+        collapsed={sidebar.collapsed}
         userName={userName}
         userEmail={userEmail}
         onSignOut={onSignOut}
       />
 
       {/* Main content wrapper */}
-      <div className="flex-1 flex flex-col min-w-0 lg:pl-64">
+      <div
+        className={`flex-1 flex flex-col min-w-0 transition-[padding] duration-200 ease-out ${
+          sidebar.collapsed ? 'lg:pl-16' : 'lg:pl-64'
+        }`}
+      >
         <Header
           companies={companies}
           activeCompany={activeCompany}
           onSelectCompany={onSelectCompany}
           onOpenMobileSidebar={() => setIsOpenMobile(true)}
+          isSidebarCollapsed={sidebar.collapsed}
+          onToggleSidebar={sidebar.toggle}
           onQuickSaleClick={() => onNavigate('inventario')}
           onOpenSearch={onOpenSearch}
           cartItemsCount={cartItemsCount}

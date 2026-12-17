@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/Button';
 import { AnimatePresence, m } from 'motion/react';
 import { AnimatedCurrency } from '@/components/motion/AnimatedCurrency';
 import { bumpElement } from '@/lib/motion/flash';
-import { Menu, ShoppingCart } from 'lucide-react';
+import { Menu, PanelLeftClose, PanelLeftOpen, ShoppingCart } from 'lucide-react';
 import { NoticesBell } from '@/features/avisos/components/NoticesBell';
 import type { Notice } from '@/features/avisos/types';
 import { HeaderSearch } from './HeaderSearch';
@@ -19,6 +19,10 @@ interface HeaderProps {
   cartTotal?: number;
   onSelectCompany: (company: Company) => void;
   onOpenMobileSidebar: () => void;
+  /** En PC: el menú lateral está contraído (solo íconos). */
+  isSidebarCollapsed: boolean;
+  /** En PC: contrae o expande el menú lateral. */
+  onToggleSidebar: () => void;
   onQuickSaleClick: () => void;
   /** Buscar productos desde el encabezado (abre Inventario filtrado). */
   /** Abre la búsqueda global (Ctrl+K). */
@@ -38,6 +42,8 @@ export const Header: React.FC<HeaderProps> = ({
   cartTotal = 0,
   onSelectCompany,
   onOpenMobileSidebar,
+  isSidebarCollapsed,
+  onToggleSidebar,
   onQuickSaleClick,
   onOpenSearch,
   onOpenCart,
@@ -60,8 +66,19 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           onClick={onOpenMobileSidebar}
           className="lg:hidden p-2 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-2 focus:outline-none"
+          aria-label="Abrir menú"
         >
           <Menu size={20} />
+        </button>
+        {/* En PC, el mismo lugar contrae o expande el menú lateral */}
+        <button
+          onClick={onToggleSidebar}
+          className="hidden lg:inline-flex p-2 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+          title={isSidebarCollapsed ? 'Expandir menú (Ctrl+B)' : 'Contraer menú (Ctrl+B)'}
+          aria-label={isSidebarCollapsed ? 'Expandir menú' : 'Contraer menú'}
+          aria-expanded={!isSidebarCollapsed}
+        >
+          {isSidebarCollapsed ? <PanelLeftOpen size={20} /> : <PanelLeftClose size={20} />}
         </button>
 
         <div className="hidden xl:flex items-center gap-2 text-xs text-text-muted font-medium">

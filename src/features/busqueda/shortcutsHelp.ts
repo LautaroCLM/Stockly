@@ -11,6 +11,7 @@ export const SHORTCUT_GROUPS: ShortcutGroup[] = [
     title: 'En cualquier pantalla',
     items: [
       { keys: ['Ctrl', 'K'], label: 'Buscar productos, clientes, ventas y pantallas' },
+      { keys: ['Ctrl', 'B'], label: 'Contraer o expandir el menú lateral (PC)' },
       { keys: ['?'], label: 'Abrir esta ayuda' },
       { keys: ['Esc'], label: 'Cerrar la ventana o el menú abierto' },
       { keys: ['F11'], label: 'Pantalla completa (app de escritorio)' },
