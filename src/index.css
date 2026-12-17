@@ -254,6 +254,27 @@ html.statusbar-on {
 ::view-transition-old(root) { z-index: 1; }
 ::view-transition-new(root) { z-index: 2; }
 
+/* Cambio de pantalla del modo ultra (lib/motion/pageTransition.ts): solo el área de contenido es un
+   grupo propio, y solo mientras dura el cambio (así no interfiere con la transición del tema).
+   La pantalla vieja sube un poco, se desenfoca y se desvanece; la nueva entra con PageEnter. */
+html.page-transition main {
+  view-transition-name: page;
+}
+::view-transition-group(page),
+::view-transition-new(page) {
+  animation: none;
+}
+::view-transition-old(page) {
+  animation: page-leave 170ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes page-leave {
+  to {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+    filter: blur(3px);
+  }
+}
+
 html.theme-switching,
 html.theme-switching *,
 html.theme-switching *::before,

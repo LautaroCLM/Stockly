@@ -21,6 +21,7 @@ describe('isLiteActive', () => {
     expect(isLiteActive('auto', false)).toBe(false);
     expect(isLiteActive('on', false)).toBe(true);
     expect(isLiteActive('off', true)).toBe(false);
+    expect(isLiteActive('ultra', true)).toBe(false);
   });
 });
 
@@ -38,6 +39,8 @@ describe('readLiteSetting', () => {
   it('lee lo guardado y descarta valores raros', () => {
     store.set('stockly_lite_mode', 'on');
     expect(readLiteSetting()).toBe('on');
+    store.set('stockly_lite_mode', 'ultra');
+    expect(readLiteSetting()).toBe('ultra');
     store.set('stockly_lite_mode', 'cualquiera');
     expect(readLiteSetting()).toBe('auto');
   });

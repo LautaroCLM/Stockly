@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { m } from 'motion/react';
 import { cn } from '@/lib/utils';
-import { modalPanelVariants, overlayVariants } from '@/lib/motion';
+import { modalPanelVariants, overlayVariants, ultraModalPanelVariants } from '@/lib/motion';
+import { useUltraMode } from '@/lib/motion/useUltraMode';
+import { playUiSound } from '@/lib/sounds/ui';
 
 interface ModalFrameProps {
   ariaLabel: string;
@@ -18,8 +20,13 @@ interface ModalFrameProps {
  * <form> directo) se desplaza por dentro y el encabezado y el pie con los botones siempre se ven.
  * Para que también tengan salida suave, quien lo muestra debe envolverlo en <AnimatePresence>:
  * `<AnimatePresence>{open && <MiVentana />}</AnimatePresence>`. Sin eso, entra igual y se cierra al instante.
+ * En modo ultra el panel entra con un resorte suave y suena un tono de apertura.
  */
-export const ModalFrame: React.FC<ModalFrameProps> = ({ ariaLabel, onBackdropClick, panelClassName, children }) => (
+export const ModalFrame: React.FC<ModalFrameProps> = ({ ariaLabel, onBackdropClick, panelClassName, children }) => {
+  const ultra = useUltraMode();
+  useEffect(() => playUiSound('open'), []);
+
+  return (
   <m.div
     className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
     role="dialog"
@@ -31,7 +38,7 @@ export const ModalFrame: React.FC<ModalFrameProps> = ({ ariaLabel, onBackdropCli
   >
     <m.div variants={overlayVariants} className="fixed inset-0 bg-black/80 backdrop-blur-sm" onClick={onBackdropClick} />
     <m.div
-      variants={modalPanelVariants}
+      variants={ultra ? ultraModalPanelVariants : modalPanelVariants}
       className={cn(
         'relative w-full max-w-md bg-surface border border-border rounded-2xl shadow-2xl shadow-black/90 z-10 overflow-hidden',
         // Nunca más alta que la pantalla: lo que sobra se desplaza por dentro y el encabezado y el pie quedan a la vista
@@ -43,4 +50,5 @@ export const ModalFrame: React.FC<ModalFrameProps> = ({ ariaLabel, onBackdropCli
       {children}
     </m.div>
   </m.div>
-);
+  );
+};

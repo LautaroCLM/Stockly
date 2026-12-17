@@ -1,4 +1,6 @@
 import React from 'react';
+import { useChartMotion } from '@/lib/motion/useChartMotion';
+import { CountUpText } from '@/components/motion/CountUpText';
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { Clock, DollarSign, Droplet, Fuel, Gauge, Hammer } from 'lucide-react';
 import { formatCurrency, formatCurrencyCompact, formatNumber } from '@/lib/formatters';
@@ -12,7 +14,7 @@ interface StatsTabProps {
 const Kpi: React.FC<{ icon: React.ReactNode; label: string; value: string; hint?: string }> = ({ icon, label, value, hint }) => (
   <div className="rounded-xl border border-border bg-surface p-4 space-y-1">
     <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-text-muted">{icon}{label}</p>
-    <p className="text-lg font-bold text-text-primary tabular-nums">{value}</p>
+    <p className="text-lg font-bold text-text-primary tabular-nums"><CountUpText text={value} /></p>
     {hint && <p className="text-[11px] text-text-muted">{hint}</p>}
   </div>
 );
@@ -22,6 +24,8 @@ const AXIS = 'rgb(var(--c-chart-axis))';
 
 /** Estadísticas del período: horas, trabajos, lo generado y el combustible, y un gráfico por máquina. */
 export const StatsTab: React.FC<StatsTabProps> = ({ stats }) => {
+  const incomeMotion = useChartMotion(0);
+  const expenseMotion = useChartMotion(1);
   const total = sumStats(stats);
   const perHour = fuelCostPerHour(total);
   const chart = stats
@@ -59,8 +63,8 @@ export const StatsTab: React.FC<StatsTabProps> = ({ stats }) => {
                   labelStyle={{ color: 'rgb(var(--c-text-primary))', fontWeight: 600 }}
                 />
                 <Legend formatter={(name: string) => (name === 'generado' ? 'Generado' : 'Gastado')} wrapperStyle={{ fontSize: 11 }} />
-                <Bar dataKey="generado" fill="rgb(var(--c-success))" radius={[4, 4, 0, 0]} maxBarSize={36} />
-                <Bar dataKey="gastado" fill="rgb(var(--c-danger))" radius={[4, 4, 0, 0]} maxBarSize={36} />
+                <Bar dataKey="generado" fill="rgb(var(--c-success))" radius={[4, 4, 0, 0]} maxBarSize={36} {...incomeMotion} />
+                <Bar dataKey="gastado" fill="rgb(var(--c-danger))" radius={[4, 4, 0, 0]} maxBarSize={36} {...expenseMotion} />
               </BarChart>
             </ResponsiveContainer>
           </div>

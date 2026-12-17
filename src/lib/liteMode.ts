@@ -1,8 +1,11 @@
 /**
- * Modo liviano: quita desenfoques, sombras grandes y animaciones para que la app ande fluida en equipos
- * viejos o de poca memoria. Es una comodidad de cada equipo: se guarda en el navegador, no en la cuenta.
+ * Modo de efectos visuales de cada equipo (se guarda en el navegador, no en la cuenta):
+ *  - liviano ('on'): quita desenfoques, sombras grandes y animaciones, para equipos viejos o de poca memoria.
+ *  - normal ('off'): todos los efectos.
+ *  - ultra: además, animaciones elásticas y sonidos suaves en cada click.
+ *  - automático: liviano en equipos justos de recursos, normal en el resto.
  */
-export type LiteSetting = 'auto' | 'on' | 'off';
+export type LiteSetting = 'auto' | 'on' | 'off' | 'ultra';
 
 const STORAGE_KEY = 'stockly_lite_mode';
 const CHANGE_EVENT = 'stockly-lite-change';
@@ -30,7 +33,7 @@ export function readDeviceInfo(): DeviceInfo {
 export function readLiteSetting(): LiteSetting {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw === 'on' || raw === 'off' ? raw : 'auto';
+    return raw === 'on' || raw === 'off' || raw === 'ultra' ? raw : 'auto';
   } catch {
     return 'auto';
   }
@@ -50,9 +53,14 @@ export function writeLiteSetting(setting: LiteSetting): void {
 /** ¿Está activo ahora? (según lo elegido y el equipo). */
 export const isLiteModeActive = (): boolean => isLiteActive(readLiteSetting(), isWeakDevice(readDeviceInfo()));
 
-/** Pone o quita la clase `lite` de la página (ver index.css). Se llama al arrancar y al cambiar el ajuste. */
+/** ¿Está elegido el modo ultra? (nunca se activa solo). */
+export const isUltraModeActive = (): boolean => readLiteSetting() === 'ultra';
+
+/** Pone o quita las clases `lite` y `ultra` de la página (ver index.css). Se llama al arrancar y al cambiar el ajuste. */
 export function applyLiteMode(): void {
-  document.documentElement.classList.toggle('lite', isLiteModeActive());
+  const root = document.documentElement;
+  root.classList.toggle('lite', isLiteModeActive());
+  root.classList.toggle('ultra', isUltraModeActive());
 }
 
 export const subscribeToLiteMode = (callback: () => void): (() => void) => {

@@ -17,11 +17,13 @@ interface SidebarNavItemProps {
   isActive: boolean;
   /** Menú contraído: solo el ícono, con el nombre en un globito al pasar el mouse. */
   compact: boolean;
+  /** Modo ultra: el fondo del activo lo dibuja la píldora elástica del menú, no el botón. */
+  pill?: boolean;
   onSelect: () => void;
 }
 
 /** Un módulo del menú lateral: ícono, nombre y su indicador (en modo contraído, un punto sobre el ícono). */
-export const SidebarNavItem: React.FC<SidebarNavItemProps> = ({ item, isActive, compact, onSelect }) => {
+export const SidebarNavItem: React.FC<SidebarNavItemProps> = ({ item, isActive, compact, pill = false, onSelect }) => {
   const IconComponent = NAV_ICONS[item.iconName] || Boxes;
   const tooltip = item.badge ? `${item.label} (${item.badge})` : item.label;
 
@@ -30,13 +32,16 @@ export const SidebarNavItem: React.FC<SidebarNavItemProps> = ({ item, isActive, 
       <button
         type="button"
         onClick={onSelect}
+        data-sound="nav"
         aria-label={compact ? tooltip : undefined}
         aria-current={isActive ? 'page' : undefined}
         className={`w-full flex items-center py-2 rounded-lg text-xs font-medium transition-all group ${
           compact ? 'justify-center px-0' : 'justify-between px-3'
-        } ${
+        } ${pill ? 'duration-200 active:scale-[0.98]' : ''} ${
           isActive
-            ? 'bg-primary/10 text-primary-light font-semibold border-l-2 border-primary shadow-sm'
+            ? pill
+              ? 'text-primary-light font-semibold'
+              : 'bg-primary/10 text-primary-light font-semibold border-l-2 border-primary shadow-sm'
             : 'text-text-secondary hover:text-text-primary hover:bg-surface-2'
         }`}
       >

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { AnimatePresence, m } from 'motion/react';
 import { RouteId, NavSection } from '@/types';
 import { X } from 'lucide-react';
@@ -6,6 +6,8 @@ import { SidebarUserCard } from './SidebarUserCard';
 import { SidebarNavItem } from './SidebarNavItem';
 import { SidebarCollapseToggle } from './SidebarCollapseToggle';
 import { useIsDesktop } from './useIsDesktop';
+import { SidebarPill } from './SidebarPill';
+import { useUltraMode } from '@/lib/motion/useUltraMode';
 
 interface SidebarProps {
   sections: NavSection[];
@@ -47,6 +49,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
   // Contraído solo en PC: en pantallas chicas el menú es desplegable y siempre muestra los nombres
   const isDesktop = useIsDesktop();
   const compact = collapsed && isDesktop;
+  // Modo ultra: el módulo activo se marca con una píldora que se estira al navegar
+  const ultra = useUltraMode();
+  const listRef = useRef<HTMLDivElement>(null);
+  const layoutKey = `${compact}:${sections.map((s) => s.items.map((i) => i.id).join(',')).join('|')}`;
   const displayName = userName || (userEmail ? userEmail.split('@')[0] : 'Usuario');
   const avatarInitials = displayName
     .split(' ')
@@ -112,9 +118,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
           aria-label="Módulos"
           // Contraído: la barra de scroll reserva lugar a ambos lados para que los íconos queden centrados
           className={`flex-1 overflow-y-auto overflow-x-hidden py-4 ${
-            compact ? 'px-2 space-y-3 [scrollbar-gutter:stable_both-edges]' : 'px-3 space-y-6'
+            compact ? 'px-2 [scrollbar-gutter:stable_both-edges]' : 'px-3'
           }`}
         >
+          <div ref={listRef} className="relative">
+          {ultra && <SidebarPill containerRef={listRef} activeKey={activeRoute} layoutKey={layoutKey} />}
+          <div className={`relative ${compact ? 'space-y-3' : 'space-y-6'}`}>
           <AnimatePresence initial={false}>
           {sections.map((section, index) => (
             <m.div key={section.title} className="space-y-1" {...COLLAPSE}>
@@ -133,6 +142,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     item={item}
                     isActive={activeRoute === item.id}
                     compact={compact}
+                    pill={ultra}
                     onSelect={() => {
                       onNavigate(item.id);
                       onCloseMobile();
@@ -144,6 +154,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </m.div>
           ))}
           </AnimatePresence>
+          </div>
+          </div>
         </nav>
 
         <SidebarUserCard

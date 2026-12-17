@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useChartMotion } from '@/lib/motion/useChartMotion';
 import { RevenuePoint } from '@/types';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
 import { formatCurrency, formatCurrencyCompact } from '@/lib/formatters';
@@ -27,6 +28,8 @@ const formatAxisAmount = formatCurrencyCompact;
 
 export const RevenueAreaChart: React.FC<RevenueAreaChartProps> = ({ data, showCost = false }) => {
   const [period, setPeriod] = useState<'7D' | '14D' | '30D'>('14D');
+  const salesMotion = useChartMotion(0);
+  const costMotion = useChartMotion(1);
   const chartData = data[period];
 
   const totalPeriod = fromHundredths(chartData.reduce((acc, curr) => acc + toHundredths(curr.ventas), 0));
@@ -146,6 +149,7 @@ export const RevenueAreaChart: React.FC<RevenueAreaChartProps> = ({ data, showCo
                 fillOpacity={1}
                 fill="url(#ventasGradient)"
                 name="Ventas"
+                {...salesMotion}
               />
               {showCost && (
                 <Area
@@ -157,6 +161,7 @@ export const RevenueAreaChart: React.FC<RevenueAreaChartProps> = ({ data, showCo
                   fillOpacity={1}
                   fill="url(#costoGradient)"
                   name="Costo de lo vendido"
+                  {...costMotion}
                 />
               )}
             </AreaChart>

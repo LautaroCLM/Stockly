@@ -15,6 +15,19 @@ export const modalPanelVariants: Variants = {
   exit: { opacity: 0, y: OFFSET.y / 2, scale: 0.99, transition: { duration: DURATION.fast, ease: EASE_OUT } },
 };
 
+/**
+ * Panel de una ventana en modo ultra: entra con un resorte apenas perceptible (sube, se agranda y se
+ * enfoca) y sale rápido. La salida es más corta que la entrada: cerrar tiene que sentirse inmediato.
+ */
+export const ultraModalPanelVariants: Variants = {
+  hidden: { opacity: 0, y: 14, scale: 0.96, filter: 'blur(4px)' },
+  visible: {
+    opacity: 1, y: 0, scale: 1, filter: 'blur(0px)',
+    transition: { type: 'spring', duration: 0.42, bounce: 0.18, opacity: { duration: 0.18 }, filter: { duration: 0.22 } },
+  },
+  exit: { opacity: 0, y: 6, scale: 0.97, filter: 'blur(2px)', transition: { duration: 0.14, ease: EASE_OUT } },
+};
+
 /** Menú desplegable o popover. */
 export const popoverVariants: Variants = {
   hidden: { opacity: 0, y: OFFSET.y / 2 },

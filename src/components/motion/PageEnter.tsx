@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 
-/** Cuánto dura la secuencia completa de entrada (el último bloque termina antes de esto). */
-const SEQUENCE_MS = 800;
+/** Cuánto dura la secuencia completa de entrada (el último bloque termina antes de esto, también en modo ultra). */
+const SEQUENCE_MS = 1200;
 
 interface PageEnterProps {
   /** Identifica la pantalla: al cambiar, se reproduce la entrada de la nueva. */

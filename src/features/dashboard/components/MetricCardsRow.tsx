@@ -1,4 +1,5 @@
 import React from 'react';
+import { CountUpText } from '@/components/motion/CountUpText';
 import { KpiCardData } from '@/types';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
@@ -73,7 +74,7 @@ export const MetricCardsRow: React.FC<MetricCardsRowProps> = ({ kpis }) => {
               </div>
 
               <div className="text-2xl font-bold tracking-tight text-text-primary tabular-nums mb-1">
-                {card.data.value}
+                <CountUpText text={card.data.value} />
               </div>
             </div>
 

@@ -1,4 +1,5 @@
 import React from 'react';
+import { CountUpText } from '@/components/motion/CountUpText';
 import { DollarSign, Package, Truck } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/Card';
 import { formatCurrency } from '@/lib/formatters';
@@ -20,7 +21,7 @@ const SummaryCard: React.FC<{ icon: React.ReactNode; tone: string; label: string
       <div className={`w-10 h-10 rounded-xl border flex items-center justify-center ${tone}`}>{icon}</div>
       <div>
         <p className="text-[11px] text-text-muted">{label}</p>
-        <p className="text-lg font-bold text-text-primary">{value}</p>
+        <p className="text-lg font-bold text-text-primary tabular-nums"><CountUpText text={value} /></p>
       </div>
     </CardContent>
   </Card>

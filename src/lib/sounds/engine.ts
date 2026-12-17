@@ -14,6 +14,8 @@ export interface Voice {
   detune?: number;
   /** Segundos que tarda en llegar al volumen máximo. */
   attack?: number;
+  /** Frecuencia a la que baja (o sube) durante el sonido: un leve descenso lo vuelve más "blando". */
+  glideTo?: number;
 }
 
 export interface SoundSpec {
@@ -40,7 +42,8 @@ function playVoice(ctx: AudioContext, output: AudioNode, voice: Voice, at: numbe
   const t0 = at + voice.start;
 
   osc.type = voice.type;
-  osc.frequency.value = voice.frequency;
+  osc.frequency.setValueAtTime(voice.frequency, t0);
+  if (voice.glideTo) osc.frequency.exponentialRampToValueAtTime(voice.glideTo, t0 + voice.duration);
   osc.detune.value = voice.detune ?? 0;
 
   env.gain.setValueAtTime(0.0001, t0);

@@ -4,6 +4,7 @@ import App from './App';
 import { ErrorBoundary } from './components/shared/ErrorBoundary';
 import { applyTheme, getInitialTheme } from './lib/theme';
 import { applyLiteMode } from './lib/liteMode';
+import { installClickSounds } from './lib/sounds/clickSounds';
 import { initErrorReporting } from './lib/monitoring/errorReporting';
 import './index.css';
 
@@ -11,6 +12,8 @@ import './index.css';
 applyTheme(getInitialTheme());
 // Modo liviano (equipos justos de recursos o elegido por la persona), también antes de dibujar
 applyLiteMode();
+// Sonidos suaves al presionar (solo suenan en modo ultra y con los sonidos encendidos)
+installClickSounds();
 
 // Alertas de errores (solo en producción y con clave de Sentry)
 initErrorReporting();

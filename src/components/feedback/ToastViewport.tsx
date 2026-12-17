@@ -2,6 +2,8 @@ import React from 'react';
 import { AnimatePresence, m } from 'motion/react';
 import { AlertTriangle, CheckCircle2, Info, Loader2, Undo2, X } from 'lucide-react';
 import type { Toast } from './toastQueue';
+import { useToastSounds } from './toastSounds';
+import { useUltraMode } from '@/lib/motion/useUltraMode';
 
 interface ToastViewportProps {
   toasts: Toast[];
@@ -17,8 +19,16 @@ const TONE = {
   info: { icon: Info, className: 'text-accent' },
 } as const;
 
-/** Pila de avisos abajo a la derecha (abajo al centro en pantallas chicas). */
-export const ToastViewport: React.FC<ToastViewportProps> = ({ toasts, onDismiss, onUndo, onPause, onResume }) => (
+/** Entrada normal y la del modo ultra (resorte suave; la salida siempre es rápida). */
+const ENTER = { duration: 0.18 };
+const ULTRA_ENTER = { type: 'spring', duration: 0.4, bounce: 0.2, opacity: { duration: 0.15 } } as const;
+
+/** Pila de avisos abajo a la derecha (abajo al centro en pantallas chicas). En modo ultra suenan. */
+export const ToastViewport: React.FC<ToastViewportProps> = ({ toasts, onDismiss, onUndo, onPause, onResume }) => {
+  const ultra = useUltraMode();
+  useToastSounds(toasts);
+
+  return (
   <div aria-live="polite" aria-label="Avisos"
     className="fixed z-[70] bottom-4 left-4 right-4 sm:left-auto sm:w-96 flex flex-col gap-2 pointer-events-none">
     <AnimatePresence initial={false}>
@@ -27,8 +37,8 @@ export const ToastViewport: React.FC<ToastViewportProps> = ({ toasts, onDismiss,
         const isUndoing = toast.status === 'undoing';
         return (
           <m.div key={toast.id} role={toast.tone === 'error' ? 'alert' : 'status'}
-            initial={{ opacity: 0, y: 12, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 8, scale: 0.98 }}
-            transition={{ duration: 0.18 }}
+            initial={{ opacity: 0, y: 12, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 8, scale: 0.98, transition: { duration: 0.14 } }}
+            transition={ultra ? ULTRA_ENTER : ENTER}
             onMouseEnter={() => onPause(toast.id)} onMouseLeave={() => !isUndoing && onResume(toast)}
             className="pointer-events-auto flex items-start gap-3 p-3 pr-2 rounded-xl bg-surface border border-border shadow-2xl shadow-black/60">
             <Icon size={17} className={`shrink-0 mt-0.5 ${className}`} aria-hidden />
@@ -53,3 +63,4 @@ export const ToastViewport: React.FC<ToastViewportProps> = ({ toasts, onDismiss,
     </AnimatePresence>
   </div>
 );
+};

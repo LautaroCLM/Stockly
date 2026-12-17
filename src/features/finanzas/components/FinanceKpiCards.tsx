@@ -1,4 +1,5 @@
 import React from 'react';
+import { CountUpText } from '@/components/motion/CountUpText';
 import { Card, CardContent } from '@/components/ui/Card';
 import { formatCurrency, formatPercent, formatPercentValue } from '@/lib/formatters';
 import { averageTicket, deltaPercent, grossMarginPercent, grossProfit, operatingResult } from '../financeMath';
@@ -17,7 +18,7 @@ const Kpi: React.FC<KpiProps> = ({ label, value, detail, tone = 'text-text-prima
   <Card className="border-border bg-surface">
     <CardContent className="p-4 space-y-1">
       <p className="text-[11px] text-text-muted">{label}</p>
-      <p className={`text-xl font-bold tabular-nums ${tone}`}>{value}</p>
+      <p className={`text-xl font-bold tabular-nums ${tone}`}><CountUpText text={value} /></p>
       {detail && <p className="text-[11px] text-text-muted">{detail}</p>}
     </CardContent>
   </Card>

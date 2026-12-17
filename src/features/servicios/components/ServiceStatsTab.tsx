@@ -1,4 +1,6 @@
 import React from 'react';
+import { useChartMotion } from '@/lib/motion/useChartMotion';
+import { CountUpText } from '@/components/motion/CountUpText';
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { formatCurrency, formatCurrencyCompact, formatNumber } from '@/lib/formatters';
 import { isOverdue, monthlySeries, orderTotals } from '../serviceMath';
@@ -18,13 +20,15 @@ const AXIS = 'rgb(var(--c-chart-axis))';
 const Kpi: React.FC<{ label: string; value: string; detail?: string; tone?: string }> = ({ label, value, detail, tone }) => (
   <div className="rounded-xl border border-border bg-surface p-4 space-y-1">
     <p className="text-[11px] font-semibold uppercase tracking-wide text-text-muted">{label}</p>
-    <p className={`text-lg font-bold tabular-nums ${tone ?? 'text-text-primary'}`}>{value}</p>
+    <p className={`text-lg font-bold tabular-nums ${tone ?? 'text-text-primary'}`}><CountUpText text={value} /></p>
     {detail && <p className="text-[11px] text-text-muted">{detail}</p>}
   </div>
 );
 
 /** Estadísticas: totales, estados y lo facturado vs. cobrado de los últimos 6 meses. */
 export const ServiceStatsTab: React.FC<ServiceStatsTabProps> = ({ orders, today, itemPlural }) => {
+  const totalMotion = useChartMotion(0);
+  const paidMotion = useChartMotion(1);
   const totals = orderTotals(orders);
   const overdue = orders.filter((o) => isOverdue(o, today)).length;
   const series = monthlySeries(orders, today).map((r) => ({ ...r, label: monthLabel(r.month) }));
@@ -57,8 +61,8 @@ export const ServiceStatsTab: React.FC<ServiceStatsTabProps> = ({ orders, today,
                 labelStyle={{ color: 'rgb(var(--c-text-primary))', fontWeight: 600 }}
               />
               <Legend formatter={(name: string) => (name === 'total' ? 'Facturado' : 'Cobrado')} wrapperStyle={{ fontSize: 11 }} />
-              <Bar dataKey="total" fill="rgb(var(--c-primary))" radius={[4, 4, 0, 0]} maxBarSize={36} />
-              <Bar dataKey="paid" fill="rgb(var(--c-success))" radius={[4, 4, 0, 0]} maxBarSize={36} />
+              <Bar dataKey="total" fill="rgb(var(--c-primary))" radius={[4, 4, 0, 0]} maxBarSize={36} {...totalMotion} />
+              <Bar dataKey="paid" fill="rgb(var(--c-success))" radius={[4, 4, 0, 0]} maxBarSize={36} {...paidMotion} />
             </BarChart>
           </ResponsiveContainer>
         </div>

@@ -13,6 +13,9 @@ import plugin from 'tailwindcss/plugin';
  *  3. Entrada de página: `.page-enter` escalona de arriba hacia abajo los bloques de la pantalla
  *     y, dentro de un contenedor con `data-stagger`, sus tarjetas.
  *  4. Base global: foco suave en campos, aviso discreto en mensajes de error y respuesta al presionar.
+ *  5. Modo ultra (`html.ultra`): la entrada de página sube desde abajo, más marcada y escalonada,
+ *     y las tarjetas se enfocan al entrar (escala y desenfoque leves), como un tablero que "se arma".
+ *     Los botones se hunden más al presionar y rebotan apenas al soltar.
  */
 export default plugin(({ addBase, addComponents, addUtilities, matchUtilities, theme }) => {
   addBase({
@@ -32,6 +35,13 @@ export default plugin(({ addBase, addComponents, addUtilities, matchUtilities, t
     },
     '@keyframes enter-down': {
       from: { opacity: '0', transform: 'translate3d(0, -8px, 0)' },
+    },
+    '@keyframes ultra-fade': { from: { opacity: '0' } },
+    '@keyframes ultra-rise': {
+      from: { opacity: '0', transform: 'translate3d(0, 10px, 0)' },
+    },
+    '@keyframes ultra-card': {
+      from: { opacity: '0', transform: 'translate3d(0, 14px, 0) scale(0.97)', filter: 'blur(4px)' },
     },
 
     // Campos: el foco cambia el borde y el aro con suavidad
@@ -98,6 +108,32 @@ export default plugin(({ addBase, addComponents, addUtilities, matchUtilities, t
       animationDelay: 'calc(120ms + var(--i, 8) * var(--motion-stagger))',
     },
     ...cards,
+  });
+
+  // Modo ultra: misma secuencia, más expresiva. `animation` reinicia la demora, por eso se repite.
+  addComponents({
+    'html.ultra': { '--motion-stagger': '55ms' },
+    'html.ultra .page-enter > *': { animation: 'ultra-fade 200ms var(--ease-out) backwards' },
+    'html.ultra .page-enter > * > *': {
+      animation: 'ultra-rise 420ms var(--ease-out) backwards',
+      animationDelay: 'calc(60ms + var(--i, 8) * var(--motion-stagger))',
+    },
+    'html.ultra .page-enter > * > [data-stagger]': { animation: 'none' },
+    'html.ultra .page-enter [data-stagger] > *': {
+      animation: 'ultra-card 520ms var(--ease-out) backwards',
+      animationDelay: 'calc(140ms + var(--i, 8) * var(--motion-stagger))',
+    },
+    // Presión elástica: se hunde rápido y al soltar vuelve con un pequeño rebote.
+    // Las duraciones siguen el orden de transitionProperty de la base (el último es transform).
+    'html.ultra button, html.ultra [role="tab"]': {
+      transitionDuration: 'var(--motion-fast), var(--motion-fast), var(--motion-fast), var(--motion-fast), var(--motion-fast), 340ms',
+      transitionTimingFunction: 'var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out), cubic-bezier(0.34, 1.56, 0.64, 1)',
+    },
+    'html.ultra button:not(:disabled):active, html.ultra [role="tab"]:active': {
+      transform: 'scale(0.96)',
+      transitionDuration: '80ms',
+      transitionTimingFunction: 'var(--ease-out)',
+    },
   });
 
   addBase({
