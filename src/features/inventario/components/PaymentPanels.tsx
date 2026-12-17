@@ -1,4 +1,5 @@
 import React from 'react';
+import { NumberField } from '@/components/ui/NumberField';
 import { Banknote, Building, CreditCard, LucideIcon, Plus, Receipt, Trash2, Wallet } from 'lucide-react';
 import { formatCurrency } from '@/lib/formatters';
 import type { PaymentEntry, PaymentMethod } from '../types';
@@ -98,8 +99,8 @@ export const SplitPaymentPanel: React.FC<SplitPaymentPanelProps> = ({ allowCredi
             </select>
             <div className="relative w-36">
               <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-text-muted">$</span>
-              <input type="number" min="0" value={split.amount}
-                onChange={(e) => onUpdate(split.id, { amount: parseFloat(e.target.value) || 0 })}
+              <NumberField min={0} value={split.amount} aria-label="Importe de este medio de pago"
+                onCommit={(amount) => onUpdate(split.id, { amount })}
                 className="w-full h-8 pl-6 pr-2 text-xs font-semibold text-right bg-surface-3 border border-border rounded-lg text-text-primary focus:outline-none tabular-nums" />
             </div>
             <button type="button" disabled={splits.length <= 1} onClick={() => onRemove(split.id)} aria-label="Quitar medio de pago"

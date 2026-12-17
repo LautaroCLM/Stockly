@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { NumberField } from '@/components/ui/NumberField';
 import { createPortal } from 'react-dom';
 import { AnimatePresence } from 'motion/react';
 import { Printer, Search, Tags, X } from 'lucide-react';
@@ -67,7 +68,7 @@ const LabelsModalBody: React.FC<LabelsModalProps> = ({ labels, initialSelected, 
                     <p className="text-xs text-text-primary truncate">{l.name}</p>
                     <p className="text-tiny text-text-muted">{formatCurrency(l.price)} · {l.sku}</p>
                   </div>
-                  <input type="number" min={0} max={MAX_COPIES} value={n} onChange={(e) => setCount(l.id, Number(e.target.value) || 0)}
+                  <NumberField min={0} max={MAX_COPIES} integer value={n} onCommit={(c) => setCount(l.id, c)}
                     aria-label={`Copias de ${l.name}`} className="w-14 h-7 px-1 text-center text-xs bg-surface-3 border border-border rounded-md text-text-primary focus:outline-none focus:border-primary" />
                 </li>
               );

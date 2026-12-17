@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { NumberField } from '@/components/ui/NumberField';
 import { AlertTriangle, Minus, Plus, Trash2 } from 'lucide-react';
 import { formatCurrency } from '@/lib/formatters';
 import { AnimatedCurrency } from '@/components/motion/AnimatedCurrency';
@@ -63,11 +64,8 @@ export const CartItemRow: React.FC<CartItemRowProps> = ({ item, isInactive, hasE
         <button onClick={() => onUpdateQuantity(item.productId, item.quantity - 1)} className={STEP_BUTTON} title="Restar 1 unidad">
           <Minus size={12} />
         </button>
-        <input type="number" min="1" value={item.quantity} aria-label={`Cantidad de ${item.name}`}
-          onChange={(e) => {
-            const val = parseInt(e.target.value, 10);
-            if (!isNaN(val) && val >= 1) onUpdateQuantity(item.productId, val);
-          }}
+        <NumberField value={item.quantity} min={1} integer aria-label={`Cantidad de ${item.name}`}
+          onCommit={(val) => onUpdateQuantity(item.productId, val)}
           className="w-10 text-center text-xs font-semibold bg-transparent text-text-primary focus:outline-none tabular-nums" />
         <button onClick={() => onUpdateQuantity(item.productId, item.quantity + 1)} className={STEP_BUTTON} title="Sumar 1 unidad">
           <Plus size={12} />

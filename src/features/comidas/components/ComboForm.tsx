@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { NumberField } from '@/components/ui/NumberField';
 import { X } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Switch } from '@/components/ui/Switch';
@@ -58,8 +59,8 @@ export const ComboForm: React.FC<Props> = ({ companyId, catalog, actions, combo,
         {items.map((i) => (
           <li key={i.productId} className="flex items-center gap-2 text-sm">
             <span className="flex-1 truncate text-text-primary">{byId.get(i.productId)?.name ?? 'Producto eliminado'}</span>
-            <input type="number" min={1} step={1} value={i.quantity} aria-label={`Cantidad de ${byId.get(i.productId)?.name ?? 'producto'}`}
-              onChange={(e) => setItems((l) => l.map((x) => x.productId === i.productId ? { ...x, quantity: Number(e.target.value) } : x))}
+            <NumberField value={i.quantity} min={1} integer aria-label={`Cantidad de ${byId.get(i.productId)?.name ?? 'producto'}`}
+              onCommit={(q) => setItems((l) => l.map((x) => x.productId === i.productId ? { ...x, quantity: q } : x))}
               className={`${CASH_FIELD_CLASS} !w-20`} />
             <button type="button" aria-label="Quitar del combo" className="p-1 text-text-muted hover:text-danger" onClick={() => setItems((l) => l.filter((x) => x.productId !== i.productId))}><X size={14} /></button>
           </li>
