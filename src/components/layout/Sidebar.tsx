@@ -4,6 +4,7 @@ import { RouteId, NavSection } from '@/types';
 import { X } from 'lucide-react';
 import { SidebarUserCard } from './SidebarUserCard';
 import { SidebarNavItem } from './SidebarNavItem';
+import { SidebarCollapseToggle } from './SidebarCollapseToggle';
 import { useIsDesktop } from './useIsDesktop';
 
 interface SidebarProps {
@@ -14,6 +15,8 @@ interface SidebarProps {
   onCloseMobile: () => void;
   /** Preferencia de contraer el menú (solo íconos). En pantallas chicas se ignora. */
   collapsed: boolean;
+  /** Contrae o expande el menú (flecha encima del perfil, solo en PC). */
+  onToggleCollapsed: () => void;
   userName?: string;
   userEmail?: string;
   onSignOut?: () => void;
@@ -36,6 +39,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   isOpenMobile,
   onCloseMobile,
   collapsed,
+  onToggleCollapsed,
   userName,
   userEmail,
   onSignOut,
@@ -141,6 +145,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
           ))}
           </AnimatePresence>
         </nav>
+
+        <SidebarCollapseToggle collapsed={compact} onToggle={onToggleCollapsed} />
 
         <SidebarUserCard
           displayName={displayName}

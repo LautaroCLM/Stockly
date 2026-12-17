@@ -50,7 +50,7 @@ export const AppShell: React.FC<AppShellProps> = ({
   headerContext,
 }) => {
   const [isOpenMobile, setIsOpenMobile] = useState(false);
-  // En PC el menú se puede contraer a solo íconos (botón del encabezado o Ctrl+B)
+  // En PC el menú se puede contraer a solo íconos (flecha encima del perfil o Ctrl+B)
   const sidebar = useSidebarCollapsed();
   // En pantalla completa real (F11) se muestra la barra de estado; se reserva su lugar abajo
   const isFullscreen = useFullscreen();
@@ -65,6 +65,7 @@ export const AppShell: React.FC<AppShellProps> = ({
         isOpenMobile={isOpenMobile}
         onCloseMobile={() => setIsOpenMobile(false)}
         collapsed={sidebar.collapsed}
+        onToggleCollapsed={sidebar.toggle}
         userName={userName}
         userEmail={userEmail}
         onSignOut={onSignOut}
@@ -81,8 +82,6 @@ export const AppShell: React.FC<AppShellProps> = ({
           activeCompany={activeCompany}
           onSelectCompany={onSelectCompany}
           onOpenMobileSidebar={() => setIsOpenMobile(true)}
-          isSidebarCollapsed={sidebar.collapsed}
-          onToggleSidebar={sidebar.toggle}
           onQuickSaleClick={() => onNavigate('inventario')}
           onOpenSearch={onOpenSearch}
           cartItemsCount={cartItemsCount}
