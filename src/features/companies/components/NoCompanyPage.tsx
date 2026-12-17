@@ -57,7 +57,7 @@ export const NoCompanyPage: React.FC<NoCompanyPageProps> = ({ userEmail, userNam
                 <Mail className="w-3.5 h-3.5 text-text-muted shrink-0" />
                 <span className="truncate">{userEmail || 'Usuario autenticado'}</span>
               </div>
-              {userName && userName !== 'Usuario' && <span className="text-[11px] font-medium text-text-secondary truncate">{userName}</span>}
+              {userName && userName !== 'Usuario' && <span className="text-small font-medium text-text-secondary truncate">{userName}</span>}
             </div>
           </div>
 
@@ -85,7 +85,7 @@ export const NoCompanyPage: React.FC<NoCompanyPageProps> = ({ userEmail, userNam
           {activeTab === 'create' ? (
             <>
               <CreateCompanyForm {...formProps} />
-              <p className="mx-5 sm:mx-6 -mt-1 mb-4 p-3 rounded-xl bg-surface-2/40 border border-border/60 text-[11px] text-text-muted leading-relaxed">
+              <p className="mx-5 sm:mx-6 -mt-1 mb-4 p-3 rounded-xl bg-surface-2/40 border border-border/60 text-small text-text-muted leading-relaxed">
                 Al crear la empresa, te convertirás automáticamente en su titular y Administrador.
               </p>
             </>
@@ -107,7 +107,7 @@ export const NoCompanyPage: React.FC<NoCompanyPageProps> = ({ userEmail, userNam
           </div>
         </div>
 
-        <p className="text-center text-[11px] text-text-muted flex items-center justify-center gap-1.5">
+        <p className="text-center text-small text-text-muted flex items-center justify-center gap-1.5">
           <ShieldAlert size={12} className="text-primary" />
           <span>Cada empresa ve solo sus propios datos</span>
         </p>

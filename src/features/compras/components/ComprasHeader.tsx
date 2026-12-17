@@ -32,7 +32,7 @@ export const ComprasHeader: React.FC<ComprasHeaderProps> = ({ companyName, isLoa
         <Button variant="secondary" size="sm" onClick={onRestock} className="flex items-center gap-1.5">
           <PackageSearch size={15} />
           <span>Reponer stock bajo</span>
-          {lowStockCount > 0 && <span className="ml-0.5 px-1.5 rounded-full bg-warning/20 text-warning text-[10px] font-bold tabular-nums">{lowStockCount}</span>}
+          {lowStockCount > 0 && <span className="ml-0.5 px-1.5 rounded-full bg-warning/20 text-warning text-tiny font-bold tabular-nums">{lowStockCount}</span>}
         </Button>
       )}
       {canCreate && (
@@ -58,7 +58,7 @@ export const ComprasSearchBar: React.FC<{ value: string; onChange: (value: strin
       className="flex-1 bg-transparent text-xs text-text-primary focus:outline-none placeholder:text-text-muted"
     />
     {value && (
-      <button onClick={() => onChange('')} className="text-[11px] text-text-muted hover:text-text-primary px-2">
+      <button onClick={() => onChange('')} className="text-small text-text-muted hover:text-text-primary px-2">
         Limpiar
       </button>
     )}

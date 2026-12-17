@@ -105,22 +105,22 @@ export const CreateCompanyForm: React.FC<OnboardingFormProps> = ({ isSubmitting,
       <div className="space-y-1">
         <Input label="CUIT (Opcional)" placeholder="30-XXXXXXXX-X" value={cuit} onChange={handleCuitChange}
           disabled={isSubmitting} error={cuitError || undefined} />
-        <p className="text-[10px] text-text-muted">Formato numérico con Módulo 11 para Argentina.</p>
+        <p className="text-tiny text-text-muted">Formato numérico con Módulo 11 para Argentina.</p>
       </div>
-      <div className="grid grid-cols-2 gap-2 pt-1 text-[11px] text-text-muted">
+      <div className="grid grid-cols-2 gap-2 pt-1 text-small text-text-muted">
         <div className="p-2 rounded-lg bg-surface-2/60 border border-border/60">
-          <span className="block text-[10px] uppercase font-mono text-text-muted">Moneda</span>
+          <span className="block text-tiny uppercase font-mono text-text-muted">Moneda</span>
           <span className="font-semibold text-text-secondary">Pesos (ARS)</span>
         </div>
         <div className="p-2 rounded-lg bg-surface-2/60 border border-border/60">
-          <span className="block text-[10px] uppercase font-mono text-text-muted">Zona Horaria</span>
+          <span className="block text-tiny uppercase font-mono text-text-muted">Zona Horaria</span>
           <span className="font-semibold text-text-secondary truncate block">Buenos Aires</span>
         </div>
       </div>
       <div className="space-y-1.5">
         <span className="block text-xs font-semibold text-text-primary">¿Qué tipo de negocio es?</span>
         <BusinessTypePicker value={businessType} onChange={setBusinessType} disabled={isSubmitting} />
-        <p className="text-[10px] text-text-muted">Elige qué módulos ves en el menú. En cualquier momento podés activar o desactivar otros.</p>
+        <p className="text-tiny text-text-muted">Elige qué módulos ves en el menú. En cualquier momento podés activar o desactivar otros.</p>
       </div>
       <div className="space-y-2">
         <button type="button" onClick={() => setShowPermissions((v) => !v)} aria-expanded={showPermissions}
@@ -130,7 +130,7 @@ export const CreateCompanyForm: React.FC<OnboardingFormProps> = ({ isSubmitting,
         {showPermissions && (
           <>
             <PermissionsEditor levels={levels} onChange={setLevels} disabled={isSubmitting} />
-            <p className="text-[10px] text-text-muted">Los administradores siempre ven todo. Podés cambiarlo cuando quieras desde Permisos.</p>
+            <p className="text-tiny text-text-muted">Los administradores siempre ven todo. Podés cambiarlo cuando quieras desde Permisos.</p>
           </>
         )}
       </div>
@@ -181,7 +181,7 @@ export const JoinCompanyForm: React.FC<OnboardingFormProps> = ({ isSubmitting, s
           }}
           placeholder="Pegá aquí el token hexadecimal de 64 caracteres recibido..."
           className="w-full text-xs font-mono bg-surface-2 border border-border/80 focus:border-accent/60 rounded-lg p-2.5 text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-1 focus:ring-accent/40 resize-none transition-all" />
-        <p className="text-[10px] text-text-muted leading-relaxed">
+        <p className="text-tiny text-text-muted leading-relaxed">
           El token es intransferible y debe coincidir con el correo electrónico de tu cuenta autenticada.
         </p>
       </div>

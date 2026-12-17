@@ -72,7 +72,7 @@ export const ProductTableRow: React.FC<ProductTableRowProps> = ({
           <span className="font-mono text-xs font-semibold text-text-primary tracking-tight">
             {product.sku}
           </span>
-          <span className="font-mono text-[10px] text-text-muted">
+          <span className="font-mono text-tiny text-text-muted">
             {product.barcode}
           </span>
         </div>
@@ -92,12 +92,12 @@ export const ProductTableRow: React.FC<ProductTableRowProps> = ({
               {product.name}
             </span>
             {isInactive && (
-              <span className="inline-flex items-center text-[10px] font-semibold text-amber-400/90 bg-amber-500/10 border border-amber-500/25 px-1.5 py-0.2 rounded shrink-0">
+              <span className="inline-flex items-center text-tiny font-semibold text-amber-400/90 bg-amber-500/10 border border-amber-500/25 px-1.5 py-0.2 rounded shrink-0">
                 Inactivo
               </span>
             )}
           </div>
-          <span className="text-[11px] text-text-muted">
+          <span className="text-small text-text-muted">
             {product.category}
           </span>
           <NextExpiry productId={product.id} />

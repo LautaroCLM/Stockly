@@ -45,7 +45,7 @@ export const BackgroundPicker: React.FC = () => {
         <ImageIcon size={16} className="text-primary" />
         <div className="flex-1 min-w-0">
           <p className="text-xs font-semibold text-text-primary">Fondo</p>
-          <p className="text-[11px] text-text-muted">Se ve detrás del vidrio. Tu imagen queda guardada solo en este equipo.</p>
+          <p className="text-small text-text-muted">Se ve detrás del vidrio. Tu imagen queda guardada solo en este equipo.</p>
         </div>
       </div>
 
@@ -75,7 +75,7 @@ export const BackgroundPicker: React.FC = () => {
 
       <input ref={fileInput} type="file" accept="image/*" className="hidden" onChange={(e) => void upload(e.target.files?.[0])} />
       {preview && (
-        <div className="flex gap-3 text-[11px]">
+        <div className="flex gap-3 text-small">
           <button type="button" onClick={() => fileInput.current?.click()} disabled={busy}
             className="flex items-center gap-1 text-text-secondary hover:text-text-primary disabled:opacity-50">
             {busy ? <Loader2 size={12} className="animate-spin" /> : <Upload size={12} />} Cambiar mi imagen
@@ -85,10 +85,10 @@ export const BackgroundPicker: React.FC = () => {
           </button>
         </div>
       )}
-      {error && <p role="alert" className="text-[11px] text-danger">{error}</p>}
+      {error && <p role="alert" className="text-small text-danger">{error}</p>}
 
       {choice !== 'none' && (
-        <label className="flex items-center gap-3 text-[11px] text-text-secondary">
+        <label className="flex items-center gap-3 text-small text-text-secondary">
           <span className="shrink-0">Velo sobre la imagen</span>
           <input type="range" min={0} max={MAX_DIM * 100} step={5} value={Math.round(dim * 100)}
             onChange={(e) => writeBackgroundSetting({ dim: Number(e.target.value) / 100 })} className="flex-1 accent-primary" />
@@ -96,7 +96,7 @@ export const BackgroundPicker: React.FC = () => {
         </label>
       )}
 
-      <p className="text-[10px] text-text-muted">
+      <p className="text-tiny text-text-muted">
         Fotos de{' '}
         {BACKGROUND_IMAGES.map((b, i) => (
           <React.Fragment key={b.id}>

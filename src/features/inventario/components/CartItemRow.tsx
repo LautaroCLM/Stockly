@@ -38,15 +38,15 @@ export const CartItemRow: React.FC<CartItemRowProps> = ({ item, isInactive, hasE
     <div className="flex items-start justify-between gap-2">
       <div className="flex flex-col min-w-0">
         <span className={`text-xs font-medium truncate ${isInactive ? 'text-danger font-semibold' : 'text-text-primary'}`}>{item.name}</span>
-        <span className="text-[10px] font-mono text-text-muted">SKU: {item.sku} • Unitario: {formatCurrency(item.unitPrice)}</span>
+        <span className="text-tiny font-mono text-text-muted">SKU: {item.sku} • Unitario: {formatCurrency(item.unitPrice)}</span>
         {isInactive && (
-          <div className="flex items-center gap-1 text-[10px] font-semibold text-danger mt-1">
+          <div className="flex items-center gap-1 text-tiny font-semibold text-danger mt-1">
             <AlertTriangle size={11} className="shrink-0" />
             <span>Producto desactivado — Bloquea el cobro</span>
           </div>
         )}
         {hasExpired && !isInactive && (
-          <div className="flex items-center gap-1 text-[10px] font-semibold text-warning mt-1">
+          <div className="flex items-center gap-1 text-tiny font-semibold text-warning mt-1">
             <AlertTriangle size={11} className="shrink-0" />
             <span>Tiene unidades vencidas: revisá la fecha antes de entregar</span>
           </div>

@@ -32,7 +32,7 @@ export const CategoryCreateForm: React.FC<CategoryCreateFormProps> = ({ value, e
       </Button>
     </div>
     {error && (
-      <div className="flex items-center gap-1.5 text-[11px] text-danger font-medium">
+      <div className="flex items-center gap-1.5 text-small text-danger font-medium">
         <AlertTriangle size={13} />
         <span>{error}</span>
       </div>

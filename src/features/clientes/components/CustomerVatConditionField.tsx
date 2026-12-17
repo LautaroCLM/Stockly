@@ -30,9 +30,9 @@ export const CustomerVatConditionField: React.FC<CustomerVatConditionFieldProps>
       ))}
     </select>
     {error ? (
-      <p className="text-[11px] text-destructive">{error}</p>
+      <p className="text-small text-destructive">{error}</p>
     ) : (
-      <p className="text-[11px] text-muted-foreground">
+      <p className="text-small text-muted-foreground">
         A un Responsable Inscripto se le hace Factura A; al resto, Factura B.
       </p>
     )}

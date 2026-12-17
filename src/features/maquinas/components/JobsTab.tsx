@@ -43,7 +43,7 @@ export const JobsTab: React.FC<JobsTabProps> = ({ companyId, from, to, machines,
         <div className="overflow-x-auto border border-border rounded-xl bg-surface">
           <table className="w-full text-xs min-w-[900px]">
             <thead>
-              <tr className="text-left text-text-muted border-b border-border bg-surface-2/60 uppercase tracking-wide text-[11px]">
+              <tr className="text-left text-text-muted border-b border-border bg-surface-2/60 uppercase tracking-wide text-small">
                 <th className={TH}>Fecha</th><th className={TH}>Máquina</th><th className={TH}>Cliente</th><th className={TH}>Operador</th>
                 <th className={TH}>Inicio</th><th className={TH}>Fin</th><th className={`${TH} text-right`}>Horas</th>
                 <th className={`${TH} text-right`}>$/H</th><th className={`${TH} text-right`}>Total</th>

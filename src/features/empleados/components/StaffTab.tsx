@@ -33,8 +33,8 @@ export const StaffTab: React.FC<StaffTabProps> = ({ employees, schedules, onEdit
           return (
             <tr key={e.id} className={`border-b border-border/60 last:border-0 ${e.status === 'inactive' ? 'opacity-60' : ''}`}>
               <td className="p-3">
-                <p className="text-text-primary font-medium">{e.fullName}{e.status === 'inactive' && <span className="ml-2 text-[11px] text-text-muted">(inactivo)</span>}</p>
-                <p className="text-[11px] text-text-muted">{[e.documentNumber && `DNI ${e.documentNumber}`, e.phone].filter(Boolean).join(' · ')}</p>
+                <p className="text-text-primary font-medium">{e.fullName}{e.status === 'inactive' && <span className="ml-2 text-small text-text-muted">(inactivo)</span>}</p>
+                <p className="text-small text-text-muted">{[e.documentNumber && `DNI ${e.documentNumber}`, e.phone].filter(Boolean).join(' · ')}</p>
               </td>
               <td className="p-3 text-text-secondary">{e.jobTitle ?? '-'}</td>
               <td className="p-3 text-text-secondary">{e.hireDate ? formatDateShort(e.hireDate) : '-'}</td>

@@ -52,7 +52,7 @@ export const CartFooter: React.FC<CartFooterProps> = ({
               onSetDiscount(isNaN(parsed) ? 0 : parsed);
             }}
             className="w-14 h-7 text-center text-xs bg-surface-3 border border-border rounded-md text-text-primary focus:outline-none focus:border-primary tabular-nums" />
-          {discountAmount > 0 && <span className="text-[11px] font-semibold text-accent tabular-nums">-{formatCurrency(discountAmount)}</span>}
+          {discountAmount > 0 && <span className="text-small font-semibold text-accent tabular-nums">-{formatCurrency(discountAmount)}</span>}
         </div>
       </div>
 
@@ -75,20 +75,20 @@ export const CartFooter: React.FC<CartFooterProps> = ({
 
       {showClearConfirm ? (
         <div className="bg-danger/10 border border-danger/30 rounded-lg p-2.5 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 text-[11px] text-danger font-medium">
+          <div className="flex items-center gap-1.5 text-small text-danger font-medium">
             <AlertTriangle size={13} />
             <span>¿Vaciar todos los artículos?</span>
           </div>
           <div className="flex items-center gap-1.5">
             <button onClick={() => { onClearCart(); setShowClearConfirm(false); }}
-              className="px-2 py-1 text-[11px] font-semibold rounded bg-danger text-white hover:bg-danger/90">Sí, vaciar</button>
+              className="px-2 py-1 text-small font-semibold rounded bg-danger text-white hover:bg-danger/90">Sí, vaciar</button>
             <button onClick={() => setShowClearConfirm(false)}
-              className="px-2 py-1 text-[11px] rounded bg-surface-3 text-text-secondary hover:text-text-primary">Cancelar</button>
+              className="px-2 py-1 text-small rounded bg-surface-3 text-text-secondary hover:text-text-primary">Cancelar</button>
           </div>
         </div>
       ) : (
         <div className="flex items-center justify-between pt-1">
-          <button onClick={() => setShowClearConfirm(true)} className="text-[11px] text-text-muted hover:text-danger transition-colors flex items-center gap-1">
+          <button onClick={() => setShowClearConfirm(true)} className="text-small text-text-muted hover:text-danger transition-colors flex items-center gap-1">
             <Trash2 size={12} />
             <span>Vaciar carrito</span>
           </button>
@@ -101,8 +101,8 @@ export const CartFooter: React.FC<CartFooterProps> = ({
             <AlertTriangle size={15} className="text-danger shrink-0 mt-0.5" />
             <div className="text-xs">
               <strong className="text-danger font-semibold block">Cobro bloqueado por artículos desactivados</strong>
-              <p className="text-[11px] text-text-secondary mt-0.5">Para continuar al cobro, quitá los siguientes artículos inactivos del carrito:</p>
-              <ul className="list-disc list-inside mt-1 space-y-0.5 text-[11px] text-danger font-mono font-medium">
+              <p className="text-small text-text-secondary mt-0.5">Para continuar al cobro, quitá los siguientes artículos inactivos del carrito:</p>
+              <ul className="list-disc list-inside mt-1 space-y-0.5 text-small text-danger font-mono font-medium">
                 {inactiveItems.map((i) => (
                   <li key={i.productId}>{i.name} ({i.sku})</li>
                 ))}
@@ -111,7 +111,7 @@ export const CartFooter: React.FC<CartFooterProps> = ({
           </div>
           <div className="flex justify-end pt-1 border-t border-danger/20">
             <button type="button" onClick={() => inactiveItems.forEach((i) => onRemoveItem(i.productId))}
-              className="text-[11px] font-semibold text-danger hover:underline flex items-center gap-1">
+              className="text-small font-semibold text-danger hover:underline flex items-center gap-1">
               <Trash2 size={12} />
               <span>Quitar {inactiveItems.length === 1 ? 'este producto' : 'todos los inactivos'}</span>
             </button>
@@ -127,7 +127,7 @@ export const CartFooter: React.FC<CartFooterProps> = ({
           <ArrowRight size={16} />
         </Button>
         {hasInactiveItems && (
-          <p className="text-[10px] text-center text-danger font-medium">Quitá los productos desactivados para habilitar el botón de cobro.</p>
+          <p className="text-tiny text-center text-danger font-medium">Quitá los productos desactivados para habilitar el botón de cobro.</p>
         )}
       </div>
     </div>

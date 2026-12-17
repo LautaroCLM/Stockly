@@ -39,7 +39,7 @@ export const MembersHeader: React.FC<MembersHeaderProps> = ({ company, isMasterA
             <span>Invitar Colaborador</span>
           </Button>
         ) : (
-          <span className="text-[11px] text-text-muted bg-surface-2 px-2.5 py-1.5 rounded-lg border border-border">Solo lectura (Rol Empleado)</span>
+          <span className="text-small text-text-muted bg-surface-2 px-2.5 py-1.5 rounded-lg border border-border">Solo lectura (Rol Empleado)</span>
         )}
       </div>
     </div>

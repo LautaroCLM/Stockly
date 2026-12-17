@@ -14,7 +14,7 @@ export const BusinessTypePicker: React.FC<Props> = ({ value, onChange, disabled 
       <button key={type.id} type="button" role="radio" aria-checked={value === type.id} disabled={disabled} onClick={() => onChange(type.id)}
         className={`text-left rounded-lg border p-2.5 transition-colors disabled:opacity-60 ${value === type.id ? 'border-primary bg-primary/10' : 'border-border bg-surface-2 hover:border-primary/50'}`}>
         <span className="block text-xs font-semibold text-text-primary">{type.label}</span>
-        <span className="block text-[11px] text-text-muted leading-snug">{type.description}</span>
+        <span className="block text-small text-text-muted leading-snug">{type.description}</span>
       </button>
     ))}
   </div>

@@ -59,8 +59,8 @@ export const InitialStockBatchList: React.FC<InitialStockBatchListProps> = ({
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
                   <span className="font-semibold text-text-primary truncate">{prod?.name || 'Producto'}</span>
-                  <span className="font-mono text-[10px] text-text-muted">({prod?.sku || '---'})</span>
-                  <Badge variant="neutral" className="text-[10px] px-1 py-0 border-border">
+                  <span className="font-mono text-tiny text-text-muted">({prod?.sku || '---'})</span>
+                  <Badge variant="neutral" className="text-tiny px-1 py-0 border-border">
                     {prod?.unit || 'unidad'}
                   </Badge>
                 </div>
@@ -78,7 +78,7 @@ export const InitialStockBatchList: React.FC<InitialStockBatchListProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
                 <div>
-                  <label className="block text-[11px] font-medium text-text-muted mb-1">
+                  <label className="block text-small font-medium text-text-muted mb-1">
                     Cantidad inicial {isIndivisible && <span className="text-amber-400">(entero)</span>}
                   </label>
                   <input
@@ -95,14 +95,14 @@ export const InitialStockBatchList: React.FC<InitialStockBatchListProps> = ({
                     }`}
                   />
                   {isIntegerInvalid && (
-                    <span className="text-[10px] text-danger flex items-center gap-1 mt-0.5">
+                    <span className="text-tiny text-danger flex items-center gap-1 mt-0.5">
                       <AlertCircle size={10} /> Requiere número entero
                     </span>
                   )}
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-medium text-text-muted mb-1">
+                  <label className="block text-small font-medium text-text-muted mb-1">
                     Costo unitario inicial
                   </label>
                   <input
@@ -119,7 +119,7 @@ export const InitialStockBatchList: React.FC<InitialStockBatchListProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-medium text-text-muted mb-1">
+                  <label className="block text-small font-medium text-text-muted mb-1">
                     Subtotal valuación
                   </label>
                   <div className="px-2.5 py-1.5 text-xs rounded-lg bg-surface/50 border border-border text-text-secondary font-mono flex items-center justify-between">

@@ -54,8 +54,8 @@ const LabelsModalBody: React.FC<LabelsModalProps> = ({ labels, initialSelected, 
               <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar producto…" aria-label="Buscar producto"
                 className="w-full h-8 pl-8 pr-2 text-xs bg-surface-2 border border-border rounded-lg text-text-primary focus:outline-none focus:border-primary" />
             </div>
-            <button type="button" onClick={() => visible.forEach((l) => setCount(l.id, Math.max(1, copies[l.id] ?? 0)))} className="text-[11px] text-primary hover:underline">Todos</button>
-            <button type="button" onClick={() => visible.forEach((l) => setCount(l.id, 0))} className="text-[11px] text-text-muted hover:underline">Ninguno</button>
+            <button type="button" onClick={() => visible.forEach((l) => setCount(l.id, Math.max(1, copies[l.id] ?? 0)))} className="text-small text-primary hover:underline">Todos</button>
+            <button type="button" onClick={() => visible.forEach((l) => setCount(l.id, 0))} className="text-small text-text-muted hover:underline">Ninguno</button>
           </div>
           <ul className="rounded-xl border border-border divide-y divide-border/50 max-h-[50vh] overflow-y-auto">
             {visible.map((l) => {
@@ -65,7 +65,7 @@ const LabelsModalBody: React.FC<LabelsModalProps> = ({ labels, initialSelected, 
                   <input type="checkbox" checked={n > 0} onChange={(e) => setCount(l.id, e.target.checked ? 1 : 0)} aria-label={`Imprimir ${l.name}`} className="w-4 h-4 accent-primary" />
                   <div className="flex-1 min-w-0">
                     <p className="text-xs text-text-primary truncate">{l.name}</p>
-                    <p className="text-[10px] text-text-muted">{formatCurrency(l.price)} · {l.sku}</p>
+                    <p className="text-tiny text-text-muted">{formatCurrency(l.price)} · {l.sku}</p>
                   </div>
                   <input type="number" min={0} max={MAX_COPIES} value={n} onChange={(e) => setCount(l.id, Number(e.target.value) || 0)}
                     aria-label={`Copias de ${l.name}`} className="w-14 h-7 px-1 text-center text-xs bg-surface-3 border border-border rounded-md text-text-primary focus:outline-none focus:border-primary" />
@@ -76,7 +76,7 @@ const LabelsModalBody: React.FC<LabelsModalProps> = ({ labels, initialSelected, 
         </div>
         {preview && (
           <div className="space-y-1.5">
-            <p className="text-[11px] font-semibold text-text-secondary">Vista previa</p>
+            <p className="text-small font-semibold text-text-secondary">Vista previa</p>
             <div className="rounded-lg overflow-hidden border border-border w-fit"><PriceLabel label={preview} /></div>
           </div>
         )}

@@ -18,7 +18,7 @@ interface CashCountStepProps {
   countedTotal: number | null;
 }
 
-const MODE_BUTTON = 'flex-1 py-1.5 rounded-lg text-[11px] font-semibold transition-colors';
+const MODE_BUTTON = 'flex-1 py-1.5 rounded-lg text-small font-semibold transition-colors';
 
 /** Paso 2: contar el efectivo, billete por billete (suma sola) o escribiendo el total. */
 export const CashCountStep: React.FC<CashCountStepProps> = (p) => (
@@ -46,7 +46,7 @@ export const CashCountStep: React.FC<CashCountStepProps> = (p) => (
                   aria-label={`Cantidad de billetes de ${formatNumber(value)} pesos`} aria-invalid={isInvalid}
                   onChange={(e) => p.onCountChange(value, e.target.value)}
                   className={`${CASH_FIELD_CLASS} !h-8 !w-14 shrink-0 text-center ${isInvalid ? '!border-danger' : ''}`} />
-                <span className="flex-1 min-w-0 truncate text-right text-[11px] text-text-muted tabular-nums">
+                <span className="flex-1 min-w-0 truncate text-right text-small text-text-muted tabular-nums">
                   {qty > 0 && !isInvalid ? formatCurrency(qty * value) : ''}
                 </span>
               </label>

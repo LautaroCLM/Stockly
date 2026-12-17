@@ -28,12 +28,12 @@ const RowStatus: React.FC<{ saving: boolean; saved: boolean }> = ({ saving, save
   <AnimatePresence mode="wait" initial={false}>
     {saving ? (
       <m.span key="saving" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-        className="flex items-center gap-1 text-[11px] text-text-muted">
+        className="flex items-center gap-1 text-small text-text-muted">
         <Loader2 size={12} className="animate-spin" /> Guardando…
       </m.span>
     ) : saved ? (
       <m.span key="saved" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
-        className="flex items-center gap-1 text-[11px] font-medium text-success">
+        className="flex items-center gap-1 text-small font-medium text-success">
         <Check size={12} /> Guardado
       </m.span>
     ) : null}
@@ -46,7 +46,7 @@ export const ModuleVisibilityList: React.FC<ModuleVisibilityListProps> = ({ sect
     {sections.map((section) => (
       <section key={section.title} className="space-y-1.5">
         <div className="flex items-center justify-between px-1">
-          <h2 className="text-[10px] font-semibold tracking-wider uppercase text-text-muted">{section.title}</h2>
+          <h2 className="text-tiny font-semibold tracking-wider uppercase text-text-muted">{section.title}</h2>
           <MoveButtons label={`el grupo ${section.title}`} disabled={disabled}
             canUp={canMoveSection(sections, section.title, 'up')} canDown={canMoveSection(sections, section.title, 'down')}
             onMove={(direction) => onMoveSection(section.title, direction)} />
@@ -66,7 +66,7 @@ export const ModuleVisibilityList: React.FC<ModuleVisibilityListProps> = ({ sect
                 </span>
                 <label htmlFor={switchId} className={`flex-1 min-w-0 ${locked || disabled ? 'cursor-default' : 'cursor-pointer'}`}>
                   <span className={`block text-sm transition-colors duration-200 ${visible ? 'text-text-primary' : 'text-text-muted'}`}>{item.label}</span>
-                  <span className="block text-[11px] text-text-muted">
+                  <span className="block text-small text-text-muted">
                     {locked ? 'Siempre visible' : visible ? 'Se ve en tu menú' : defaultHidden.includes(item.id) ? 'Viene oculto para tu tipo de negocio: activalo si lo usás' : 'Oculto en tu menú'}
                   </span>
                 </label>

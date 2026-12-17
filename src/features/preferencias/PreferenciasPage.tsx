@@ -9,6 +9,7 @@ import { useMenuReorder } from './hooks/useMenuReorder';
 import { ModuleVisibilityList } from './components/ModuleVisibilityList';
 import { CartEffectsCard } from './components/CartEffectsCard';
 import { LiteModeCard } from './components/LiteModeCard';
+import { UiScaleCard } from './components/UiScaleCard';
 
 interface PreferenciasPageProps {
   /** Módulos que la persona tiene permitidos, agrupados como el menú. */
@@ -45,6 +46,7 @@ export const PreferenciasPage: React.FC<PreferenciasPageProps> = ({ sections, pr
         </div>
       </div>
 
+      <UiScaleCard />
       <CartEffectsCard />
       <LiteModeCard />
 

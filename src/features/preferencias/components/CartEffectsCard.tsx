@@ -18,14 +18,14 @@ export const CartEffectsCard: React.FC = () => {
 
   return (
     <section className="space-y-1.5" aria-label="Efectos de la venta">
-      <h2 className="px-1 text-[10px] font-semibold tracking-wider uppercase text-text-muted">Efectos de la venta · solo en este equipo</h2>
+      <h2 className="px-1 text-tiny font-semibold tracking-wider uppercase text-text-muted">Efectos de la venta · solo en este equipo</h2>
       <ul className="rounded-xl border border-border bg-surface divide-y divide-border/60 overflow-hidden">
         {OPTIONS.map(({ effect, label, help, Icon }) => (
           <li key={effect} className="flex items-center gap-3 px-4 py-3">
             <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border bg-primary/10 border-primary/25 text-primary"><Icon size={16} /></span>
             <label htmlFor={`effect-${effect}`} className="flex-1 min-w-0 cursor-pointer">
               <span className="block text-sm text-text-primary">{label}</span>
-              <span className="block text-[11px] text-text-muted">{help}</span>
+              <span className="block text-small text-text-muted">{help}</span>
             </label>
             <Switch id={`effect-${effect}`} checked={values[effect]} onChange={(next) => change(effect, next)} label={label} />
           </li>

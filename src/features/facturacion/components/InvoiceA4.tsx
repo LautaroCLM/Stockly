@@ -26,7 +26,7 @@ export const InvoiceA4: React.FC<Props> = ({ invoice, company, settings, arca, l
   const title = invoice.kind === 'credit_note' ? 'NOTA DE CRÉDITO' : 'FACTURA';
 
   return (
-    <div className="bg-white text-black text-[11px] leading-snug w-[190mm] min-h-[270mm] mx-auto p-0 font-sans">
+    <div className="bg-white text-black text-small leading-snug w-[190mm] min-h-[270mm] mx-auto p-0 font-sans">
       {invoice.environment === 'homologacion' && (
         <div className="mb-2 border-2 border-black text-center font-bold py-1">COMPROBANTE DE PRUEBA - SIN VALIDEZ FISCAL</div>
       )}
@@ -39,7 +39,7 @@ export const InvoiceA4: React.FC<Props> = ({ invoice, company, settings, arca, l
         </div>
         <div className="flex flex-col items-center border-x border-black px-4 pt-2">
           <div className="w-14 h-14 border-2 border-black flex items-center justify-center text-4xl font-bold">{invoice.letter}</div>
-          <div className="text-[9px] mt-1">COD. {String(invoice.invoiceType).padStart(2, '0')}</div>
+          <div className="text-micro mt-1">COD. {String(invoice.invoiceType).padStart(2, '0')}</div>
         </div>
         <div className="p-3 space-y-0.5">
           <div className="text-base font-bold">{title}</div>
@@ -94,7 +94,7 @@ export const InvoiceA4: React.FC<Props> = ({ invoice, company, settings, arca, l
             <div key={v.vatRate} className="flex justify-between"><span>IVA {formatVatRate(toVatRate(v.vatRate))}</span><span>{formatCurrency(v.vatAmount)}</span></div>
           ))}
           <div className="flex justify-between text-sm font-bold border-t border-black pt-1"><span>TOTAL</span><span>{formatCurrency(invoice.totalAmount)}</span></div>
-          {invoice.letter === 'B' && <div className="flex justify-between text-[10px]"><span>IVA contenido (Ley 27.743)</span><span>{formatCurrency(invoice.vatAmount)}</span></div>}
+          {invoice.letter === 'B' && <div className="flex justify-between text-tiny"><span>IVA contenido (Ley 27.743)</span><span>{formatCurrency(invoice.vatAmount)}</span></div>}
         </div>
       </div>
 
@@ -105,7 +105,7 @@ export const InvoiceA4: React.FC<Props> = ({ invoice, company, settings, arca, l
           {invoice.cae && <div>CAE N°: {invoice.cae}</div>}
           {invoice.caeExpiresAt && <div>Fecha de vto. del CAE: {formatDateShort(invoice.caeExpiresAt)}</div>}
           {isA && invoice.receiverVatCondition === 'monotributo' && (
-            <div className="text-[9px] max-w-md">
+            <div className="text-micro max-w-md">
               El crédito fiscal discriminado en el presente comprobante sólo podrá ser computado a efectos del Régimen de
               Sostenimiento e Inclusión Fiscal para Pequeños Contribuyentes de la Ley N° 27.618.
             </div>

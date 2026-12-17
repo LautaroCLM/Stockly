@@ -30,7 +30,7 @@ export const NextExpiry: React.FC<{ productId: string }> = ({ productId }) => {
   if (!expiry) return null;
   const tone = expiry.daysLeft < 0 ? 'text-danger' : expiry.daysLeft <= expiry.warningDays ? 'text-warning' : 'text-text-muted';
   return (
-    <span className={`inline-flex items-center gap-1 text-[10px] font-medium ${tone}`} title="Próximo vencimiento con stock">
+    <span className={`inline-flex items-center gap-1 text-tiny font-medium ${tone}`} title="Próximo vencimiento con stock">
       <CalendarClock size={10} />{describeDaysLeft(expiry.daysLeft)} ({formatLotDate(expiry.date)})
     </span>
   );
@@ -41,7 +41,7 @@ export const WarehouseStock: React.FC<{ productId: string; unit: string }> = ({ 
   const stock = useProductRowExtras().warehouseStockOf(productId);
   if (!stock) return null;
   return (
-    <span className="block mt-0.5 text-[10px] text-text-muted tabular-nums">
+    <span className="block mt-0.5 text-tiny text-text-muted tabular-nums">
       {fmt(stock.quantity)} {unit} en {stock.name}
     </span>
   );

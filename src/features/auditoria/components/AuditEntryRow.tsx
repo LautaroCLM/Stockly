@@ -28,7 +28,7 @@ export const AuditEntryRow: React.FC<{ entry: AuditEntry }> = ({ entry }) => {
       <td className="px-4 py-3 text-xs">
         <div className="text-text-primary font-medium">{entry.actorName}</div>
         {entry.actorRole && (
-          <div className="text-[11px] text-text-muted">{ROLE_LABELS[entry.actorRole] ?? entry.actorRole}</div>
+          <div className="text-small text-text-muted">{ROLE_LABELS[entry.actorRole] ?? entry.actorRole}</div>
         )}
       </td>
       <td className="px-4 py-3 text-xs">
@@ -36,9 +36,9 @@ export const AuditEntryRow: React.FC<{ entry: AuditEntry }> = ({ entry }) => {
       </td>
       <td className="px-4 py-3 text-xs">
         <div className="text-text-primary">{tableLabel(entry.tableName)}</div>
-        {record && <div className="text-[11px] text-text-muted break-all">{record}</div>}
+        {record && <div className="text-small text-text-muted break-all">{record}</div>}
       </td>
-      <td className="px-4 py-3 text-[11px] text-text-secondary">
+      <td className="px-4 py-3 text-small text-text-secondary">
         {entry.action !== 'UPDATE' && <span className="text-text-muted">—</span>}
         {entry.action === 'UPDATE' && changes.length === 0 && (
           <span className="text-text-muted">Sin cambios visibles</span>

@@ -17,9 +17,9 @@ interface KpiProps {
 const Kpi: React.FC<KpiProps> = ({ label, value, detail, tone = 'text-text-primary' }) => (
   <Card className="border-border bg-surface">
     <CardContent className="p-4 space-y-1">
-      <p className="text-[11px] text-text-muted">{label}</p>
+      <p className="text-small text-text-muted">{label}</p>
       <p className={`text-xl font-bold tabular-nums ${tone}`}><CountUpText text={value} /></p>
-      {detail && <p className="text-[11px] text-text-muted">{detail}</p>}
+      {detail && <p className="text-small text-text-muted">{detail}</p>}
     </CardContent>
   </Card>
 );

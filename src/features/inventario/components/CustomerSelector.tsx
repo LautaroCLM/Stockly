@@ -61,7 +61,7 @@ export const CustomerSelector: React.FC<CustomerSelectorProps> = ({
             type="button"
             onClick={() => onSelectCustomer(null)}
             disabled={disabled}
-            className="text-[11px] text-text-muted hover:text-primary transition-colors flex items-center gap-1 disabled:opacity-50"
+            className="text-small text-text-muted hover:text-primary transition-colors flex items-center gap-1 disabled:opacity-50"
           >
             <X size={12} />
             <span>Restablecer a Consumidor Final</span>
@@ -85,16 +85,16 @@ export const CustomerSelector: React.FC<CustomerSelectorProps> = ({
             >
               <div className="flex items-center gap-2 min-w-0">
                 <span className="font-semibold text-text-primary">Consumidor Final</span>
-                <span className="text-text-muted text-[11px]">(Sin documento asociado)</span>
+                <span className="text-text-muted text-small">(Sin documento asociado)</span>
               </div>
-              <span className="text-[11px] text-primary font-medium shrink-0">
+              <span className="text-small text-primary font-medium shrink-0">
                 {activeCustomers.length > 0 ? (isDropdownOpen ? 'Cerrar lista' : 'Buscar cliente') : 'Sin clientes'}
               </span>
             </button>
           </div>
 
           {activeCustomers.length === 0 && (
-            <p className="text-[11px] text-text-muted">
+            <p className="text-small text-text-muted">
               No hay clientes registrados en esta empresa. La venta se registrará a Consumidor Final.
             </p>
           )}
@@ -106,12 +106,12 @@ export const CustomerSelector: React.FC<CustomerSelectorProps> = ({
               <span className="text-xs font-bold text-text-primary truncate">
                 {selectedCustomer.name}
               </span>
-              <Badge variant="primary" size="sm" className="text-[10px]">
+              <Badge variant="primary" size="sm" className="text-tiny">
                 {formatDoc(selectedCustomer)}
               </Badge>
             </div>
             {selectedCustomer.phone && (
-              <span className="text-[11px] text-text-muted block mt-0.5 truncate">
+              <span className="text-small text-text-muted block mt-0.5 truncate">
                 Tel: {selectedCustomer.phone}
               </span>
             )}
@@ -158,7 +158,7 @@ export const CustomerSelector: React.FC<CustomerSelectorProps> = ({
             >
               <div>
                 <span className="font-semibold text-text-primary block">Consumidor Final</span>
-                <span className="text-[11px] text-text-muted">Venta estándar de mostrador sin identificación</span>
+                <span className="text-small text-text-muted">Venta estándar de mostrador sin identificación</span>
               </div>
               <Check size={14} className="text-primary shrink-0" />
             </button>
@@ -183,7 +183,7 @@ export const CustomerSelector: React.FC<CustomerSelectorProps> = ({
                     <span className="font-semibold text-text-primary block truncate">
                       {c.name}
                     </span>
-                    <span className="text-[11px] text-text-muted font-mono">
+                    <span className="text-small text-text-muted font-mono">
                       {formatDoc(c)}
                     </span>
                   </div>

@@ -52,7 +52,7 @@ export const CompaniesTable: React.FC<CompaniesTableProps> = ({
                 {isOpen ? <ChevronDown className="w-4 h-4 text-text-muted shrink-0" /> : <ChevronRight className="w-4 h-4 text-text-muted shrink-0" />}
                 <span className="min-w-0">
                   <span className="block text-sm font-semibold text-text-primary truncate">{company.name}</span>
-                  <span className="block text-[11px] text-text-muted truncate">
+                  <span className="block text-small text-text-muted truncate">
                     {company.ownerEmail ?? 'Sin titular'} · {company.memberCount} miembro{company.memberCount === 1 ? '' : 's'}
                     {!company.isActive && ' · desactivada por su titular'}
                   </span>
@@ -60,7 +60,7 @@ export const CompaniesTable: React.FC<CompaniesTableProps> = ({
               </button>
               <div className="flex flex-col items-end gap-1">
                 <Badge variant={STATE_VARIANT[company.accessState]}>{ACCESS_STATE_LABEL[company.accessState]}</Badge>
-                <span className="text-[11px] text-text-muted">{billingText(company, today)}</span>
+                <span className="text-small text-text-muted">{billingText(company, today)}</span>
               </div>
               <div className="flex gap-1.5">
                 <Button variant="outline" size="sm" onClick={() => onPayments(company)}>Pagos</Button>
@@ -73,7 +73,7 @@ export const CompaniesTable: React.FC<CompaniesTableProps> = ({
             {isOpen && (
               <div className="px-4 pb-4 sm:pl-10 space-y-1.5">
                 {company.suspendReason && (
-                  <p className="text-[11px] text-danger">Motivo de la suspensión: {company.suspendReason}</p>
+                  <p className="text-small text-danger">Motivo de la suspensión: {company.suspendReason}</p>
                 )}
                 {companyMembers.length === 0 ? (
                   <p className="text-xs text-text-muted">Sin miembros.</p>

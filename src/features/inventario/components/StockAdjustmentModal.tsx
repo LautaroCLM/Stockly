@@ -148,7 +148,7 @@ const StockAdjustmentModalBody: React.FC<StockAdjustmentModalProps> = ({ isOpen,
               <span className="font-semibold block">{isUncertain ? 'Resultado Incierto por Corte de Red' : 'Error en el ajuste'}</span>
               <p className="leading-relaxed whitespace-pre-line">{errorMessage}</p>
               {isUncertain && (
-                <p className="text-[11px] text-amber-200/90 pt-1">
+                <p className="text-small text-amber-200/90 pt-1">
                   El resultado en el servidor sigue sin confirmarse. No inicie un ajuste nuevo para compensar esta diferencia. Haga clic en <strong>Reintentar con la misma clave</strong> para reenviar la solicitud de forma segura sin duplicar el movimiento físico.
                 </p>
               )}
@@ -164,7 +164,7 @@ const StockAdjustmentModalBody: React.FC<StockAdjustmentModalProps> = ({ isOpen,
 
         <div className="space-y-1">
           <label className="text-xs font-semibold text-text-secondary">
-            Documento de Respaldo <span className="text-text-muted text-[11px]">(Opcional)</span>
+            Documento de Respaldo <span className="text-text-muted text-small">(Opcional)</span>
           </label>
           <input type="text" disabled={isSubmitting} value={referenceDoc} onChange={(e) => editing(setReferenceDoc)(e.target.value)}
             placeholder="Ej. Remito R-00214, Acta de Inventario N° 05..." className={`h-9 px-3 ${TEXT_FIELD}`} />

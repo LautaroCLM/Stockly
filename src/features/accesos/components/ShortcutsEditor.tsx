@@ -56,7 +56,7 @@ const EditorBody: React.FC<Omit<ShortcutsEditorProps, 'isOpen'>> = ({ onClose, a
 
       <div className="p-6 space-y-4 min-h-0 flex-1 overflow-y-auto">
         <section aria-label="Accesos elegidos" className="space-y-1.5">
-          <h3 className="text-[11px] font-semibold uppercase tracking-wide text-text-muted">En el Dashboard ({chosen.length} de {MAX_SHORTCUTS})</h3>
+          <h3 className="text-small font-semibold uppercase tracking-wide text-text-muted">En el Dashboard ({chosen.length} de {MAX_SHORTCUTS})</h3>
           {chosen.length === 0 && <p className="text-xs text-text-muted">Ninguno elegido: se van a mostrar los habituales de tu tipo de negocio.</p>}
           {chosen.map((id, index) => {
             const item = byId.get(id);
@@ -77,7 +77,7 @@ const EditorBody: React.FC<Omit<ShortcutsEditorProps, 'isOpen'>> = ({ onClose, a
         </section>
 
         <section aria-label="Módulos para agregar" className="space-y-1.5">
-          <h3 className="text-[11px] font-semibold uppercase tracking-wide text-text-muted">Agregar</h3>
+          <h3 className="text-small font-semibold uppercase tracking-wide text-text-muted">Agregar</h3>
           {full && <p className="text-xs text-text-muted">Llegaste al máximo de {MAX_SHORTCUTS}. Quitá uno para agregar otro.</p>}
           <div className="flex flex-wrap gap-1.5">
             {rest.map((item) => (

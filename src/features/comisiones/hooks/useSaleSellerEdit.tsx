@@ -22,7 +22,7 @@ export function useSaleSellerEdit(companyId: string, canEdit: boolean, onChanged
     const name = sale.sellerId ? sellers.names.get(sale.sellerId) : null;
     if (!name && (!canEdit || sellers.choices.length === 0 || sale.status === 'anulada')) return null;
     return (
-      <div className="flex items-center gap-1 text-[11px] text-text-muted">
+      <div className="flex items-center gap-1 text-small text-text-muted">
         <span>{name ? `Vendedor: ${name}` : 'Sin vendedor'}</span>
         {canEdit && sale.status === 'completada' && (
           <button type="button" aria-label={`Cambiar vendedor de ${sale.saleNumber}`} title="Cambiar vendedor"

@@ -15,7 +15,7 @@ export const CashMovementsList: React.FC<{ movements: CashMovement[] }> = ({ mov
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left">
-            <thead className="text-[11px] uppercase tracking-wide text-text-muted">
+            <thead className="text-small uppercase tracking-wide text-text-muted">
               <tr>
                 <th className="py-2 pr-3 font-semibold">Fecha y hora</th>
                 <th className="py-2 pr-3 font-semibold">Tipo</th>

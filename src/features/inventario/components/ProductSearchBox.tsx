@@ -125,7 +125,7 @@ export const ProductSearchBox: React.FC<ProductSearchBoxProps> = ({
               onMouseEnter={() => setActiveIndex(index)}
               className={`px-3 py-2 flex items-center justify-between gap-3 text-xs cursor-pointer ${index === activeIndex ? 'bg-surface-2' : ''}`}>
               <HighlightedText suggestion={suggestion} />
-              <span className="shrink-0 text-[10px] text-text-muted truncate max-w-[50%]">
+              <span className="shrink-0 text-tiny text-text-muted truncate max-w-[50%]">
                 {suggestion.field === 'name'
                   ? (suggestion.product.sku ? `SKU ${suggestion.product.sku}` : '')
                   : `${FIELD_LABEL[suggestion.field]} · ${suggestion.product.name}`}

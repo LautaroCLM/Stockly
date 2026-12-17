@@ -16,7 +16,7 @@ const DIVIDER = 'border-b border-dashed border-black';
 export const ReceiptTicket: React.FC<{ sale: Sale; company: Company; settings: DocumentSettings; logo: string | null }> = ({ sale, company, settings, logo }) => (
     <div
       id="thermal-receipt"
-      className="bg-white text-black font-mono font-bold text-[11px] leading-snug p-6 rounded-xl border border-zinc-300 shadow-md max-w-[340px] mx-auto print:border-none print:shadow-none print:max-w-full print:p-0"
+      className="bg-white text-black font-mono font-bold text-small leading-snug p-6 rounded-xl border border-zinc-300 shadow-md max-w-[340px] mx-auto print:border-none print:shadow-none print:max-w-full print:p-0"
     >
       {/* Header */}
       <div className={`text-center pb-3 space-y-1.5 ${DIVIDER}`}>
@@ -35,7 +35,7 @@ export const ReceiptTicket: React.FC<{ sale: Sale; company: Company; settings: D
           <div className="mt-1.5 py-1 border-4 border-black font-extrabold text-sm tracking-widest">
             VENTA ANULADA
             {sale.cancelReason && (
-              <span className="block text-[11px] tracking-normal">MOTIVO: {sale.cancelReason}</span>
+              <span className="block text-small tracking-normal">MOTIVO: {sale.cancelReason}</span>
             )}
           </div>
         )}

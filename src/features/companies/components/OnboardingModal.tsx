@@ -64,7 +64,7 @@ const OnboardingModalBody: React.FC<OnboardingModalProps> = ({ isOpen, onClose, 
             </div>
             <div>
               <h2 className="text-sm sm:text-base font-bold text-text-primary">Gestión Multiempresa</h2>
-              <p className="text-[11px] text-text-muted">Crear una empresa o sumarte a una existente</p>
+              <p className="text-small text-text-muted">Crear una empresa o sumarte a una existente</p>
             </div>
           </div>
           <button type="button" onClick={onClose} disabled={isSubmitting} title="Cerrar ventana"

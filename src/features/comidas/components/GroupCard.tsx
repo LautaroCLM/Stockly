@@ -76,7 +76,7 @@ export const GroupCard: React.FC<Props> = ({ companyId, group, catalog, actions,
             <li key={b.id} className="py-2 flex items-center gap-3">
               <d.Icon size={14} className="text-text-muted shrink-0" />
               <span className="flex-1 min-w-0 truncate text-sm text-text-primary">{d.label}</span>
-              <label className="flex items-center gap-1.5 text-[11px] text-text-muted">
+              <label className="flex items-center gap-1.5 text-small text-text-muted">
                 <ChefHat size={13} />Cocina
                 <Switch checked={d.inKitchen} disabled={actions.isBusy} label={`${d.label} se prepara en cocina`} onChange={() => void actions.run(d.toggle)} />
               </label>

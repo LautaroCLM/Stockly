@@ -3,7 +3,7 @@ import { Trash2 } from 'lucide-react';
 import { formatCurrency } from '@/lib/formatters';
 import type { PurchaseDraftItem } from '../types';
 
-const LOT_FIELD = 'h-7 px-2 text-[11px] bg-surface border border-border rounded-lg text-text-primary focus:outline-none focus:ring-1 focus:ring-primary';
+const LOT_FIELD = 'h-7 px-2 text-small bg-surface border border-border rounded-lg text-text-primary focus:outline-none focus:ring-1 focus:ring-primary';
 
 /** Fecha de vencimiento (obligatoria) y número de lote (opcional) de una línea. */
 const LotInputs: React.FC<{
@@ -12,12 +12,12 @@ const LotInputs: React.FC<{
   onChange: (lot: { expiresOn?: string; lotCode?: string }) => void;
 }> = ({ item, disabled, onChange }) => (
   <div className="mt-1.5 flex flex-wrap items-center gap-2">
-    <label className="flex items-center gap-1 text-[10px] text-text-secondary">
+    <label className="flex items-center gap-1 text-tiny text-text-secondary">
       Vence<span className="text-danger">*</span>
       <input type="date" value={item.expiresOn} disabled={disabled} aria-label={`Vencimiento de ${item.productName}`}
         onChange={(e) => onChange({ expiresOn: e.target.value })} className={`${LOT_FIELD} ${item.expiresOn ? '' : 'border-warning/60'}`} />
     </label>
-    <label className="flex items-center gap-1 text-[10px] text-text-secondary">
+    <label className="flex items-center gap-1 text-tiny text-text-secondary">
       Lote
       <input value={item.lotCode} disabled={disabled} maxLength={50} placeholder="Opcional" aria-label={`Lote de ${item.productName}`}
         onChange={(e) => onChange({ lotCode: e.target.value })} className={`${LOT_FIELD} w-24`} />
@@ -54,7 +54,7 @@ export const PurchaseDraftTable: React.FC<PurchaseDraftTableProps> = ({
     <div className="border border-border rounded-xl overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
-          <thead className="bg-surface-2/70 border-b border-border text-[11px] font-semibold text-text-muted uppercase tracking-wider">
+          <thead className="bg-surface-2/70 border-b border-border text-small font-semibold text-text-muted uppercase tracking-wider">
             <tr>
               <th className="py-2.5 px-3">Producto</th>
               <th className="py-2.5 px-3 w-28 text-right">Cantidad</th>
@@ -70,7 +70,7 @@ export const PurchaseDraftTable: React.FC<PurchaseDraftTableProps> = ({
                 <tr key={item.productId} className="hover:bg-surface-2/30 transition-colors">
                   <td className="py-2 px-3">
                     <div className="font-medium text-text-primary line-clamp-1">{item.productName}</div>
-                    <div className="text-[10px] text-text-muted font-mono flex items-center gap-1.5">
+                    <div className="text-tiny text-text-muted font-mono flex items-center gap-1.5">
                       <span>SKU: {item.sku}</span>
                       <span>•</span>
                       <span>Unidad: {item.unit}</span>
@@ -95,7 +95,7 @@ export const PurchaseDraftTable: React.FC<PurchaseDraftTableProps> = ({
                   </td>
                   <td className="py-2 px-3 text-right">
                     <div className="relative inline-block w-24">
-                      <span className="absolute left-2 top-1 text-[11px] text-text-muted">$</span>
+                      <span className="absolute left-2 top-1 text-small text-text-muted">$</span>
                       <input
                         type="number"
                         min="0"

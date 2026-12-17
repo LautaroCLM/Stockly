@@ -48,7 +48,7 @@ export const HeaderProfileMenu: React.FC<HeaderProfileMenuProps> = ({
             className="glass-panel absolute right-0 mt-2 w-64 bg-surface border border-border rounded-2xl shadow-2xl shadow-black/50 z-50 overflow-hidden origin-top-right">
             <div className="px-4 py-3 border-b border-border">
               <p className="text-sm font-semibold text-text-primary truncate">{displayName}</p>
-              <p className="text-[11px] text-text-muted truncate">{userEmail || 'Sesión activa'}</p>
+              <p className="text-small text-text-muted truncate">{userEmail || 'Sesión activa'}</p>
             </div>
             <div className="p-1.5">
               <button type="button" role="menuitem" onClick={() => { setOpen(false); onOpenPreferences(); }}

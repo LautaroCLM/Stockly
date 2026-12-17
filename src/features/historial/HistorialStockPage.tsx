@@ -66,7 +66,7 @@ export const HistorialStockPage: React.FC<HistorialStockPageProps> = ({
               <h1 className="text-xl font-bold tracking-tight text-text-primary">
                 Historial de Movimientos de Stock
               </h1>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-surface-2 text-text-muted border border-border">
+              <span className="text-tiny font-mono px-2 py-0.5 rounded-full bg-surface-2 text-text-muted border border-border">
                 {company.name}
               </span>
             </div>
@@ -134,7 +134,7 @@ export const HistorialStockPage: React.FC<HistorialStockPageProps> = ({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-border bg-surface-2/40 text-[11px] font-semibold text-text-muted uppercase tracking-wider">
+                <tr className="border-b border-border bg-surface-2/40 text-small font-semibold text-text-muted uppercase tracking-wider">
                   <th className="py-2.5 px-4">Fecha y Hora</th>
                   <th className="py-2.5 px-3">Producto / SKU</th>
                   <th className="py-2.5 px-3">Motivo</th>

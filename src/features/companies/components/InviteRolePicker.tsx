@@ -18,7 +18,7 @@ export const InviteRolePicker: React.FC<InviteRolePickerProps> = ({ role, isOwne
           role === 'employee' ? 'bg-primary/10 border-primary/40 text-primary-light shadow-sm' : 'bg-surface-2/50 border-border/70 text-text-secondary hover:bg-surface-2'
         }`}>
         <span className="text-xs font-bold block">Empleado</span>
-        <span className="text-[10px] text-text-muted block mt-0.5">Ventas y catálogo en modo operativo.</span>
+        <span className="text-tiny text-text-muted block mt-0.5">Ventas y catálogo en modo operativo.</span>
       </button>
       <button type="button" role="radio" aria-checked={role === 'master_admin'} onClick={() => onChange('master_admin')}
         disabled={disabled || !isOwner} title={!isOwner ? 'Solo el titular puede invitar administradores' : undefined}
@@ -30,9 +30,9 @@ export const InviteRolePicker: React.FC<InviteRolePickerProps> = ({ role, isOwne
               : 'bg-surface-2/50 border-border/70 text-text-secondary hover:bg-surface-2'
         }`}>
         <span className="text-xs font-bold block">Administrador</span>
-        <span className="text-[10px] text-text-muted block mt-0.5">Acceso total a la configuración de la empresa.</span>
+        <span className="text-tiny text-text-muted block mt-0.5">Acceso total a la configuración de la empresa.</span>
       </button>
     </div>
-    {!isOwner && <p className="text-[10px] text-text-muted italic">* Solo el titular de la empresa puede invitar nuevos administradores.</p>}
+    {!isOwner && <p className="text-tiny text-text-muted italic">* Solo el titular de la empresa puede invitar nuevos administradores.</p>}
   </div>
 );

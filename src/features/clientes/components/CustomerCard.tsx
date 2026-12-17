@@ -52,14 +52,14 @@ export const CustomerCard: React.FC<CustomerCardProps> = ({
             <span className="font-semibold text-sm text-foreground truncate block">
               {customer.name}
             </span>
-            <p className="text-[11px] text-muted-foreground font-mono mt-0.5">
+            <p className="text-small text-muted-foreground font-mono mt-0.5">
               {formatDocDisplay(customer)}
             </p>
           </div>
 
           <Badge
             variant={customer.isActive ? 'success' : 'neutral'}
-            className={`text-[10px] uppercase font-bold shrink-0 ${
+            className={`text-tiny uppercase font-bold shrink-0 ${
               customer.isActive
                 ? 'bg-emerald-500/15 text-emerald-500 border border-emerald-500/20'
                 : 'bg-muted text-muted-foreground'
@@ -97,7 +97,7 @@ export const CustomerCard: React.FC<CustomerCardProps> = ({
           )}
 
           {customer.notes && (
-            <div className="flex items-start gap-2 pt-1 text-[11px] text-muted-foreground/80 italic">
+            <div className="flex items-start gap-2 pt-1 text-small text-muted-foreground/80 italic">
               <FileText className="w-3.5 h-3.5 shrink-0 mt-0.5 text-muted-foreground/60" />
               <p className="line-clamp-2">{customer.notes}</p>
             </div>

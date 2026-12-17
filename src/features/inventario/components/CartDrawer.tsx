@@ -95,7 +95,7 @@ const CartDrawerBody: React.FC<CartDrawerProps> = (props) => {
               </div>
               <div>
                 <h2 className="text-sm font-bold text-text-primary">Carrito de Venta</h2>
-                <span className="text-[11px] text-text-muted">
+                <span className="text-small text-text-muted">
                   {items.length} {items.length === 1 ? 'producto' : 'productos'} seleccionados
                 </span>
               </div>
@@ -113,7 +113,7 @@ const CartDrawerBody: React.FC<CartDrawerProps> = (props) => {
                     <ShoppingCart size={28} className="text-text-muted/60" />
                   </div>
                   <p className="text-xs font-semibold text-text-primary mb-1">El carrito está vacío</p>
-                  <p className="text-[11px] text-text-muted max-w-[220px]">
+                  <p className="text-small text-text-muted max-w-[220px]">
                     Buscá productos con F2 y agregalos con Enter, o escaneá el código de barras.
                   </p>
                 </m.div>

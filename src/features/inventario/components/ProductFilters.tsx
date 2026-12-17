@@ -80,7 +80,7 @@ export const ProductFilters: React.FC<ProductFiltersProps> = ({
               <X size={14} />
             </button>
           ) : (
-            <kbd className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-mono px-1.5 py-0.5 rounded bg-surface-3 text-text-muted border border-border select-none pointer-events-none">
+            <kbd className="absolute right-2.5 top-1/2 -translate-y-1/2 text-tiny font-mono px-1.5 py-0.5 rounded bg-surface-3 text-text-muted border border-border select-none pointer-events-none">
               F2
             </kbd>
           )}
@@ -125,7 +125,7 @@ export const ProductFilters: React.FC<ProductFiltersProps> = ({
                   key={item.id}
                   type="button"
                   onClick={() => onActiveFilterChange(item.id as 'active' | 'inactive' | 'all')}
-                  className={`text-[11px] px-2.5 py-1 rounded-md transition-all font-medium ${
+                  className={`text-small px-2.5 py-1 rounded-md transition-all font-medium ${
                     isSelected
                       ? 'bg-primary text-white shadow-sm'
                       : 'text-text-secondary hover:text-text-primary hover:bg-surface-2'
@@ -141,7 +141,7 @@ export const ProductFilters: React.FC<ProductFiltersProps> = ({
 
           {/* Stock status pills */}
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] font-medium text-text-muted mr-1">
+            <span className="text-small font-medium text-text-muted mr-1">
               Stock:
             </span>
 
@@ -158,7 +158,7 @@ export const ProductFilters: React.FC<ProductFiltersProps> = ({
                   key={item.id}
                   type="button"
                   onClick={() => onStatusChange(item.id as 'all' | StockStatus)}
-                  className={`text-[11px] px-2.5 py-1 rounded-md transition-colors font-medium ${
+                  className={`text-small px-2.5 py-1 rounded-md transition-colors font-medium ${
                     isSelected
                       ? 'bg-primary/20 text-primary-light border border-primary/50'
                       : 'bg-surface-2 text-text-secondary hover:text-text-primary hover:bg-surface-3 border border-border/50'
@@ -171,7 +171,7 @@ export const ProductFilters: React.FC<ProductFiltersProps> = ({
           </div>
         </div>
 
-        <div className="text-[11px] text-text-muted">
+        <div className="text-small text-text-muted">
           Mostrando <strong className="text-text-primary tabular-nums">{totalFiltered}</strong> productos
         </div>
       </div>

@@ -19,7 +19,7 @@ export const CashSummaryPanel: React.FC<{ summary: CashSummary }> = ({ summary }
               <div key={line.label} className="flex items-start justify-between gap-3 py-2">
                 <dt>
                   <span className="text-text-secondary">{line.label}</span>
-                  {line.hint && <span className="block text-[11px] text-text-muted">{line.hint}</span>}
+                  {line.hint && <span className="block text-small text-text-muted">{line.hint}</span>}
                 </dt>
                 <dd className="tabular-nums text-text-primary">
                   {line.sign && <span className="text-text-muted mr-1">{line.sign}</span>}
@@ -38,7 +38,7 @@ export const CashSummaryPanel: React.FC<{ summary: CashSummary }> = ({ summary }
       <Card>
         <CardContent className="p-5 text-xs">
           <h2 className="text-sm font-semibold text-text-primary mb-1">Otros medios de cobro</h2>
-          <p className="text-[11px] text-text-muted mb-3">
+          <p className="text-small text-text-muted mb-3">
             Cobrado en el turno con medios que no pasan por el cajón. Sirve para controlar contra el posnet o el banco.
           </p>
           {otherPayments.length === 0 ? (

@@ -39,7 +39,7 @@ export const CashHistoryTable: React.FC<{ companyId: string }> = ({ companyId })
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left">
-              <thead className="text-[11px] uppercase tracking-wide text-text-muted">
+              <thead className="text-small uppercase tracking-wide text-text-muted">
                 <tr>
                   <th className="py-2 pr-3 font-semibold">Apertura</th>
                   <th className="py-2 pr-3 font-semibold">Cierre</th>
@@ -56,11 +56,11 @@ export const CashHistoryTable: React.FC<{ companyId: string }> = ({ companyId })
                     <tr key={s.id} className="border-t border-border/50 align-top">
                       <td className="py-2 pr-3 whitespace-nowrap">
                         <div className="text-text-primary">{formatDateTime(s.openedAt)}</div>
-                        <div className="text-[11px] text-text-muted">{s.openedByName}</div>
+                        <div className="text-small text-text-muted">{s.openedByName}</div>
                       </td>
                       <td className="py-2 pr-3 whitespace-nowrap">
                         <div className="text-text-primary">{s.closedAt ? formatDateTime(s.closedAt) : '—'}</div>
-                        <div className="text-[11px] text-text-muted">{s.closedByName ?? ''}</div>
+                        <div className="text-small text-text-muted">{s.closedByName ?? ''}</div>
                       </td>
                       <td className="py-2 pr-3 text-right tabular-nums">{formatCurrency(s.expectedAmount ?? 0)}</td>
                       <td className="py-2 pr-3 text-right tabular-nums">{formatCurrency(s.countedAmount ?? 0)}</td>

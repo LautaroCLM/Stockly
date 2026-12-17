@@ -65,15 +65,15 @@ export const InitialStockProductPicker: React.FC<InitialStockProductPickerProps>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
                     <span className="font-medium text-text-primary truncate">{prod.name}</span>
-                    <span className="font-mono text-[10px] text-text-muted">({prod.sku})</span>
-                    <Badge variant="neutral" className="text-[10px] px-1 py-0 border-border">
+                    <span className="font-mono text-tiny text-text-muted">({prod.sku})</span>
+                    <Badge variant="neutral" className="text-tiny px-1 py-0 border-border">
                       {prod.unit}
                     </Badge>
                   </div>
                   <div className="flex items-center gap-2 mt-0.5">
-                    <span className="text-[11px] text-text-muted">Stock actual: {prod.stock}</span>
+                    <span className="text-small text-text-muted">Stock actual: {prod.stock}</span>
                     {!isEligible && (
-                      <span className="text-[10px] text-amber-400 flex items-center gap-1">
+                      <span className="text-tiny text-amber-400 flex items-center gap-1">
                         <AlertCircle size={11} />
                         {hasStock
                           ? 'Posee existencias (usar Ajuste de Stock)'
@@ -85,7 +85,7 @@ export const InitialStockProductPicker: React.FC<InitialStockProductPickerProps>
 
                 <div className="shrink-0">
                   {isSelected ? (
-                    <span className="text-[11px] text-emerald-400 flex items-center gap-1 font-medium px-2 py-1 bg-emerald-500/10 rounded-lg border border-emerald-500/20">
+                    <span className="text-small text-emerald-400 flex items-center gap-1 font-medium px-2 py-1 bg-emerald-500/10 rounded-lg border border-emerald-500/20">
                       <Check size={12} /> Agregado
                     </span>
                   ) : (
@@ -113,7 +113,7 @@ export const InitialStockProductPicker: React.FC<InitialStockProductPickerProps>
         )}
       </div>
       {isCheckingEligibility && (
-        <p className="text-[10px] text-text-muted flex items-center gap-1">
+        <p className="text-tiny text-text-muted flex items-center gap-1">
           <Info size={12} />
           Verificando historial de movimientos en la base de datos...
         </p>

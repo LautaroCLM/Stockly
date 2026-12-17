@@ -137,7 +137,7 @@ const CategoryManagementModalBody: React.FC<CategoryManagementModalProps> = ({
               </div>
               <div>
                 <h2 className="text-sm font-bold text-text-primary">Gestión de Categorías</h2>
-                <span className="text-[11px] text-text-muted">Catálogo formal de {companyName} • {categories.length} categorías</span>
+                <span className="text-small text-text-muted">Catálogo formal de {companyName} • {categories.length} categorías</span>
               </div>
             </div>
             <button onClick={onClose} title="Cerrar (Escape)" className="p-1.5 rounded-lg text-text-muted hover:text-text-primary hover:bg-surface-2 transition-colors">
@@ -167,7 +167,7 @@ const CategoryManagementModalBody: React.FC<CategoryManagementModalProps> = ({
               <div className="relative w-48">
                 <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none" />
                 <input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="Filtrar categorías..."
-                  className="w-full h-7 pl-7 pr-2 text-[11px] bg-surface-2 border border-border/70 focus:border-primary rounded-md text-text-primary focus:outline-none" />
+                  className="w-full h-7 pl-7 pr-2 text-small bg-surface-2 border border-border/70 focus:border-primary rounded-md text-text-primary focus:outline-none" />
               </div>
             </div>
 

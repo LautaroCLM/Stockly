@@ -7,10 +7,10 @@ import type { Product } from '../types';
 /** Cuántas unidades del producto hay en el carrito (bloqueado si el producto está inactivo). */
 export const CartIndicator: React.FC<{ quantity: number; isInactive: boolean }> = ({ quantity, isInactive }) => {
   // Todos los estados tienen la misma altura y no se parten en dos líneas: la fila nunca cambia de tamaño al agregar
-  if (quantity <= 0) return <span className="inline-flex h-6 items-center text-[11px] text-text-muted">—</span>;
+  if (quantity <= 0) return <span className="inline-flex h-6 items-center text-small text-text-muted">—</span>;
   return isInactive ? (
     <span title="Producto desactivado en carrito"
-      className="inline-flex h-6 items-center gap-1 whitespace-nowrap text-[10px] font-semibold text-danger px-2 rounded-full bg-danger/10 border border-danger/30">
+      className="inline-flex h-6 items-center gap-1 whitespace-nowrap text-tiny font-semibold text-danger px-2 rounded-full bg-danger/10 border border-danger/30">
       <AlertTriangle size={11} />
       {quantity} (bloqueado)
     </span>
@@ -18,7 +18,7 @@ export const CartIndicator: React.FC<{ quantity: number; isInactive: boolean }> 
     // Cada vez que cambia la cantidad, la etiqueta hace un pequeño resorte
     <m.span key={quantity} initial={{ scale: 0.82, opacity: 0.6 }} animate={{ scale: 1, opacity: 1 }}
       transition={{ type: 'spring', stiffness: 520, damping: 20 }}
-      className="inline-flex h-6 items-center gap-1 whitespace-nowrap text-[11px] font-semibold text-accent px-2 rounded-full bg-accent/10 border border-accent/25">
+      className="inline-flex h-6 items-center gap-1 whitespace-nowrap text-small font-semibold text-accent px-2 rounded-full bg-accent/10 border border-accent/25">
       <Check size={11} />
       {quantity} en carrito
     </m.span>

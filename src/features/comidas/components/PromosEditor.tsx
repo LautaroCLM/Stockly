@@ -25,10 +25,10 @@ const PromoRow: React.FC<{ promo: FoodProduct; companyId: string; inKitchen: boo
     <li className={`rounded-xl border border-border bg-surface p-3 flex flex-wrap items-center gap-3 ${promo.isActive ? '' : 'opacity-60'}`}>
       <input type="text" value={name} maxLength={100} onChange={(e) => setName(e.target.value)} aria-label={`Nombre de ${promo.name}`} className={`${CASH_FIELD_CLASS} flex-1 min-w-40`} />
       <input type="text" inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value)} aria-label={`Precio de ${promo.name}`} className={`${CASH_FIELD_CLASS} !w-28`} />
-      <label className="flex items-center gap-1.5 text-[11px] text-text-muted"><ChefHat size={13} />Cocina
+      <label className="flex items-center gap-1.5 text-small text-text-muted"><ChefHat size={13} />Cocina
         <Switch checked={inKitchen} disabled={actions.isBusy} label={`${promo.name} se prepara en cocina`} onChange={(on) => void actions.run(() => setKitchenProduct(companyId, promo.id, on))} />
       </label>
-      <label className="flex items-center gap-1.5 text-[11px] text-text-muted">Activa
+      <label className="flex items-center gap-1.5 text-small text-text-muted">Activa
         <Switch checked={promo.isActive} disabled={actions.isBusy} label={`${promo.name} activa`}
           onChange={(on) => void actions.run(() => updateFoodProduct(companyId, promo.id, promo.name, promo.price, on))} />
       </label>
@@ -66,7 +66,7 @@ export const PromosEditor: React.FC<Props> = ({ companyId, catalog, actions }) =
       <form onSubmit={(e) => void create(e)} className="flex flex-wrap items-center gap-2">
         <input type="text" value={name} maxLength={100} onChange={(e) => setName(e.target.value)} aria-label="Nombre de la nueva promo" placeholder="Nueva promo (ej. Promo asado)" className={`${CASH_FIELD_CLASS} flex-1 min-w-48`} />
         <input type="text" inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value)} aria-label="Precio de la nueva promo" placeholder="Precio $" className={`${CASH_FIELD_CLASS} !w-28`} />
-        <label className="flex items-center gap-1.5 text-[11px] text-text-muted"><ChefHat size={13} />Cocina
+        <label className="flex items-center gap-1.5 text-small text-text-muted"><ChefHat size={13} />Cocina
           <Switch checked={inKitchen} label="La nueva promo se prepara en cocina" onChange={setInKitchen} /></label>
         <Button type="submit" disabled={!name.trim() || cents === null || actions.isBusy}><Plus size={14} /><span>Crear promo</span></Button>
       </form>

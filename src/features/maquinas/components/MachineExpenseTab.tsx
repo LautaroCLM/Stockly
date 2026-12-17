@@ -46,7 +46,7 @@ export const MachineExpenseTab: React.FC<MachineExpenseTabProps> = ({ kind, comp
         <div className="overflow-x-auto border border-border rounded-xl bg-surface">
           <table className="w-full text-xs min-w-[760px]">
             <thead>
-              <tr className="text-left text-text-muted border-b border-border bg-surface-2/60 uppercase tracking-wide text-[11px]">
+              <tr className="text-left text-text-muted border-b border-border bg-surface-2/60 uppercase tracking-wide text-small">
                 <th className={TH}>Fecha</th><th className={TH}>Máquina</th>
                 <th className={TH}>{isFuel ? 'Litros' : 'Tipo'}</th><th className={TH}>Detalle</th>
                 <th className={`${TH} text-right`}>Horómetro</th><th className={TH}>Pago</th><th className={`${TH} text-right`}>Importe</th>
@@ -78,7 +78,7 @@ export const MachineExpenseTab: React.FC<MachineExpenseTabProps> = ({ kind, comp
           </table>
         </div>
       </ListState>
-      <p className="text-[11px] text-text-muted">Para anular una carga, hacelo desde Gastos: se descuenta acá automáticamente.</p>
+      <p className="text-small text-text-muted">Para anular una carga, hacelo desde Gastos: se descuenta acá automáticamente.</p>
     </div>
   );
 };

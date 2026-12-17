@@ -31,7 +31,7 @@ export const ExpensesTable: React.FC<ExpensesTableProps> = ({ expenses, onVoid, 
             <td className="p-3 text-text-secondary whitespace-nowrap">{formatDateShort(e.expenseDate)}</td>
             <td className="p-3">
               <p className={`text-text-primary ${e.isVoided ? 'line-through' : ''}`}>{e.description}</p>
-              <p className="text-[11px] text-text-muted">
+              <p className="text-small text-text-muted">
                 {EXPENSE_CATEGORY_LABELS[e.category]}
                 {e.supplierName && ` · ${e.supplierName}`}{e.machineName && ` · Máquina: ${e.machineName}`} · {e.createdByName}
                 {e.isVoided && e.voidReason && ` · Anulado: ${e.voidReason}`}
@@ -39,7 +39,7 @@ export const ExpensesTable: React.FC<ExpensesTableProps> = ({ expenses, onVoid, 
             </td>
             <td className="p-3 text-text-secondary">
               {EXPENSE_METHOD_LABELS[e.paymentMethod]}
-              {e.paidFromCash && <span className="block text-[11px] text-text-muted">De la caja</span>}
+              {e.paidFromCash && <span className="block text-small text-text-muted">De la caja</span>}
             </td>
             <td className={`p-3 text-right tabular-nums font-semibold text-text-primary ${e.isVoided ? 'line-through' : ''}`}>
               {formatCurrency(e.amount)}

@@ -18,21 +18,21 @@ export const SupplierRow: React.FC<SupplierRowProps> = ({ supplier: s, canManage
   <tr className="hover:bg-surface-2/40 transition-colors">
     <td className="py-3 px-4">
       <span className="font-semibold text-text-primary block">{s.name}</span>
-      {s.address && <span className="text-[11px] text-text-muted block truncate max-w-xs">{s.address}</span>}
+      {s.address && <span className="text-small text-text-muted block truncate max-w-xs">{s.address}</span>}
     </td>
-    <td className="py-3 px-4 font-mono text-[11px] text-text-secondary">
+    <td className="py-3 px-4 font-mono text-small text-text-secondary">
       {s.taxId ? formatCuit(s.taxId) : <span className="text-text-muted">Sin CUIT</span>}
     </td>
     <td className="py-3 px-4 text-text-secondary">{s.contactName || <span className="text-text-muted">—</span>}</td>
     <td className="py-3 px-4 space-y-0.5">
       {s.email && (
-        <div className="flex items-center gap-1.5 text-text-secondary text-[11px]">
+        <div className="flex items-center gap-1.5 text-text-secondary text-small">
           <Mail size={12} className="text-text-muted shrink-0" />
           <a href={`mailto:${s.email}`} className="hover:text-primary transition-colors">{s.email}</a>
         </div>
       )}
       {s.phone && (
-        <div className="flex items-center gap-1.5 text-text-secondary text-[11px]">
+        <div className="flex items-center gap-1.5 text-text-secondary text-small">
           <Phone size={12} className="text-text-muted shrink-0" />
           <span>{s.phone}</span>
         </div>

@@ -57,19 +57,19 @@ export const PaymentForm: React.FC<PaymentFormProps> = ({ companyId, lastPaidPer
       <p className="text-xs font-semibold text-text-secondary">Registrar pago</p>
       <div className="grid grid-cols-2 gap-2">
         <label className="space-y-1">
-          <span className="text-[11px] text-text-muted">Mes pagado</span>
+          <span className="text-small text-text-muted">Mes pagado</span>
           <input type="month" required value={period} onChange={(e) => setPeriod(e.target.value)} className={FIELD} />
         </label>
         <label className="space-y-1">
-          <span className="text-[11px] text-text-muted">Fecha de pago</span>
+          <span className="text-small text-text-muted">Fecha de pago</span>
           <input type="date" required max={today} value={paidOn} onChange={(e) => setPaidOn(e.target.value)} className={FIELD} />
         </label>
         <label className="space-y-1">
-          <span className="text-[11px] text-text-muted">Monto (opcional)</span>
+          <span className="text-small text-text-muted">Monto (opcional)</span>
           <input inputMode="decimal" placeholder="4500,00" value={amount} onChange={(e) => setAmount(e.target.value)} className={FIELD} />
         </label>
         <label className="space-y-1">
-          <span className="text-[11px] text-text-muted">Nota (opcional)</span>
+          <span className="text-small text-text-muted">Nota (opcional)</span>
           <input maxLength={300} placeholder="Transferencia" value={notes} onChange={(e) => setNotes(e.target.value)} className={FIELD} />
         </label>
       </div>

@@ -34,7 +34,7 @@ export const PurchaseHeaderFields: React.FC<PurchaseHeaderFieldsProps> = (props)
         ))}
       </select>
       {props.suppliers.length === 0 && (
-        <p className="mt-1 text-[11px] text-warning">No hay proveedores activos. Creá uno en la sección Proveedores para poder registrar compras.</p>
+        <p className="mt-1 text-small text-warning">No hay proveedores activos. Creá uno en la sección Proveedores para poder registrar compras.</p>
       )}
     </div>
     <div>

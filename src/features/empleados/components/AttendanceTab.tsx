@@ -67,7 +67,7 @@ export const AttendanceTab: React.FC<AttendanceTabProps> = ({ companyId, employe
               <tbody>
                 {att.summary.map((s) => (
                   <tr key={s.employeeId} className="border-b border-border/60 last:border-0">
-                    <td className="p-3 text-text-primary font-medium">{s.employeeName}{s.openCount > 0 && <span className="ml-2 text-[11px] text-amber-400">entrada sin salida</span>}</td>
+                    <td className="p-3 text-text-primary font-medium">{s.employeeName}{s.openCount > 0 && <span className="ml-2 text-small text-amber-400">entrada sin salida</span>}</td>
                     <td className="p-3 text-right tabular-nums text-text-secondary">{s.daysWorked}</td>
                     <td className="p-3 text-right tabular-nums text-text-secondary">{formatDuration(s.workedMinutes)}</td>
                     <td className="p-3 text-right tabular-nums text-text-secondary">{s.scheduledMinutes === 0 ? '-' : formatDuration(s.scheduledMinutes)}</td>
@@ -87,7 +87,7 @@ export const AttendanceTab: React.FC<AttendanceTabProps> = ({ companyId, employe
                 <div key={r.id} className={`p-3 flex items-center gap-3 text-xs ${r.isVoided ? 'opacity-50' : ''}`}>
                   <div className="flex-1">
                     <p className={`text-text-primary font-medium ${r.isVoided ? 'line-through' : ''}`}>{nameOf(r.employeeId)}</p>
-                    <p className="text-[11px] text-text-muted">
+                    <p className="text-small text-text-muted">
                       {formatDateShort(r.checkIn)} · {clockTime(r.checkIn)} a {r.checkOut ? clockTime(r.checkOut) : 'sigue adentro'}
                       {r.checkOut && ` (${formatDuration((new Date(r.checkOut).getTime() - new Date(r.checkIn).getTime()) / 60000)})`}
                       {r.source === 'manual' && ` · Cargado a mano${r.reason ? `: ${r.reason}` : ''}`}

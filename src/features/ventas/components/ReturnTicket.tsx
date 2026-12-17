@@ -16,7 +16,7 @@ export const ReturnTicket: React.FC<{
   data: ReturnReceiptData; sale: Sale; company: Company; settings: DocumentSettings; logo: string | null;
 }> = ({ data, sale, company, settings, logo }) => (
   <div id="thermal-receipt"
-    className="bg-white text-black font-mono font-bold text-[11px] leading-snug p-6 rounded-xl border border-zinc-300 shadow-md max-w-[340px] mx-auto print:border-none print:shadow-none print:max-w-full print:p-0">
+    className="bg-white text-black font-mono font-bold text-small leading-snug p-6 rounded-xl border border-zinc-300 shadow-md max-w-[340px] mx-auto print:border-none print:shadow-none print:max-w-full print:p-0">
     <div className={`text-center pb-3 space-y-1.5 ${DIVIDER}`}>
       {logo && <img src={logo} alt="" className="mx-auto max-h-20 max-w-[60%] object-contain grayscale contrast-125" />}
       <div className="text-base font-extrabold uppercase">{company.name}</div>
@@ -60,7 +60,7 @@ export const ReturnTicket: React.FC<{
       <div className="flex justify-between gap-2 text-base font-extrabold">
         <span>EFECTIVO DEVUELTO:</span><span className="tabular-nums">{formatCurrency(data.refundAmount)}</span>
       </div>
-      {sale.discountAmount > 0 && <div className="text-[10px]">Incluye la parte proporcional del descuento de la venta.</div>}
+      {sale.discountAmount > 0 && <div className="text-tiny">Incluye la parte proporcional del descuento de la venta.</div>}
     </div>
 
     <div className="pt-3 space-y-1">

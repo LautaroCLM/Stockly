@@ -84,11 +84,11 @@ export const CobrosPagosPage: React.FC<CobrosPagosPageProps> = ({ company, canVi
 
       <div data-stagger className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div className="p-4 rounded-xl bg-surface border border-border">
-          <p className="text-[11px] text-text-muted">{labels.totalCard}</p>
+          <p className="text-small text-text-muted">{labels.totalCard}</p>
           <p className="text-xl font-bold tabular-nums text-text-primary"><CountUpText text={formatCurrency(fromHundredths(totalCents))} /></p>
         </div>
         <div className="p-4 rounded-xl bg-surface border border-border">
-          <p className="text-[11px] text-text-muted">{labels.debtorsCard}</p>
+          <p className="text-small text-text-muted">{labels.debtorsCard}</p>
           <p className="text-xl font-bold tabular-nums text-text-primary"><CountUpText text={String(debtors)} /></p>
         </div>
       </div>

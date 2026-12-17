@@ -34,7 +34,7 @@ export const StatusBar: React.FC = () => {
 
   return (
     <div role="status" aria-label="Barra de estado"
-      className="fixed bottom-0 inset-x-0 z-30 h-7 px-4 flex items-center justify-between gap-4 bg-surface border-t border-border text-[11px] text-text-secondary select-none">
+      className="fixed bottom-0 inset-x-0 z-30 h-7 px-4 flex items-center justify-between gap-4 bg-surface border-t border-border text-small text-text-secondary select-none">
       <span className={`flex items-center gap-1.5 font-medium ${connection.className}`}>{connection.icon}{connection.label}</span>
       <span className="flex items-center gap-3 tabular-nums">
         <span>{formatStatusDate(now)}</span>

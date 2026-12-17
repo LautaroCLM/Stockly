@@ -82,7 +82,7 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       {/* Centro: búsqueda global */}
-      <div className="hidden md:flex items-center flex-1 min-w-0 max-w-md mx-2">
+      <div className="header-search hidden md:flex items-center flex-1 min-w-[2.5rem] max-w-md mx-2">
         <HeaderSearch onOpen={onOpenSearch} />
       </div>
 
@@ -106,7 +106,7 @@ export const Header: React.FC<HeaderProps> = ({
                 {cartItemsCount > 0 && (
                   <m.span key="badge" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }}
                     transition={{ type: 'spring', stiffness: 520, damping: 22 }}
-                    className="absolute -top-1.5 -right-2 min-w-4 h-4 px-1 rounded-full bg-primary text-white text-[9px] font-bold flex items-center justify-center overflow-hidden">
+                    className="absolute -top-1.5 -right-2 min-w-4 h-4 px-1 rounded-full bg-primary text-white text-micro font-bold flex items-center justify-center overflow-hidden">
                     {/* El número sube desde abajo cada vez que cambia */}
                     <m.span key={cartItemsCount} initial={{ y: 8, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
                       transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}>

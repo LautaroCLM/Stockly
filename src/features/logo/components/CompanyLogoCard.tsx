@@ -26,7 +26,7 @@ export const CompanyLogoCard: React.FC<{ company: Company; isMasterAdmin: boolea
     <Card className="overflow-hidden border-border/80">
       <div className="p-4 sm:p-5 border-b border-border/60 bg-surface-2/40">
         <h2 className="text-sm font-bold text-text-primary">Logo de la empresa</h2>
-        <p className="text-[11px] text-text-secondary">Se muestra arriba, junto al nombre, y luego en los comprobantes.</p>
+        <p className="text-small text-text-secondary">Se muestra arriba, junto al nombre, y luego en los comprobantes.</p>
       </div>
       <CardContent className="p-4 sm:p-5 flex flex-wrap items-center gap-5">
         <div className="w-28 h-28 rounded-xl bg-white/95 border border-border flex items-center justify-center p-2">

@@ -45,11 +45,11 @@ export const LotsTable: React.FC<Props> = ({ lots, warningDays, canOperate, onAc
               </td>
               <td className="p-2.5 text-text-secondary">
                 <div>{lot.lotCode ?? '—'}</div>
-                {lot.purchaseNumber && <div className="text-[10px] text-text-muted">{lot.purchaseNumber}</div>}
+                {lot.purchaseNumber && <div className="text-tiny text-text-muted">{lot.purchaseNumber}</div>}
               </td>
               <td className="p-2.5">
                 <div className="text-text-primary tabular-nums">{formatLotDate(lot.expiresOn)}</div>
-                <span className={`inline-block mt-0.5 px-1.5 py-0.5 rounded border text-[10px] font-semibold ${STATUS_CLASS[status]}`}>
+                <span className={`inline-block mt-0.5 px-1.5 py-0.5 rounded border text-tiny font-semibold ${STATUS_CLASS[status]}`}>
                   {describeDaysLeft(lot.daysLeft)}
                 </span>
               </td>

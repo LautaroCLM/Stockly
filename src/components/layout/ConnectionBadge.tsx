@@ -34,7 +34,7 @@ export const ConnectionBadge: React.FC = () => {
 
   return (
     <div role="status" title={meta.title}
-      className={`${CHIP} h-10 px-3.5 rounded-full flex items-center gap-2 text-[11px] font-medium shrink-0 ${meta.className}`}>
+      className={`${CHIP} h-10 px-3.5 rounded-full flex items-center gap-2 text-small font-medium shrink-0 ${meta.className}`}>
       {meta.icon}
       <span className="hidden sm:inline">{meta.label}</span>
     </div>

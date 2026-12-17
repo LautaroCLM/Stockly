@@ -40,7 +40,7 @@ export const SidebarNavList: React.FC<SidebarNavListProps> = ({ sections, active
                 // Sin espacio para el título: una línea fina separa los grupos
                 index > 0 && <div className="mx-2.5 mb-2 h-px bg-border" role="separator" />
               ) : (
-                <div className="px-3 pb-1.5 text-[10px] font-semibold tracking-wider uppercase text-text-muted/80 whitespace-nowrap">
+                <div className="px-3 pb-1.5 text-tiny font-semibold tracking-wider uppercase text-text-muted/80 whitespace-nowrap">
                   {section.title}
                 </div>
               )}

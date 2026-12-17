@@ -72,7 +72,7 @@ const SaleReturnBody: React.FC<SaleReturnModalProps & { sale: Sale }> = ({ sale,
               <li key={item.saleItemId} className={`flex items-center gap-3 px-3 py-2 ${remaining === 0 ? 'opacity-50' : ''}`}>
                 <div className="flex-1 min-w-0">
                   <p className="text-text-primary truncate">{item.name}</p>
-                  <p className="text-[10px] text-text-muted">Vendidas {formatNumber(item.quantity)} · quedan {formatNumber(remaining)} · {formatCurrency(item.unitPrice)} c/u</p>
+                  <p className="text-tiny text-text-muted">Vendidas {formatNumber(item.quantity)} · quedan {formatNumber(remaining)} · {formatCurrency(item.unitPrice)} c/u</p>
                 </div>
                 <input inputMode="decimal" placeholder="0" disabled={remaining === 0} value={qty[item.saleItemId ?? ''] ?? ''}
                   aria-label={`Cantidad a devolver de ${item.name}`} aria-invalid={value === null}
@@ -88,7 +88,7 @@ const SaleReturnBody: React.FC<SaleReturnModalProps & { sale: Sale }> = ({ sale,
           <input value={reason} maxLength={500} onChange={(e) => setReason(e.target.value)} placeholder="Ej. Producto fallado / no era la medida"
             className="w-full h-9 px-3 bg-surface-3 border border-border focus:border-primary rounded-lg text-text-primary focus:outline-none" />
         </label>
-        {sale.total < sale.subtotal && <p className="text-[11px] text-text-muted">La venta tuvo descuento: se devuelve la parte proporcional.</p>}
+        {sale.total < sale.subtotal && <p className="text-small text-text-muted">La venta tuvo descuento: se devuelve la parte proporcional.</p>}
         {error && <p role="alert" className="p-2.5 rounded-lg bg-danger/10 border border-danger/30 text-danger">{error}</p>}
       </div>
       <div className="p-4 px-6 border-t border-border bg-surface-2/40 flex items-center justify-between gap-3">

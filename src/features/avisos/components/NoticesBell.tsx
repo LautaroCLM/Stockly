@@ -77,7 +77,7 @@ export const NoticesBell: React.FC<NoticesBellProps> = ({ companyId, notices, on
             <m.span key={visible.length}
               initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0, opacity: 0 }}
               transition={{ type: 'spring', stiffness: 520, damping: 20 }}
-              className={`absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full text-white text-[10px] font-bold leading-4 text-center tabular-nums ${hasDanger ? 'bg-danger' : 'bg-amber-500'}`}>
+              className={`absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full text-white text-tiny font-bold leading-4 text-center tabular-nums ${hasDanger ? 'bg-danger' : 'bg-amber-500'}`}>
               {visible.length > 99 ? '99+' : visible.length}
             </m.span>
           )}
@@ -98,11 +98,11 @@ export const NoticesBell: React.FC<NoticesBellProps> = ({ companyId, notices, on
             <div className="px-4 py-3 border-b border-border flex items-center justify-between gap-2 bg-surface-2/50">
               <div>
                 <h2 className="text-sm font-bold text-text-primary">Avisos</h2>
-                <span className="text-[11px] text-text-muted">{visible.length === 0 ? 'Todo en orden' : `${visible.length} para revisar`}</span>
+                <span className="text-small text-text-muted">{visible.length === 0 ? 'Todo en orden' : `${visible.length} para revisar`}</span>
               </div>
               {dismissable.length > 0 && (
                 <button type="button" onClick={clearAll}
-                  className="text-[11px] font-semibold px-2.5 py-1 rounded-lg text-primary hover:bg-primary/10 transition-colors">
+                  className="text-small font-semibold px-2.5 py-1 rounded-lg text-primary hover:bg-primary/10 transition-colors">
                   Vaciar
                 </button>
               )}

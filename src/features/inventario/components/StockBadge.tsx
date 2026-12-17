@@ -53,7 +53,7 @@ export const StockBadge: React.FC<StockBadgeProps> = ({ product }) => {
 
   return (
     <span className="text-xs font-medium text-text-primary tabular-nums">
-      {stock} <span className="text-text-muted text-[11px] font-normal">{unit}</span>
+      {stock} <span className="text-text-muted text-small font-normal">{unit}</span>
     </span>
   );
 };

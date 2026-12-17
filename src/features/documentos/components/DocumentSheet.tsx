@@ -16,7 +16,7 @@ export const DocumentSheet: React.FC<PrintableDocument> = ({ doc, items, company
   const hasSerial = items.some((i) => i.serialNumber);
 
   return (
-    <div id="a4-sheet" className="relative bg-white text-zinc-900 text-[12px] leading-snug p-8 rounded-xl border border-zinc-300 shadow-md mx-auto w-full max-w-[794px] print:border-none print:shadow-none print:p-0 print:max-w-none">
+    <div id="a4-sheet" className="relative bg-white text-zinc-900 text-[0.75rem] leading-snug p-8 rounded-xl border border-zinc-300 shadow-md mx-auto w-full max-w-[794px] print:border-none print:shadow-none print:p-0 print:max-w-none">
       {doc.status === 'voided' && (
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <span className="text-red-600/30 border-8 border-red-600/30 px-6 py-2 text-7xl font-extrabold -rotate-12">ANULADO</span>
@@ -33,7 +33,7 @@ export const DocumentSheet: React.FC<PrintableDocument> = ({ doc, items, company
         </div>
         <div className="w-24 border-x-2 border-zinc-800 text-center flex flex-col items-center">
           <div className="text-4xl font-extrabold leading-none pt-2 border-b-2 border-zinc-800 w-full pb-1">{letter}</div>
-          <div className="text-[9px] font-bold uppercase p-1 leading-tight">{legend}</div>
+          <div className="text-micro font-bold uppercase p-1 leading-tight">{legend}</div>
         </div>
         <div className="p-3 space-y-0.5">
           <div className="text-lg font-extrabold uppercase">{DOC_TYPE_LABELS[doc.type]}</div>
@@ -101,12 +101,12 @@ export const DocumentSheet: React.FC<PrintableDocument> = ({ doc, items, company
       )}
 
       {(isRemito || doc.type === 'garantia') && (
-        <div className="mt-16 grid grid-cols-2 gap-16 text-center text-[11px]">
+        <div className="mt-16 grid grid-cols-2 gap-16 text-center text-small">
           <div className="border-t border-zinc-800 pt-1">{isRemito ? 'Firma y aclaración de quien recibe' : 'Firma y sello del vendedor'}</div>
           <div className="border-t border-zinc-800 pt-1">{isRemito ? 'Recibí conforme' : 'Firma del cliente'}</div>
         </div>
       )}
-      {settings.footerNote && <p className="mt-6 text-center text-[10px] text-zinc-500">{settings.footerNote}</p>}
+      {settings.footerNote && <p className="mt-6 text-center text-tiny text-zinc-500">{settings.footerNote}</p>}
     </div>
   );
 };

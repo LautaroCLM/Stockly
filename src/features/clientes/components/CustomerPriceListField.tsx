@@ -23,7 +23,7 @@ export const CustomerPriceListField: React.FC<Props> = ({ lists, value, disabled
         <option value="">Precio normal</option>
         {options.map((l) => <option key={l.id} value={l.id}>{l.name}{l.isActive ? '' : ' (desactivada)'}</option>)}
       </select>
-      <p className="text-[11px] text-muted-foreground">
+      <p className="text-small text-muted-foreground">
         {selected ? `${describeAdjustment(selected.adjustmentPercent)}. Se aplica sola al elegirlo en una venta.` : 'Paga el precio de venta normal.'}
       </p>
     </div>

@@ -26,7 +26,7 @@ export const ProfitabilityTab: React.FC<ProfitabilityTabProps> = ({ stats }) => 
       <div className="overflow-x-auto border border-border rounded-xl bg-surface">
         <table className="w-full text-xs min-w-[860px]">
           <thead>
-            <tr className="text-left text-text-muted border-b border-border bg-surface-2/60 uppercase tracking-wide text-[11px]">
+            <tr className="text-left text-text-muted border-b border-border bg-surface-2/60 uppercase tracking-wide text-small">
               <th className={TH}>Máquina</th><th className={`${TH} text-right`}>Horas</th><th className={`${TH} text-right`}>Generado</th>
               <th className={`${TH} text-right`}>Combustible</th><th className={`${TH} text-right`}>Mantenimiento</th>
               <th className={`${TH} text-right`}>Otros gastos</th><th className={`${TH} text-right`}>Resultado</th><th className={`${TH} text-right`}>Margen</th>
@@ -64,7 +64,7 @@ export const ProfitabilityTab: React.FC<ProfitabilityTabProps> = ({ stats }) => 
           </tfoot>
         </table>
       </div>
-      <p className="text-[11px] text-text-muted">Generado = trabajos cargados en el período (horas x precio por hora). Gastos = los cargados a cada máquina, también desde Gastos.</p>
+      <p className="text-small text-text-muted">Generado = trabajos cargados en el período (horas x precio por hora). Gastos = los cargados a cada máquina, también desde Gastos.</p>
     </div>
   );
 };

@@ -22,7 +22,7 @@ export const WhatsAppShare: React.FC<WhatsAppShareProps> = ({ sale, companyName,
 
   return (
     <div className="shrink-0 px-6 py-3 border-t border-border bg-surface-2/30 space-y-1.5 print:hidden">
-      <label htmlFor="whatsapp-phone" className="text-[11px] font-semibold text-text-secondary">Enviar por WhatsApp</label>
+      <label htmlFor="whatsapp-phone" className="text-small font-semibold text-text-secondary">Enviar por WhatsApp</label>
       <div className="flex items-center gap-2">
         <input id="whatsapp-phone" type="tel" inputMode="tel" autoComplete="off" value={phone}
           onChange={(e) => setPhone(e.target.value)}
@@ -35,7 +35,7 @@ export const WhatsAppShare: React.FC<WhatsAppShareProps> = ({ sale, companyName,
           <span>WhatsApp</span>
         </button>
       </div>
-      <p className={`text-[10px] ${unrecognized ? 'text-warning' : 'text-text-muted'}`}>
+      <p className={`text-tiny ${unrecognized ? 'text-warning' : 'text-text-muted'}`}>
         {unrecognized
           ? 'No reconocemos ese número: vas a poder elegir el contacto en WhatsApp.'
           : phone.trim() === '' ? 'Sin número, elegís el contacto en WhatsApp.' : 'Se abre el chat con ese número y el comprobante escrito.'}

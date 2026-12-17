@@ -44,7 +44,7 @@ const Body: React.FC<ReturnReceiptModalProps & { sale: Sale }> = ({ sale, compan
         <div className="px-6 pt-3 flex flex-wrap gap-1.5 print:hidden" role="tablist" aria-label="Devoluciones de la venta">
           {returns.map((r, i) => (
             <button key={r.returnNumber} type="button" role="tab" aria-selected={r === data} onClick={() => setSelected(i)}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold ${r === data ? 'bg-primary text-white' : 'bg-surface-2 text-text-muted hover:text-text-primary'}`}>
+              className={`px-2.5 py-1 rounded-lg text-small font-semibold ${r === data ? 'bg-primary text-white' : 'bg-surface-2 text-text-muted hover:text-text-primary'}`}>
               {r.returnNumber}
             </button>
           ))}

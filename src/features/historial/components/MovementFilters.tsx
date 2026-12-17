@@ -49,10 +49,10 @@ export const MovementFilters: React.FC<MovementFiltersProps> = ({ searchQuery, o
 
     <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-border/50 text-xs">
       <div className="flex items-center gap-1.5">
-        <span className="text-[11px] text-text-muted mr-1">Sentido:</span>
+        <span className="text-small text-text-muted mr-1">Sentido:</span>
         {(['all', 'increase', 'decrease'] as const).map((dir) => (
           <button key={dir} onClick={() => onFiltersChange((prev) => ({ ...prev, direction: dir }))}
-            className={`text-[11px] px-2.5 py-0.5 rounded-md transition-colors font-medium ${
+            className={`text-small px-2.5 py-0.5 rounded-md transition-colors font-medium ${
               filters.direction === dir
                 ? 'bg-primary text-white shadow-sm'
                 : 'bg-surface-2 text-text-secondary hover:text-text-primary hover:bg-surface-3 border border-border/50'
@@ -61,7 +61,7 @@ export const MovementFilters: React.FC<MovementFiltersProps> = ({ searchQuery, o
           </button>
         ))}
       </div>
-      <span className="text-[11px] text-text-muted">
+      <span className="text-small text-text-muted">
         Mostrando <strong className="text-text-primary tabular-nums">{shown}</strong> de{' '}
         <strong className="text-text-primary tabular-nums">{total}</strong> movimientos
       </span>

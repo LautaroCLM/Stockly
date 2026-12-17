@@ -34,26 +34,26 @@ export const TenantSwitcher: React.FC<TenantSwitcherProps> = ({
   }, []);
 
   return (
-    <div className="relative" ref={dropdownRef}>
+    <div className="relative min-w-0" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`${PILL} flex items-center gap-2.5 pl-1 pr-1 sm:pr-3 text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50`}
+        className={`${PILL} max-w-full min-w-0 flex items-center gap-2.5 pl-1 pr-1 sm:pr-3 text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50`}
         title="Cambiar empresa activa"
       >
         <CompanyLogo logo={logo} initials={activeCompany.initials} name={activeCompany.name} className="w-8 h-8 !rounded-full" />
         {/* En el celular queda solo el logo, para que entren todos los botones */}
         <div className="hidden sm:flex flex-col min-w-0 pr-1">
-          <div className="flex items-center gap-1.5">
-            <span className="text-xs font-semibold text-text-primary truncate max-w-[170px]">
+          <div className="flex items-center gap-1.5 min-w-0">
+            <span className="text-xs font-semibold text-text-primary truncate max-w-[11rem]">
               {activeCompany.name}
             </span>
             {activeCompany.plan && (
-              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-surface-3 text-text-muted border border-border/50">
+              <span className="shrink-0 text-tiny font-mono px-1.5 py-0.2 rounded bg-surface-3 text-text-muted border border-border/50">
                 {activeCompany.plan}
               </span>
             )}
             {activeCompany.role && (
-              <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded border ${
+              <span className={`shrink-0 text-tiny font-mono px-1.5 py-0.5 rounded border ${
                 activeCompany.role === 'master_admin'
                   ? 'bg-primary/20 text-primary-light border-primary/40'
                   : 'bg-surface-3 text-text-muted border-border/50'
@@ -62,13 +62,13 @@ export const TenantSwitcher: React.FC<TenantSwitcherProps> = ({
               </span>
             )}
           </div>
-          <span className="text-[10px] leading-tight text-text-muted truncate max-w-[170px]">
+          <span className="text-tiny leading-tight text-text-muted truncate max-w-[11rem]">
             {activeCompany.cuit ? `CUIT ${activeCompany.cuit}` : 'Sin CUIT'}
           </span>
         </div>
         <ChevronDown
           size={14}
-          className={`hidden sm:block text-text-muted group-hover:text-text-primary transition-transform duration-200 ${
+          className={`hidden sm:block shrink-0 text-text-muted group-hover:text-text-primary transition-transform duration-200 ${
             isOpen ? 'rotate-180' : ''
           }`}
         />
@@ -77,11 +77,11 @@ export const TenantSwitcher: React.FC<TenantSwitcherProps> = ({
       {isOpen && (
         <div className="absolute left-0 mt-1.5 w-72 rounded-xl bg-surface border border-border shadow-2xl shadow-black/60 z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
           <div className="px-3 py-2 bg-surface-2/60 border-b border-border flex items-center justify-between">
-            <span className="text-[11px] font-semibold text-text-secondary uppercase tracking-wider flex items-center gap-1.5">
+            <span className="text-small font-semibold text-text-secondary uppercase tracking-wider flex items-center gap-1.5">
               <Store size={12} className="text-primary" />
               Empresas disponibles
             </span>
-            <span className="text-[10px] font-mono text-text-muted">Multiempresa</span>
+            <span className="text-tiny font-mono text-text-muted">Multiempresa</span>
           </div>
 
           <div className="p-1.5 space-y-1">
@@ -116,12 +116,12 @@ export const TenantSwitcher: React.FC<TenantSwitcherProps> = ({
                           {c.name}
                         </span>
                         {c.role && (
-                          <span className="text-[9px] font-mono px-1 py-0.2 rounded bg-surface-3 text-text-muted border border-border/40">
+                          <span className="text-micro font-mono px-1 py-0.2 rounded bg-surface-3 text-text-muted border border-border/40">
                             {c.role === 'master_admin' ? 'Admin' : 'Emp'}
                           </span>
                         )}
                       </div>
-                      <span className="text-[11px] text-text-muted truncate">
+                      <span className="text-small text-text-muted truncate">
                         {c.industry ? `${c.industry} • ` : ''}CUIT {c.cuit || 'Sin CUIT'}
                       </span>
                     </div>
@@ -158,7 +158,7 @@ export const TenantSwitcher: React.FC<TenantSwitcherProps> = ({
           </div>
 
           <div className="p-2 border-t border-border bg-surface-2/30">
-            <div className="text-[11px] text-text-muted flex items-center gap-1.5">
+            <div className="text-small text-text-muted flex items-center gap-1.5">
               <Building2 size={12} className="text-accent" />
               <span>Cada empresa ve solo sus propios datos.</span>
             </div>

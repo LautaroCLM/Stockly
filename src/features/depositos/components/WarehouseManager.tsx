@@ -47,7 +47,7 @@ export const WarehouseManager: React.FC<Props> = ({ companyId, warehouses }) => 
                 <Button size="sm" variant="primary" className="h-8 text-xs" disabled={busy === w.id} onClick={() => void rename(w)}>Guardar</Button>
               )}
               {w.isDefault ? (
-                <span className="inline-flex items-center gap-1 text-[11px] text-warning"><Star size={12} />Principal</span>
+                <span className="inline-flex items-center gap-1 text-small text-warning"><Star size={12} />Principal</span>
               ) : w.isActive ? (
                 <Button size="sm" variant="secondary" className="h-8 text-xs" disabled={busy === w.id}
                   onClick={() => void run(w.id, () => setDefaultWarehouseRpc(companyId, w.id), `${w.name} es el principal.`)}>Hacer principal</Button>

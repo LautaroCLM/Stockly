@@ -31,7 +31,7 @@ export const PurchasesTable: React.FC<PurchasesTableProps> = ({
   <div className="border border-border rounded-xl bg-surface overflow-hidden shadow-sm">
     <div className="overflow-x-auto">
       <table className="w-full text-left text-xs">
-        <thead className="bg-surface-2/70 border-b border-border text-[11px] font-semibold text-text-muted uppercase tracking-wider">
+        <thead className="bg-surface-2/70 border-b border-border text-small font-semibold text-text-muted uppercase tracking-wider">
           <tr>
             <th className="py-3 px-4">Nro. Compra</th>
             <th className="py-3 px-4">Fecha</th>
@@ -56,7 +56,7 @@ export const PurchasesTable: React.FC<PurchasesTableProps> = ({
               <td className="py-3 px-4 text-text-secondary whitespace-nowrap">{formatDateShort(p.purchaseDate || p.createdAt)}</td>
               <td className="py-3 px-4">
                 <div className="font-medium text-text-primary">{p.supplier?.name || '-'}</div>
-                {p.supplier?.taxId && <div className="text-[10px] text-text-muted font-mono">CUIT: {p.supplier.taxId}</div>}
+                {p.supplier?.taxId && <div className="text-tiny text-text-muted font-mono">CUIT: {p.supplier.taxId}</div>}
               </td>
               <td className="py-3 px-4 text-text-secondary font-mono">{p.invoiceNumber || <span className="text-text-muted">-</span>}</td>
               <td className="py-3 px-4 text-center">
@@ -69,11 +69,11 @@ export const PurchasesTable: React.FC<PurchasesTableProps> = ({
               </td>
               <td className="py-3 px-4">
                 <div className="flex items-center justify-center gap-1.5">
-                  <Button variant="secondary" size="sm" onClick={() => onViewDetail(p)} className="h-7 px-2.5 text-[11px]">
+                  <Button variant="secondary" size="sm" onClick={() => onViewDetail(p)} className="h-7 px-2.5 text-small">
                     <Eye size={13} className="mr-1" /> Detalle
                   </Button>
                   {p.status === 'completed' && canCancel && (
-                    <Button variant="secondary" size="sm" onClick={() => onCancel(p)} className="h-7 px-2.5 text-[11px] hover:text-danger" title="Anular compra">
+                    <Button variant="secondary" size="sm" onClick={() => onCancel(p)} className="h-7 px-2.5 text-small hover:text-danger" title="Anular compra">
                       <Ban size={13} className="mr-1" /> Anular
                     </Button>
                   )}
@@ -85,7 +85,7 @@ export const PurchasesTable: React.FC<PurchasesTableProps> = ({
       </table>
     </div>
 
-    <div className="p-3 border-t border-border/60 flex items-center justify-between gap-3 text-[11px] text-text-muted">
+    <div className="p-3 border-t border-border/60 flex items-center justify-between gap-3 text-small text-text-muted">
       <span>
         Mostrando <strong className="text-text-primary tabular-nums">{purchases.length}</strong> de{' '}
         <strong className="text-text-primary tabular-nums">{total}</strong> compras

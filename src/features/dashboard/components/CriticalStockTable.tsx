@@ -46,7 +46,7 @@ export const CriticalStockTable: React.FC<CriticalStockTableProps> = ({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-border bg-surface-2/40 text-[11px] font-semibold text-text-muted uppercase tracking-wider">
+              <tr className="border-b border-border bg-surface-2/40 text-small font-semibold text-text-muted uppercase tracking-wider">
                 <th className="py-2.5 px-4">Producto</th>
                 <th className="py-2.5 px-3">Categoría</th>
                 <th className="py-2.5 px-3 text-right">Stock Actual</th>
@@ -70,7 +70,7 @@ export const CriticalStockTable: React.FC<CriticalStockTableProps> = ({
                         <span className="font-medium text-text-primary group-hover:text-primary-light transition-colors">
                           {item.name}
                         </span>
-                        <span className="text-[11px] font-mono text-text-muted">
+                        <span className="text-small font-mono text-text-muted">
                           SKU: {item.sku}
                         </span>
                       </div>

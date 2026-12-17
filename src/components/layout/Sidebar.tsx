@@ -67,7 +67,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   </span>
                   <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
                 </div>
-                <span className="text-[10px] text-text-muted font-mono tracking-wider uppercase">
+                <span className="text-tiny text-text-muted font-mono tracking-wider uppercase">
                   Enterprise SaaS
                 </span>
             </div>

@@ -79,7 +79,7 @@ export const ProveedoresPage: React.FC<ProveedoresPageProps> = ({
               <h1 className="text-xl font-bold tracking-tight text-text-primary">
                 Gestión de Proveedores
               </h1>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-surface-2 text-text-muted border border-border">
+              <span className="text-tiny font-mono px-2 py-0.5 rounded-full bg-surface-2 text-text-muted border border-border">
                 {company.name}
               </span>
             </div>
@@ -111,7 +111,7 @@ export const ProveedoresPage: React.FC<ProveedoresPageProps> = ({
               <span>Nuevo Proveedor</span>
             </Button>
           ) : (
-            <span className="text-[11px] text-text-muted bg-surface-2 px-2.5 py-1.5 rounded-lg border border-border">
+            <span className="text-small text-text-muted bg-surface-2 px-2.5 py-1.5 rounded-lg border border-border">
               Solo lectura (Rol Empleado)
             </span>
           )}
@@ -159,7 +159,7 @@ export const ProveedoresPage: React.FC<ProveedoresPageProps> = ({
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-surface-2/60 text-text-muted uppercase tracking-wider font-semibold border-b border-border text-[10px]">
+                <thead className="bg-surface-2/60 text-text-muted uppercase tracking-wider font-semibold border-b border-border text-tiny">
                   <tr>
                     <th className="py-3 px-4">Razón Social / Nombre</th>
                     <th className="py-3 px-4">CUIT</th>

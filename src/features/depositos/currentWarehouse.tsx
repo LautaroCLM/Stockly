@@ -17,7 +17,7 @@ export const CurrentWarehouseNote: React.FC<{ label: string; className?: string 
   const { name } = useCurrentWarehouse();
   if (!name) return null;
   return (
-    <span className={`inline-flex items-center gap-1 text-[11px] font-medium text-primary-light ${className}`}
+    <span className={`inline-flex items-center gap-1 text-small font-medium text-primary-light ${className}`}
       title="Se cambia en el encabezado, con el selector de depósito de esta PC">
       <WarehouseIcon size={12} />{label}: <strong>{name}</strong>
     </span>

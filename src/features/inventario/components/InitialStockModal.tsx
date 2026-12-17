@@ -118,7 +118,7 @@ const InitialStockModalBody: React.FC<InitialStockModalProps> = ({
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-base font-bold text-text-primary">Carga Inicial de Inventario</h2>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-surface-2 text-text-muted border border-border">{companyName}</span>
+              <span className="text-tiny font-mono px-2 py-0.5 rounded-full bg-surface-2 text-text-muted border border-border">{companyName}</span>
             </div>
             <p className="text-xs text-text-muted mt-0.5">Existencias y costos de apertura para productos nuevos sin movimientos previos.</p>
           </div>
@@ -157,7 +157,7 @@ const InitialStockModalBody: React.FC<InitialStockModalProps> = ({
 
       {!successInfo && (
         <div className="p-4 px-6 border-t border-border flex items-center justify-between bg-surface-2/40">
-          <span className="text-[11px] text-text-muted">{items.length > 0 ? `${items.length} producto(s) en lote` : 'Sin productos'}</span>
+          <span className="text-small text-text-muted">{items.length > 0 ? `${items.length} producto(s) en lote` : 'Sin productos'}</span>
           <div className="flex items-center gap-2">
             <Button type="button" variant="outline" size="md" onClick={onClose} disabled={isSubmitting}>Cancelar</Button>
             <Button type="button" variant="primary" size="md" disabled={isSubmitting || items.length === 0 || !isMasterAdmin}

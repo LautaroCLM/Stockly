@@ -51,7 +51,7 @@ export const BalancesTable: React.FC<BalancesTableProps> = ({ kind, balances, on
                 <td className="p-3 text-right tabular-nums text-text-secondary">{formatCurrency(b.settledTotal)}</td>
                 <td className={`p-3 text-right tabular-nums font-bold ${b.balance > 0 ? 'text-text-primary' : 'text-emerald-400'}`}>
                   {formatCurrency(b.balance)}
-                  {b.balance < 0 && <span className="block text-[10px] font-normal">{labels.favorNote}</span>}
+                  {b.balance < 0 && <span className="block text-tiny font-normal">{labels.favorNote}</span>}
                 </td>
                 <td className={`p-3 ${AGE_STYLE[debtAge(days)]}`}>
                   {days === null ? 'Sin deuda' : days === 0 ? 'Hoy' : `Hace ${days} ${days === 1 ? 'día' : 'días'}`}

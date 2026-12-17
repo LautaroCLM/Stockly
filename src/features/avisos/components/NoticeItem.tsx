@@ -40,7 +40,7 @@ export const NoticeItem: React.FC<Props> = ({ notice, index, shakeSignal, onOpen
       className="relative overflow-hidden border-b border-border/60 last:border-b-0"
     >
       {!pinned && (
-        <div className="absolute inset-0 flex items-center pl-4 text-[11px] font-semibold text-text-muted bg-surface-2/70" aria-hidden="true">
+        <div className="absolute inset-0 flex items-center pl-4 text-small font-semibold text-text-muted bg-surface-2/70" aria-hidden="true">
           Soltá para borrar
         </div>
       )}
@@ -53,9 +53,9 @@ export const NoticeItem: React.FC<Props> = ({ notice, index, shakeSignal, onOpen
           <span className="mt-0.5 shrink-0">{SEVERITY_ICON[notice.severity]}</span>
           <span className="flex-1 min-w-0">
             <span className="block text-xs font-semibold text-text-primary">{notice.title}</span>
-            <span className="block text-[11px] text-text-muted leading-relaxed mt-0.5">{notice.detail}</span>
+            <span className="block text-small text-text-muted leading-relaxed mt-0.5">{notice.detail}</span>
             {pinned && (
-              <span className="mt-1 inline-flex items-center gap-1 text-[10px] font-semibold text-amber-400">
+              <span className="mt-1 inline-flex items-center gap-1 text-tiny font-semibold text-amber-400">
                 <Lock size={10} />{notice.pinned}
               </span>
             )}

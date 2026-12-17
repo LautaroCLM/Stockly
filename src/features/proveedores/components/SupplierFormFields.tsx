@@ -34,7 +34,7 @@ export const SupplierFormFields: React.FC<SupplierFormFieldsProps> = ({ values, 
       <div className="pt-1 flex items-center justify-between p-3 rounded-lg bg-surface-2/60 border border-border/60">
         <div>
           <span className="text-xs font-semibold text-text-primary block">Estado del Proveedor</span>
-          <span className="text-[11px] text-text-muted block">
+          <span className="text-small text-text-muted block">
             {values.isActive ? 'Habilitado para órdenes de compra y stock' : 'Deshabilitado temporalmente'}
           </span>
         </div>

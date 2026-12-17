@@ -29,7 +29,7 @@ export const InitialStockSuccess: React.FC<{ count: number; syncWarning?: string
       <CheckCircle2 size={16} />
       <span>Carga inicial confirmada con éxito ({count} productos registrados)</span>
     </div>
-    {syncWarning && <p className="text-amber-400 text-[11px]">{syncWarning}</p>}
+    {syncWarning && <p className="text-amber-400 text-small">{syncWarning}</p>}
     <div className="pt-2 flex justify-end">
       <Button variant="primary" size="sm" onClick={onClose}>Cerrar</Button>
     </div>

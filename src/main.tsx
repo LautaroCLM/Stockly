@@ -6,6 +6,7 @@ import { applyTheme, getInitialTheme } from './lib/theme';
 import { applyLiteMode } from './lib/liteMode';
 import { installClickSounds } from './lib/sounds/clickSounds';
 import { installBackground } from './lib/background/applyBackground';
+import { applyUiScale } from './lib/uiScale/uiScale';
 import { initErrorReporting } from './lib/monitoring/errorReporting';
 import './index.css';
 import './styles/ultraGlass.css';
@@ -19,6 +20,8 @@ applyLiteMode();
 installClickSounds();
 // Fondo con imagen del modo ultra (de fábrica o propio, guardado en este equipo)
 installBackground();
+// Tamaño de la interfaz elegido en este equipo (antes de dibujar, para que no salte)
+applyUiScale();
 
 // Alertas de errores (solo en producción y con clave de Sentry)
 initErrorReporting();

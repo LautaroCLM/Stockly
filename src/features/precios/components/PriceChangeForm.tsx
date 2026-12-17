@@ -71,7 +71,7 @@ export const PriceChangeForm: React.FC<PriceChangeFormProps> = ({ value, categor
           </select>
         </div>
       </div>
-      {percentError && <p id="price-percent-error" role="alert" className="text-[11px] text-danger">{percentError}</p>}
+      {percentError && <p id="price-percent-error" role="alert" className="text-small text-danger">{percentError}</p>}
 
       <ChipSelector label="Categorías" allLabel="Todas las categorías" items={categories} selectedIds={value.categoryIds} disabled={disabled}
         onToggle={(id) => onChange({ categoryIds: toggleId(value.categoryIds, id) })} onClear={() => onChange({ categoryIds: [] })} />

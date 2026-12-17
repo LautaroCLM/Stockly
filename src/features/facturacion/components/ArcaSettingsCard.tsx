@@ -15,7 +15,7 @@ import { ArcaCertificateSection } from './ArcaCertificateSection';
 
 const Row: React.FC<{ label: string; value: string }> = ({ label, value }) => (
   <div className="space-y-1">
-    <span className="block text-[11px] font-medium text-text-muted uppercase tracking-wider">{label}</span>
+    <span className="block text-small font-medium text-text-muted uppercase tracking-wider">{label}</span>
     <div className="p-2.5 rounded-lg bg-surface-2 border border-border text-xs text-text-primary font-medium break-words min-h-[2.4rem]">{value || '—'}</div>
   </div>
 );
@@ -33,7 +33,7 @@ export const ArcaSettingsCard: React.FC<{ company: Company; isMasterAdmin: boole
       <div className="p-4 sm:p-5 border-b border-border/60 bg-surface-2/40 flex items-center justify-between gap-3">
         <div>
           <h2 className="text-sm font-bold text-text-primary">Factura electrónica (ARCA)</h2>
-          <p className="text-[11px] text-text-secondary">
+          <p className="text-small text-text-secondary">
             La condición frente al IVA se cambia en &quot;Datos para comprobantes&quot;.
           </p>
         </div>
@@ -59,7 +59,7 @@ export const ArcaSettingsCard: React.FC<{ company: Company; isMasterAdmin: boole
           <Row label="Ingresos brutos" value={arca.settings.grossIncomeNumber} />
         </div>
         <ArcaCertificateSection companyId={company.id} cuit={company.cuit} isMasterAdmin={isMasterAdmin} />
-        <p className="p-2.5 rounded-lg bg-surface-2 border border-border text-[11px] text-text-muted leading-relaxed flex items-start gap-2">
+        <p className="p-2.5 rounded-lg bg-surface-2 border border-border text-small text-text-muted leading-relaxed flex items-start gap-2">
           <AlertTriangle size={13} className="shrink-0 mt-0.5 text-warning" />
           <span>La emisión de facturas desde las ventas se agrega en la próxima etapa.</span>
         </p>

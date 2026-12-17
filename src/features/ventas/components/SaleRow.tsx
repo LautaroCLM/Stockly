@@ -48,7 +48,7 @@ export const SaleRow: React.FC<SaleRowProps> = ({ sale, canCancel, onViewReceipt
       <td className="py-3 px-3">
         <div className="flex flex-wrap gap-1">
           {sale.payments.map((p, pIdx) => (
-            <Badge key={pIdx} variant={p.method === 'efectivo' ? 'success' : 'accent'} size="sm" className="text-[10px]">
+            <Badge key={pIdx} variant={p.method === 'efectivo' ? 'success' : 'accent'} size="sm" className="text-tiny">
               {paymentMethodLabel(p.method)}
             </Badge>
           ))}

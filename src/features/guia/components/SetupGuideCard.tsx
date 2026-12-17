@@ -34,7 +34,7 @@ export const SetupGuideCard: React.FC<SetupGuideCardProps> = ({ steps, doneCount
       </div>
 
       <div className="space-y-1.5">
-        <div className="flex items-center justify-between text-[11px] text-text-muted">
+        <div className="flex items-center justify-between text-small text-text-muted">
           <span><strong className="text-text-primary">{doneCount}</strong> de {steps.length} pasos completos</span>
           <span className="tabular-nums">{percent}%</span>
         </div>
@@ -49,7 +49,7 @@ export const SetupGuideCard: React.FC<SetupGuideCardProps> = ({ steps, doneCount
           return (
             <li key={step.id}
               className={`rounded-xl border p-3 flex items-start gap-3 ${isNext ? 'border-primary/50 bg-surface-2/80' : 'border-border bg-surface-2/40'}`}>
-              <span aria-hidden className={`w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0 ${
+              <span aria-hidden className={`w-6 h-6 rounded-full flex items-center justify-center text-small font-bold shrink-0 ${
                 step.done ? 'bg-success/15 text-success border border-success/40' : 'bg-surface-3 text-text-muted border border-border'}`}>
                 {step.done ? <Check size={13} /> : index + 1}
               </span>
@@ -57,10 +57,10 @@ export const SetupGuideCard: React.FC<SetupGuideCardProps> = ({ steps, doneCount
                 <p className={`text-xs font-semibold ${step.done ? 'text-text-muted line-through' : 'text-text-primary'}`}>
                   {step.title}<span className="sr-only">{step.done ? ' (hecho)' : ' (pendiente)'}</span>
                 </p>
-                {!step.done && <p className="text-[11px] text-text-muted">{step.description}</p>}
+                {!step.done && <p className="text-small text-text-muted">{step.description}</p>}
                 {!step.done && (
                   <button type="button" onClick={() => onNavigate(step.route)}
-                    className={`mt-1 inline-flex items-center gap-1 text-[11px] font-semibold ${isNext ? 'text-primary' : 'text-text-secondary'} hover:underline`}>
+                    className={`mt-1 inline-flex items-center gap-1 text-small font-semibold ${isNext ? 'text-primary' : 'text-text-secondary'} hover:underline`}>
                     {step.actionLabel}<ArrowRight size={12} />
                   </button>
                 )}

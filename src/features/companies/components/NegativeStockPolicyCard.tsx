@@ -19,7 +19,7 @@ export const NegativeStockPolicyCard: React.FC<NegativeStockPolicyCardProps> = (
         <Boxes className="w-5 h-5 text-primary" />
         <div>
           <h2 className="text-sm font-bold text-text-primary">Control de Existencias y Stock Negativo</h2>
-          <p className="text-[11px] text-text-secondary">Regla que determina si las ventas y salidas pueden consumir más unidades de las registradas.</p>
+          <p className="text-small text-text-secondary">Regla que determina si las ventas y salidas pueden consumir más unidades de las registradas.</p>
         </div>
       </div>
       {allowNegative ? (

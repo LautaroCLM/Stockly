@@ -57,7 +57,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             </h1>
             {company.role && (
               <span
-                className={`text-[10px] font-mono px-2 py-0.5 rounded-full border ${
+                className={`text-tiny font-mono px-2 py-0.5 rounded-full border ${
                   company.role === 'master_admin'
                     ? 'bg-primary/20 text-primary-light border-primary/40'
                     : 'bg-surface-3 text-text-muted border-border/50'

@@ -45,13 +45,13 @@ export const CommandPalette: React.FC<Props> = ({ sources, onSelect, onClose }) 
           role="combobox" aria-expanded="true" aria-controls="command-results" aria-activedescendant={flat[active] ? `cmd-${flat[active].id}` : undefined}
           placeholder="Buscar productos, clientes, ventas (número) o pantallas…"
           className="flex-1 h-12 bg-transparent text-sm text-text-primary placeholder:text-text-muted focus:outline-none" />
-        <kbd className="hidden sm:inline text-[10px] text-text-muted border border-border rounded px-1.5 py-0.5">Esc</kbd>
+        <kbd className="hidden sm:inline text-tiny text-text-muted border border-border rounded px-1.5 py-0.5">Esc</kbd>
       </div>
       <ul id="command-results" ref={listRef} role="listbox" className="min-h-0 flex-1 max-h-[55vh] overflow-y-auto py-2">
         {flat.length === 0 && <li className="px-4 py-8 text-center text-xs text-text-muted">No hay resultados para "{query}".</li>}
         {groups.map((group) => (
           <li key={group.title} role="presentation">
-            <p className="px-4 pt-2 pb-1 text-[10px] font-semibold tracking-wider uppercase text-text-muted">{group.title}</p>
+            <p className="px-4 pt-2 pb-1 text-tiny font-semibold tracking-wider uppercase text-text-muted">{group.title}</p>
             <ul role="presentation">
               {group.items.map((item) => {
                 index += 1;
@@ -64,7 +64,7 @@ export const CommandPalette: React.FC<Props> = ({ sources, onSelect, onClose }) 
                     className={`mx-2 px-3 py-2 rounded-lg flex items-center gap-3 cursor-pointer text-sm ${isActive ? 'bg-primary/10 text-text-primary' : 'text-text-secondary'}`}>
                     <Icon size={15} className={isActive ? 'text-primary' : 'text-text-muted'} />
                     <span className="flex-1 min-w-0 truncate">{item.label}</span>
-                    {item.hint && <span className="text-[11px] text-text-muted font-mono truncate max-w-[40%]">{item.hint}</span>}
+                    {item.hint && <span className="text-small text-text-muted font-mono truncate max-w-[40%]">{item.hint}</span>}
                     {isActive && <CornerDownLeft size={13} className="text-text-muted shrink-0" />}
                   </li>
                 );
@@ -73,7 +73,7 @@ export const CommandPalette: React.FC<Props> = ({ sources, onSelect, onClose }) 
           </li>
         ))}
       </ul>
-      <div className="px-4 py-2 border-t border-border flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-text-muted">
+      <div className="px-4 py-2 border-t border-border flex flex-wrap gap-x-4 gap-y-1 text-tiny text-text-muted">
         <span>↑ ↓ moverse</span><span>Enter abrir</span><span>Ctrl+Enter en un producto: agregar al carrito</span>
       </div>
     </ModalFrame>

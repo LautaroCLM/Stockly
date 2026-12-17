@@ -131,7 +131,7 @@ export const VentasPage: React.FC<VentasPageProps> = ({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-border bg-surface-2/40 text-[11px] font-semibold text-text-muted uppercase tracking-wider">
+                <tr className="border-b border-border bg-surface-2/40 text-small font-semibold text-text-muted uppercase tracking-wider">
                   <th className="py-2.5 px-4">Comprobante</th>
                   <th className="py-2.5 px-3">Fecha y Hora</th>
                   <th className="py-2.5 px-3">Cliente</th>

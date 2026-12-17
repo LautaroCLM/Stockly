@@ -59,7 +59,7 @@ export const BusinessTypeCard: React.FC<Props> = ({ company, isMasterAdmin, onSa
           </Button>
         </div>
       ) : (
-        <p className="text-[11px] text-text-muted">Solo el administrador puede cambiarlo.</p>
+        <p className="text-small text-text-muted">Solo el administrador puede cambiarlo.</p>
       )}
     </section>
   );

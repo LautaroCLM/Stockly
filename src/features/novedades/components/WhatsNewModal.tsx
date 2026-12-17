@@ -17,7 +17,7 @@ const ReleaseSection: React.FC<{ release: Release; showHeading: boolean }> = ({ 
     {showHeading && (
       <div className="flex items-baseline justify-between gap-3 border-b border-border/60 pb-1.5">
         <h3 className="text-sm font-bold text-text-primary">{release.title}</h3>
-        <span className="text-[11px] text-text-muted shrink-0">{formatDateShort(release.date)}</span>
+        <span className="text-small text-text-muted shrink-0">{formatDateShort(release.date)}</span>
       </div>
     )}
     <ul className="grid gap-2.5 sm:grid-cols-2">
@@ -67,7 +67,7 @@ export const WhatsNewModal: React.FC<WhatsNewModalProps> = ({ releases, onClose 
         <div className="flex items-center gap-3">
           <img src="/stockly.png" alt="" className="w-11 h-11 rounded-xl shrink-0" />
           <div className="min-w-0">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-primary">Stockly se actualizó</p>
+            <p className="text-small font-semibold uppercase tracking-wide text-primary">Stockly se actualizó</p>
             <h2 className="text-lg font-bold text-text-primary leading-tight">
               {single ? latest.title : 'Todo lo nuevo desde tu última actualización'}
             </h2>
@@ -81,7 +81,7 @@ export const WhatsNewModal: React.FC<WhatsNewModalProps> = ({ releases, onClose 
       </div>
 
       <div className="px-6 py-4 border-t border-border bg-surface-2/50 flex items-center justify-between gap-3">
-        <p className="text-[11px] text-text-muted">Este aviso aparece una sola vez por actualización.</p>
+        <p className="text-small text-text-muted">Este aviso aparece una sola vez por actualización.</p>
         <Button variant="primary" size="lg" onClick={onClose} autoFocus>Entendido</Button>
       </div>
     </ModalFrame>

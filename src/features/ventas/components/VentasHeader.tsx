@@ -21,7 +21,7 @@ export const VentasHeader: React.FC<VentasHeaderProps> = ({ companyName, complet
         <div>
           <div className="flex items-center gap-2">
             <h1 className="text-xl font-bold tracking-tight text-text-primary">Historial de Ventas y Comprobantes</h1>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-surface-2 text-text-muted border border-border">{companyName}</span>
+            <span className="text-tiny font-mono px-2 py-0.5 rounded-full bg-surface-2 text-text-muted border border-border">{companyName}</span>
           </div>
           <p className="text-xs text-text-muted mt-0.5">Registro inmutable de transacciones completadas y reimpresión de comprobantes.</p>
         </div>
@@ -39,7 +39,7 @@ export const VentasHeader: React.FC<VentasHeaderProps> = ({ companyName, complet
           se repone y la venta queda en el historial como anulada.
         </span>
       </div>
-      <span className="text-[11px] text-text-muted font-mono shrink-0">
+      <span className="text-small text-text-muted font-mono shrink-0">
         Total de las {completedCount} ventas completadas mostradas: {formatCurrency(completedTotal)}
       </span>
     </div>

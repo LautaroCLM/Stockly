@@ -67,7 +67,7 @@ export const OrderPaymentsModal: React.FC<OrderPaymentsModalProps> = ({ companyI
           {[['Total', order.total, 'text-text-primary'], ['Cobrado', order.paidTotal, 'text-emerald-400'], ['Saldo', balance, balance > 0 ? 'text-danger' : 'text-emerald-400']].map(
             ([label, value, tone]) => (
               <div key={label as string} className="rounded-lg border border-border bg-surface-2/60 p-2">
-                <p className="text-[10px] uppercase tracking-wide text-text-muted">{label}</p>
+                <p className="text-tiny uppercase tracking-wide text-text-muted">{label}</p>
                 <p className={`font-bold tabular-nums ${tone}`}>{formatCurrency(value as number)}</p>
               </div>
             ))}
@@ -120,7 +120,7 @@ export const OrderPaymentsModal: React.FC<OrderPaymentsModalProps> = ({ companyI
                   <span className="text-text-secondary w-20">{formatDateShort(p.date)}</span>
                   <span className="flex-1 text-text-secondary">
                     {paymentMethodLabel(p.method)}{p.inCash && <Wallet size={12} className="inline ml-1.5 text-primary" aria-label="Entró a la caja" />}
-                    {p.notes && <span className="block text-[11px] text-text-muted">{p.notes}</span>}
+                    {p.notes && <span className="block text-small text-text-muted">{p.notes}</span>}
                   </span>
                   <span className="font-semibold tabular-nums text-text-primary">{formatCurrency(p.amount)}</span>
                   {canOperate && (

@@ -17,7 +17,7 @@ export const StatusBadge: React.FC<{ order: ServiceOrder; today: string }> = ({ 
   const status = collectionStatus(order);
   const overdue = isOverdue(order, today);
   return (
-    <span className={`inline-block px-2 py-0.5 rounded-md border text-[10px] font-bold uppercase tracking-wide ${STATUS_STYLE[overdue ? 'vencido' : status]}`}>
+    <span className={`inline-block px-2 py-0.5 rounded-md border text-tiny font-bold uppercase tracking-wide ${STATUS_STYLE[overdue ? 'vencido' : status]}`}>
       {overdue ? 'Vencido' : COLLECTION_STATUS_LABELS[status]}
     </span>
   );
@@ -33,7 +33,7 @@ interface OrdersTableProps {
   onVoid: (order: ServiceOrder) => void;
 }
 
-const Muted: React.FC<{ children: React.ReactNode }> = ({ children }) => <span className="block text-[11px] text-text-muted">{children}</span>;
+const Muted: React.FC<{ children: React.ReactNode }> = ({ children }) => <span className="block text-small text-text-muted">{children}</span>;
 
 /** Tabla de servicios u órdenes con su estado de cobro y saldo pendiente. */
 export const OrdersTable: React.FC<OrdersTableProps> = ({ kind, orders, today, canOperate, onPay, onEdit, onVoid }) => {

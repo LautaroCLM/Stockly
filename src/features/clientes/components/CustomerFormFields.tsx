@@ -121,7 +121,7 @@ export const CustomerFormFields: React.FC<CustomerFormFieldsProps> = ({
             disabled={isSubmitting}
             maxLength={30}
           />
-          {taxIdErrorMessage && <p className="text-[11px] text-destructive mt-1">{taxIdErrorMessage}</p>}
+          {taxIdErrorMessage && <p className="text-small text-destructive mt-1">{taxIdErrorMessage}</p>}
         </div>
       </div>
 
@@ -137,7 +137,7 @@ export const CustomerFormFields: React.FC<CustomerFormFieldsProps> = ({
             placeholder="cliente@ejemplo.com"
             disabled={isSubmitting}
           />
-          {emailErrorMessage && <p className="text-[11px] text-destructive mt-1">{emailErrorMessage}</p>}
+          {emailErrorMessage && <p className="text-small text-destructive mt-1">{emailErrorMessage}</p>}
         </div>
 
         <div>
@@ -193,7 +193,7 @@ export const CustomerFormFields: React.FC<CustomerFormFieldsProps> = ({
           />
           <span className="font-medium text-foreground">Cliente activo</span>
         </label>
-        <p className="text-[11px] text-muted-foreground mt-0.5 ml-6">
+        <p className="text-small text-muted-foreground mt-0.5 ml-6">
           Los clientes inactivos no pueden seleccionarse para nuevas ventas comerciales.
         </p>
       </div>

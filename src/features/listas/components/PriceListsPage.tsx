@@ -64,8 +64,8 @@ export const PriceListsPage: React.FC<Props> = ({ company, canOperate, products 
                       onClick={(e) => { e.stopPropagation(); setEditing(l); }}><Pencil size={13} /></button>
                   )}
                 </div>
-                <p className="text-[11px] text-text-secondary">{describeAdjustment(l.adjustmentPercent)} · {ROUNDING_LABELS[l.roundingStep]}</p>
-                {!l.isActive && <p className="text-[11px] text-warning">Desactivada: sus clientes pagan el precio normal</p>}
+                <p className="text-small text-text-secondary">{describeAdjustment(l.adjustmentPercent)} · {ROUNDING_LABELS[l.roundingStep]}</p>
+                {!l.isActive && <p className="text-small text-warning">Desactivada: sus clientes pagan el precio normal</p>}
               </div>
             ))}
           </div>

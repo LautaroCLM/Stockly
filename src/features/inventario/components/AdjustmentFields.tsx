@@ -58,7 +58,7 @@ export const ReasonPicker: React.FC<{
             }`}>
             <div>
               <span className="font-semibold block text-text-primary">{r.label}</span>
-              <span className="text-[11px] text-text-muted">{r.description}</span>
+              <span className="text-small text-text-muted">{r.description}</span>
             </div>
             {isSelected && <Check size={14} className="text-primary shrink-0 ml-2" />}
           </button>
@@ -85,7 +85,7 @@ export const QuantityFields: React.FC<{
         </label>
         <input type="number" min="0" step={step} required disabled={disabled} value={value}
           onChange={(e) => onChange(e.target.value)} className={NUMBER_INPUT} />
-        <span className="text-[11px] text-text-muted block">
+        <span className="text-small text-text-muted block">
           Ingrese el total de existencias presentes en salón o depósito. Al confirmar, el stock queda en este valor: la diferencia se calcula contra el stock vigente en ese momento, aunque haya ventas mientras cuenta.
         </span>
       </div>

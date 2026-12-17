@@ -20,7 +20,7 @@ const SummaryCard: React.FC<{ icon: React.ReactNode; tone: string; label: string
     <CardContent className="p-4 flex items-center gap-3">
       <div className={`w-10 h-10 rounded-xl border flex items-center justify-center ${tone}`}>{icon}</div>
       <div>
-        <p className="text-[11px] text-text-muted">{label}</p>
+        <p className="text-small text-text-muted">{label}</p>
         <p className="text-lg font-bold text-text-primary tabular-nums"><CountUpText text={value} /></p>
       </div>
     </CardContent>

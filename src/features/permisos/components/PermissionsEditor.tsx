@@ -29,7 +29,7 @@ export const PermissionsEditor: React.FC<PermissionsEditorProps> = ({ levels, on
           {PERMISSION_TEMPLATES.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
           {!matching && <option value="custom">Personalizada</option>}
         </select>
-        <p className="mt-1 text-[11px] text-text-muted leading-relaxed">
+        <p className="mt-1 text-small text-text-muted leading-relaxed">
           {matching?.description ?? 'Combinación personalizada: ajustala módulo por módulo.'}
         </p>
       </div>
@@ -41,7 +41,7 @@ export const PermissionsEditor: React.FC<PermissionsEditorProps> = ({ levels, on
             <div key={key} className="p-3 flex flex-wrap items-center gap-3 bg-surface">
               <div className="flex-1 min-w-[200px]">
                 <p className="text-xs font-semibold text-text-primary">{info.label}</p>
-                <p className="text-[11px] text-text-muted leading-relaxed">{info.description}</p>
+                <p className="text-small text-text-muted leading-relaxed">{info.description}</p>
               </div>
               <select aria-label={`Acceso de los empleados a ${info.label}`} value={levels[key]} disabled={disabled} className={SELECT_CLASS}
                 onChange={(e) => onChange({ ...levels, [key]: e.target.value as ModuleLevel })}>

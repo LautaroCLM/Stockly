@@ -13,9 +13,9 @@ interface StatsTabProps {
 
 const Kpi: React.FC<{ icon: React.ReactNode; label: string; value: string; hint?: string }> = ({ icon, label, value, hint }) => (
   <div className="rounded-xl border border-border bg-surface p-4 space-y-1">
-    <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-text-muted">{icon}{label}</p>
+    <p className="flex items-center gap-1.5 text-small font-semibold uppercase tracking-wide text-text-muted">{icon}{label}</p>
     <p className="text-lg font-bold text-text-primary tabular-nums"><CountUpText text={value} /></p>
-    {hint && <p className="text-[11px] text-text-muted">{hint}</p>}
+    {hint && <p className="text-small text-text-muted">{hint}</p>}
   </div>
 );
 

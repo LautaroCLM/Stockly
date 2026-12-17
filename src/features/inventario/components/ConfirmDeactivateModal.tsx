@@ -72,11 +72,11 @@ const ConfirmDeactivateModalBody: React.FC<ConfirmDeactivateModalProps> = ({
                     {product.name}
                   </span>
                   <div className="flex items-center gap-2 mt-0.5">
-                    <span className="font-mono text-[10px] text-text-muted">
+                    <span className="font-mono text-tiny text-text-muted">
                       SKU: {product.sku}
                     </span>
-                    <span className="text-[10px] text-text-muted">•</span>
-                    <span className="text-[10px] text-text-muted">
+                    <span className="text-tiny text-text-muted">•</span>
+                    <span className="text-tiny text-text-muted">
                       {product.category}
                     </span>
                   </div>
@@ -86,7 +86,7 @@ const ConfirmDeactivateModalBody: React.FC<ConfirmDeactivateModalProps> = ({
                 </span>
               </div>
 
-              <div className="pt-2 border-t border-border/50 flex items-center justify-between text-[11px] text-text-secondary">
+              <div className="pt-2 border-t border-border/50 flex items-center justify-between text-small text-text-secondary">
                 <span>Stock actual en almacén:</span>
                 <span className="font-mono font-semibold text-text-primary">
                   {product.stock} {product.unit}
@@ -100,7 +100,7 @@ const ConfirmDeactivateModalBody: React.FC<ConfirmDeactivateModalProps> = ({
                 Al desactivar este producto, sucederá lo siguiente:
               </p>
 
-              <div className="space-y-2 bg-surface-3/40 border border-border/60 rounded-xl p-3 text-[11px]">
+              <div className="space-y-2 bg-surface-3/40 border border-border/60 rounded-xl p-3 text-small">
                 <div className="flex items-start gap-2">
                   <ShieldAlert size={14} className="text-amber-400 shrink-0 mt-0.5" />
                   <span>

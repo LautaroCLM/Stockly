@@ -85,7 +85,7 @@ export const DocumentosPage: React.FC<DocumentosPageProps> = ({ company, canView
             <button key={type} onClick={() => setDialog({ kind: 'new', type })}
               className="text-left p-3.5 rounded-xl bg-surface border border-border hover:border-primary/50 hover:bg-surface-2/50 transition-colors focus:outline-none focus-visible:border-primary">
               <span className="flex items-center gap-2 text-sm font-bold text-text-primary"><FilePlus2 size={15} className="text-primary" />{DOC_TYPE_LABELS[type]}</span>
-              <span className="block mt-1 text-[11px] text-text-muted leading-snug">{DOC_TYPE_HINTS[type]}</span>
+              <span className="block mt-1 text-small text-text-muted leading-snug">{DOC_TYPE_HINTS[type]}</span>
             </button>
           ))}
         </div>

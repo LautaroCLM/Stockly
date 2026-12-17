@@ -65,7 +65,7 @@ export const RecentActivityList: React.FC<RecentActivityListProps> = ({
                   <span className="text-xs font-medium text-text-primary truncate">
                     {event.description}
                   </span>
-                  <div className="flex items-center gap-2 text-[11px] text-text-muted truncate">
+                  <div className="flex items-center gap-2 text-small text-text-muted truncate">
                     <span>{event.entity}</span>
                     <span>•</span>
                     <span>{event.timeAgo}</span>

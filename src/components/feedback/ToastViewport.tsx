@@ -44,11 +44,11 @@ export const ToastViewport: React.FC<ToastViewportProps> = ({ toasts, onDismiss,
             <Icon size={17} className={`shrink-0 mt-0.5 ${className}`} aria-hidden />
             <div className="flex-1 min-w-0">
               <p className="text-xs font-semibold text-text-primary">{toast.message}</p>
-              {toast.detail && <p className="text-[11px] text-text-muted mt-0.5">{toast.detail}</p>}
+              {toast.detail && <p className="text-small text-text-muted mt-0.5">{toast.detail}</p>}
             </div>
             {toast.undo && (
               <button type="button" onClick={() => onUndo(toast)} disabled={isUndoing}
-                className="shrink-0 h-7 px-2.5 rounded-lg text-[11px] font-semibold text-primary hover:bg-primary/10 flex items-center gap-1 disabled:opacity-60">
+                className="shrink-0 h-7 px-2.5 rounded-lg text-small font-semibold text-primary hover:bg-primary/10 flex items-center gap-1 disabled:opacity-60">
                 {isUndoing ? <Loader2 size={13} className="animate-spin" /> : <Undo2 size={13} />}
                 <span>{isUndoing ? 'Deshaciendo…' : toast.undo.label ?? 'Deshacer'}</span>
               </button>

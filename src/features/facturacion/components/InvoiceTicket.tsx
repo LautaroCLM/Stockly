@@ -29,7 +29,7 @@ export const InvoiceTicket: React.FC<Props> = ({ invoice, company, settings, arc
   const condition = CUSTOMER_VAT_CONDITION_LABELS[toCustomerVatCondition(invoice.receiverVatCondition)];
   return (
     <div id="thermal-receipt"
-      className="bg-white text-black font-mono font-bold text-[11px] leading-snug p-6 rounded-xl border border-zinc-300 shadow-md max-w-[340px] mx-auto print:border-none print:shadow-none print:max-w-full print:p-0">
+      className="bg-white text-black font-mono font-bold text-small leading-snug p-6 rounded-xl border border-zinc-300 shadow-md max-w-[340px] mx-auto print:border-none print:shadow-none print:max-w-full print:p-0">
       <div className={`text-center pb-3 space-y-1 ${DIVIDER}`}>
         {logo && <img src={logo} alt="" className="mx-auto max-h-20 max-w-[60%] object-contain grayscale contrast-125" />}
         <div className="text-base font-extrabold uppercase">{company.name}</div>
@@ -80,7 +80,7 @@ export const InvoiceTicket: React.FC<Props> = ({ invoice, company, settings, arc
         {/* Ley 27.743: en la Factura B se informa el IVA contenido */}
         {invoice.letter === 'B' && <Row label="IVA CONTENIDO:" value={formatCurrency(invoice.vatAmount)} />}
         {invoice.letter === 'A' && invoice.receiverVatCondition === 'monotributo' && (
-          <div className="pt-1 text-[10px] font-normal">
+          <div className="pt-1 text-tiny font-normal">
             El crédito fiscal discriminado en el presente comprobante sólo podrá ser computado a efectos del Régimen de
             Sostenimiento e Inclusión Fiscal para Pequeños Contribuyentes de la Ley N° 27.618.
           </div>
@@ -91,7 +91,7 @@ export const InvoiceTicket: React.FC<Props> = ({ invoice, company, settings, arc
         {qr && <img src={qr} alt="Código QR de ARCA" className="mx-auto w-36 h-36" />}
         {invoice.cae && <div>CAE: {invoice.cae}</div>}
         {invoice.caeExpiresAt && <div>Vto. CAE: {formatDateShort(invoice.caeExpiresAt)}</div>}
-        <div className="text-[10px] font-normal">Comprobante autorizado por ARCA</div>
+        <div className="text-tiny font-normal">Comprobante autorizado por ARCA</div>
       </div>
     </div>
   );

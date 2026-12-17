@@ -100,7 +100,7 @@ export const MetricCardsRow: React.FC<MetricCardsRowProps> = ({ kpis }) => {
                   )}
                   {card.data.change}
                 </Badge>
-                <span className="text-[11px] text-text-muted truncate">
+                <span className="text-small text-text-muted truncate">
                   {card.data.trendLabel}
                 </span>
               </div>

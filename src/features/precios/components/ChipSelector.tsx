@@ -14,7 +14,7 @@ interface ChipSelectorProps {
 
 /** Lista de opciones tildables. Sin ninguna elegida, el filtro no se aplica (vale "todas"). */
 export const ChipSelector: React.FC<ChipSelectorProps> = ({ label, items, selectedIds, allLabel, onToggle, onClear, disabled }) => {
-  const chip = 'px-2.5 h-7 rounded-full border text-[11px] font-medium transition-colors focus:outline-none focus-visible:border-primary disabled:opacity-50';
+  const chip = 'px-2.5 h-7 rounded-full border text-small font-medium transition-colors focus:outline-none focus-visible:border-primary disabled:opacity-50';
   return (
     <div className="space-y-1.5">
       <span className="text-xs font-semibold text-text-secondary">{label}</span>

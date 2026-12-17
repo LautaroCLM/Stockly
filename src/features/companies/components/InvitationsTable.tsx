@@ -42,7 +42,7 @@ export const InvitationsTable: React.FC<InvitationsTableProps> = ({
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-surface-2/60 text-text-muted uppercase tracking-wider font-semibold border-b border-border text-[10px]">
+                <thead className="bg-surface-2/60 text-text-muted uppercase tracking-wider font-semibold border-b border-border text-tiny">
                   <tr>
                     <th className="py-3 px-4">Correo Destinatario</th>
                     <th className="py-3 px-4">Rol Propuesto</th>
@@ -65,7 +65,7 @@ export const InvitationsTable: React.FC<InvitationsTableProps> = ({
                         </td>
 
                         <td className="py-3 px-4">
-                          <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-surface-3 border border-border text-text-secondary">
+                          <span className="text-small font-mono px-2 py-0.5 rounded bg-surface-3 border border-border text-text-secondary">
                             {inv.role === 'master_admin' ? 'Administrador' : 'Empleado'}
                           </span>
                         </td>
@@ -94,7 +94,7 @@ export const InvitationsTable: React.FC<InvitationsTableProps> = ({
                         </td>
 
                         <td className="py-3 px-4 text-text-secondary">
-                          <div className="flex items-center gap-1.5 text-[11px]">
+                          <div className="flex items-center gap-1.5 text-small">
                             <Clock size={12} className="text-text-muted" />
                             <span>{formatDateTime(inv.expiresAt)}</span>
                           </div>
@@ -118,7 +118,7 @@ export const InvitationsTable: React.FC<InvitationsTableProps> = ({
                               Revocar
                             </Button>
                           ) : (
-                            <span className="text-[11px] text-text-muted italic">—</span>
+                            <span className="text-small text-text-muted italic">—</span>
                           )}
                         </td>
                       </tr>

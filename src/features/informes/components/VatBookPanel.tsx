@@ -30,11 +30,11 @@ export const VatBookPanel: React.FC<Props> = ({ report, filename }) => {
 
   return (
     <div className="space-y-2">
-      <p className="text-[11px] text-text-muted">
+      <p className="text-small text-text-muted">
         Solo comprobantes autorizados por ARCA, por fecha de emisión. Las notas de crédito restan.
       </p>
       {isTest && (
-        <p className="text-[11px] text-warning flex items-center gap-1.5">
+        <p className="text-small text-warning flex items-center gap-1.5">
           <FlaskConical size={13} /> Ambiente de prueba (homologación): estos comprobantes no tienen validez fiscal.
         </p>
       )}

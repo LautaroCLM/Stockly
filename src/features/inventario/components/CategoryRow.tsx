@@ -54,13 +54,13 @@ export const CategoryRow: React.FC<CategoryRowProps> = ({
                 <X size={13} />
               </button>
             </div>
-            {editError && <span className="text-[10px] text-danger block font-medium">{editError}</span>}
+            {editError && <span className="text-tiny text-danger block font-medium">{editError}</span>}
           </div>
         ) : (
           <div className="flex items-center gap-2">
             <span className="text-xs font-semibold text-text-primary truncate">{category.name}</span>
             <span title={`${productCount} productos asignados a esta categoría`}
-              className={`inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full font-mono font-medium ${
+              className={`inline-flex items-center gap-1 text-tiny px-2 py-0.5 rounded-full font-mono font-medium ${
                 productCount > 0
                   ? 'bg-surface-3 text-text-secondary border border-border/70'
                   : 'bg-emerald-950/40 text-emerald-400 border border-emerald-800/40'

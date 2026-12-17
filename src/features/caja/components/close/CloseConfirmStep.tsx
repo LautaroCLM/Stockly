@@ -27,11 +27,11 @@ export const CloseConfirmStep: React.FC<CloseConfirmStepProps> = ({ expected, co
     <div className="space-y-3">
       <div className="grid grid-cols-2 gap-2">
         <div className="rounded-xl border border-border bg-surface-2/40 p-3">
-          <p className="text-[11px] text-text-muted">Esperado</p>
+          <p className="text-small text-text-muted">Esperado</p>
           <p className="text-sm font-bold text-text-primary tabular-nums">{formatCurrency(expected)}</p>
         </div>
         <div className="rounded-xl border border-border bg-surface-2/40 p-3">
-          <p className="text-[11px] text-text-muted">Contado</p>
+          <p className="text-small text-text-muted">Contado</p>
           <p className="text-sm font-bold text-text-primary tabular-nums">{formatCurrency(counted)}</p>
         </div>
       </div>

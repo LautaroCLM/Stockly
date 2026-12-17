@@ -43,14 +43,14 @@ export const PriceHistory: React.FC<PriceHistoryProps> = ({ batches, canOperate,
                 <span className={up ? 'text-success' : 'text-danger'}>{up ? '+' : '-'}{formatNumber(Math.abs(b.percent))} %</span>
                 <span className="font-normal text-text-secondary"> · {formatNumber(b.itemsCount)} productos · {scopeText(b)}</span>
               </p>
-              <p className="text-[11px] text-text-muted">
+              <p className="text-small text-text-muted">
                 {formatDateTime(b.createdAt)}
                 {b.note ? ` · ${b.note}` : ''}
                 {b.status === 'reverted' && b.revertedAt ? ` · Revertido el ${formatDateTime(b.revertedAt)} (${formatNumber(b.revertedItems ?? 0)} productos)` : ''}
               </p>
             </div>
             {b.status === 'reverted' ? (
-              <span className="text-[11px] font-semibold px-2 py-1 rounded-md bg-surface-2 text-text-muted">Revertido</span>
+              <span className="text-small font-semibold px-2 py-1 rounded-md bg-surface-2 text-text-muted">Revertido</span>
             ) : canOperate && confirmingId === b.id ? (
               <div className="flex items-center gap-2 text-xs">
                 <span className="text-text-secondary">¿Devolver los precios anteriores?</span>

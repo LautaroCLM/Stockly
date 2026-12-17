@@ -92,7 +92,7 @@ export const AuditLogPage: React.FC<AuditLogPageProps> = ({ company, isMasterAdm
       <Card className="overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left">
-            <thead className="bg-surface-2/60 text-[11px] uppercase tracking-wide text-text-muted">
+            <thead className="bg-surface-2/60 text-small uppercase tracking-wide text-text-muted">
               <tr>
                 <th className="px-4 py-2.5 font-semibold">Fecha y hora</th>
                 <th className="px-4 py-2.5 font-semibold">Usuario</th>

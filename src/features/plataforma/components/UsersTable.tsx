@@ -24,13 +24,13 @@ export const UsersTable: React.FC<UsersTableProps> = ({ users, members, companie
               {user.isPlatformAdmin && <Badge variant="accent">Super-admin</Badge>}
               {user.suspendedAt && <Badge variant="danger">Suspendido</Badge>}
             </div>
-            <p className="text-[11px] text-text-muted truncate">
+            <p className="text-small text-text-muted truncate">
               {user.email} · último ingreso: {user.lastSignInAt ? formatDateTime(user.lastSignInAt) : 'nunca'}
             </p>
-            {user.suspendReason && <p className="text-[11px] text-danger">Motivo: {user.suspendReason}</p>}
+            {user.suspendReason && <p className="text-small text-danger">Motivo: {user.suspendReason}</p>}
             <div className="flex flex-wrap gap-1">
               {memberships.length === 0 ? (
-                <span className="text-[11px] text-text-muted">Sin empresas</span>
+                <span className="text-small text-text-muted">Sin empresas</span>
               ) : (
                 memberships.map((member) => (
                   <Badge key={member.companyId} variant={member.isActive ? 'neutral' : 'warning'}>

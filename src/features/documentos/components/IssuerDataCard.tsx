@@ -10,7 +10,7 @@ import { DocumentSettingsModal } from './DocumentSettingsModal';
 
 const Row: React.FC<{ label: string; value: string }> = ({ label, value }) => (
   <div className="space-y-1">
-    <span className="block text-[11px] font-medium text-text-muted uppercase tracking-wider">{label}</span>
+    <span className="block text-small font-medium text-text-muted uppercase tracking-wider">{label}</span>
     <div className="p-2.5 rounded-lg bg-surface-2 border border-border text-xs text-text-primary font-medium break-words min-h-[2.4rem]">{value || '—'}</div>
   </div>
 );
@@ -25,7 +25,7 @@ export const IssuerDataCard: React.FC<{ company: Company; isMasterAdmin: boolean
       <div className="p-4 sm:p-5 border-b border-border/60 bg-surface-2/40 flex items-center justify-between gap-3">
         <div>
           <h2 className="text-sm font-bold text-text-primary">Datos para comprobantes</h2>
-          <p className="text-[11px] text-text-secondary">Salen en el ticket de venta, los presupuestos, remitos y garantías.</p>
+          <p className="text-small text-text-secondary">Salen en el ticket de venta, los presupuestos, remitos y garantías.</p>
         </div>
         {isMasterAdmin && (
           <Button variant="secondary" size="sm" className="gap-1.5" disabled={!isLoaded} onClick={() => setIsEditing(true)}>

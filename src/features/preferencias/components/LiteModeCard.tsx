@@ -21,13 +21,13 @@ export const LiteModeCard: React.FC = () => {
 
   return (
     <section className="space-y-1.5" aria-label="Rendimiento">
-      <h2 className="px-1 text-[10px] font-semibold tracking-wider uppercase text-text-muted">Rendimiento · solo en este equipo</h2>
+      <h2 className="px-1 text-tiny font-semibold tracking-wider uppercase text-text-muted">Rendimiento · solo en este equipo</h2>
       <div className="rounded-xl border border-border bg-surface p-4 space-y-3">
         <div className="flex items-start gap-3">
           <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border bg-primary/10 border-primary/25 text-primary"><Gauge size={16} /></span>
           <div className="flex-1 min-w-0">
             <p className="text-sm text-text-primary">Efectos visuales</p>
-            <p className="text-[11px] text-text-muted">
+            <p className="text-small text-text-muted">
               Si la app va lenta en este equipo, elegí liviano: quita desenfoques, sombras y animaciones.
               El modo liviano ahora está <strong className="text-text-secondary">{active ? 'activado' : 'desactivado'}</strong>
               {setting === 'auto' && (weak ? ' (este equipo se detectó como justo de recursos).' : ' (este equipo anda bien con todos los efectos).')}
@@ -39,7 +39,7 @@ export const LiteModeCard: React.FC = () => {
             <button key={o.value} type="button" role="radio" aria-checked={setting === o.value} onClick={() => writeLiteSetting(o.value)}
               className={`text-left rounded-lg border p-2.5 transition-colors ${setting === o.value ? 'border-primary bg-primary/10' : 'border-border bg-surface-2 hover:border-primary/50'}`}>
               <span className="block text-xs font-semibold text-text-primary">{o.label}</span>
-              <span className="block text-[11px] text-text-muted leading-snug">{o.help}</span>
+              <span className="block text-small text-text-muted leading-snug">{o.help}</span>
             </button>
           ))}
         </div>

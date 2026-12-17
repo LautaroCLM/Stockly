@@ -42,17 +42,17 @@ export const MachinesTable: React.FC<MachinesTableProps> = ({ machines, costs, o
             <tr key={m.id} className={`border-b border-border/60 last:border-0 ${m.status === 'inactive' ? 'opacity-60' : ''}`}>
               <td className="p-3">
                 <p className="text-text-primary font-medium">{m.name}</p>
-                <p className="text-[11px] text-text-muted">{detail}</p>
+                <p className="text-small text-text-muted">{detail}</p>
               </td>
               <td className="p-3">
-                <span className={`px-2 py-0.5 rounded-full border text-[11px] ${STATUS_STYLE[m.status]}`}>{MACHINE_STATUS_LABELS[m.status]}</span>
+                <span className={`px-2 py-0.5 rounded-full border text-small ${STATUS_STYLE[m.status]}`}>{MACHINE_STATUS_LABELS[m.status]}</span>
               </td>
               <td className="p-3 text-right tabular-nums text-text-secondary">{formatCurrency(c?.fuelTotal ?? 0)}</td>
               <td className="p-3 text-right tabular-nums text-text-secondary">{formatCurrency(c?.maintenanceTotal ?? 0)}</td>
               <td className="p-3 text-right tabular-nums text-text-secondary">{formatCurrency(c?.otherTotal ?? 0)}</td>
               <td className="p-3 text-right tabular-nums font-bold text-text-primary">
                 {formatCurrency(c?.total ?? 0)}
-                <span className="block text-[10px] font-normal text-text-muted">{c?.expensesCount ?? 0} {c?.expensesCount === 1 ? 'gasto' : 'gastos'}</span>
+                <span className="block text-tiny font-normal text-text-muted">{c?.expensesCount ?? 0} {c?.expensesCount === 1 ? 'gasto' : 'gastos'}</span>
               </td>
               <td className="p-3 text-right">
                 {canEdit && (

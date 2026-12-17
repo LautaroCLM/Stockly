@@ -125,14 +125,14 @@ const ProductFormModalBody: React.FC<ProductFormModalProps> = ({
 
         <div className="space-y-1">
           <label htmlFor="product-description" className="text-xs font-semibold text-text-secondary">
-            Descripción o Especificaciones Técnicas <span className="text-text-muted text-[11px]">(Opcional)</span>
+            Descripción o Especificaciones Técnicas <span className="text-text-muted text-small">(Opcional)</span>
           </label>
           <textarea id="product-description" rows={2} value={values.description} onChange={(e) => change('description', e.target.value)}
             placeholder="Detalles sobre marca, compatibilidad, garantía o ubicación física en depósito..."
             className="w-full p-2.5 text-xs bg-surface-2 border border-border focus:border-primary rounded-lg text-text-primary focus:outline-none resize-none" />
         </div>
 
-        <div className="p-2.5 rounded-lg bg-surface-2/40 border border-border/50 text-[11px] text-text-muted flex items-start gap-2">
+        <div className="p-2.5 rounded-lg bg-surface-2/40 border border-border/50 text-small text-text-muted flex items-start gap-2">
           <Info size={13} className="shrink-0 mt-0.5 text-primary" />
           <span>
             <strong>Existencias físicas:</strong> El stock actual no se modifica desde este formulario.

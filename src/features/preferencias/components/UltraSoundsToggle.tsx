@@ -13,10 +13,10 @@ export const UltraSoundsToggle: React.FC = () => {
       <Icon size={16} className={enabled ? 'text-primary' : 'text-text-muted'} />
       <div className="flex-1 min-w-0">
         <p className="text-xs font-semibold text-text-primary">Sonidos al presionar</p>
-        <p className="text-[11px] text-text-muted">Un "tic" suave en cada botón. Solo en modo ultra.</p>
+        <p className="text-small text-text-muted">Un "tic" suave en cada botón. Solo en modo ultra.</p>
       </div>
       <button type="button" data-sound="none" onClick={() => playUiSound('success', { force: true })}
-        className="text-[11px] font-medium text-text-secondary hover:text-text-primary px-2 py-1 rounded-md hover:bg-surface">
+        className="text-small font-medium text-text-secondary hover:text-text-primary px-2 py-1 rounded-md hover:bg-surface">
         Probar
       </button>
       <button type="button" role="switch" aria-checked={enabled} aria-label="Sonidos al presionar"

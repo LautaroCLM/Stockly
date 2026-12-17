@@ -48,7 +48,7 @@ export const MembersTable: React.FC<MembersTableProps> = ({
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-surface-2/60 text-text-muted uppercase tracking-wider font-semibold border-b border-border text-[10px]">
+                <thead className="bg-surface-2/60 text-text-muted uppercase tracking-wider font-semibold border-b border-border text-tiny">
                   <tr>
                     <th className="py-3 px-4">Colaborador / Identidad</th>
                     <th className="py-3 px-4">Rol Asignado</th>
@@ -71,19 +71,19 @@ export const MembersTable: React.FC<MembersTableProps> = ({
                           <div className="flex items-center gap-2">
                             <span className="font-semibold text-text-primary">{displayName}</span>
                             {isSelf && (
-                              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-surface-3 text-text-muted border border-border">
+                              <span className="text-tiny font-mono px-1.5 py-0.2 rounded bg-surface-3 text-text-muted border border-border">
                                 Tú
                               </span>
                             )}
                           </div>
-                          <span className="text-[11px] text-text-muted font-mono block">
+                          <span className="text-small text-text-muted font-mono block">
                             {m.email ?? `UUID: ${m.userId.substring(0, 18)}...`}
                           </span>
                         </td>
 
                         <td className="py-3 px-4">
                           <span
-                            className={`text-[11px] font-mono font-medium px-2 py-0.5 rounded border ${
+                            className={`text-small font-mono font-medium px-2 py-0.5 rounded border ${
                               m.role === 'master_admin'
                                 ? 'bg-primary/20 text-primary-light border-primary/40'
                                 : 'bg-surface-3 text-text-secondary border-border'
@@ -112,7 +112,7 @@ export const MembersTable: React.FC<MembersTableProps> = ({
                         {isMasterAdmin && (
                           <td className="py-3 px-4 text-right">
                             {isSelf ? (
-                              <span className="text-[11px] text-text-muted italic">
+                              <span className="text-small text-text-muted italic">
                                 Cuenta activa
                               </span>
                             ) : m.isActive ? (

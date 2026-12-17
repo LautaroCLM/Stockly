@@ -75,7 +75,7 @@ export const CloseCashModal: React.FC<CloseCashModalProps> = ({ summary, onClose
           {STEPS.map((label, i) => (
             <li key={label} aria-current={i === step ? 'step' : undefined} className="flex-1 space-y-1">
               <div className={`h-1 rounded-full transition-colors duration-300 ${i <= step ? 'bg-primary' : 'bg-surface-3'}`} />
-              <span className={`text-[10px] font-semibold ${i === step ? 'text-primary' : 'text-text-muted'}`}>{i + 1}. {label}</span>
+              <span className={`text-tiny font-semibold ${i === step ? 'text-primary' : 'text-text-muted'}`}>{i + 1}. {label}</span>
             </li>
           ))}
         </ol>

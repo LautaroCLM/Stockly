@@ -44,11 +44,11 @@ export const InvitationTokenView: React.FC<InvitationTokenViewProps> = ({ token,
           </button>
         </div>
         {copyState === 'failed' && (
-          <p className="text-[11px] text-warning">No se pudo copiar automáticamente. Seleccioná el texto y copialo a mano.</p>
+          <p className="text-small text-warning">No se pudo copiar automáticamente. Seleccioná el texto y copialo a mano.</p>
         )}
       </div>
 
-      <div className="p-3 rounded-xl bg-surface-2/60 border border-border/80 text-[11px] text-text-muted space-y-1.5">
+      <div className="p-3 rounded-xl bg-surface-2/60 border border-border/80 text-small text-text-muted space-y-1.5">
         <div className="flex items-center gap-1.5 text-text-secondary font-medium">
           <Info size={13} className="text-primary shrink-0" />
           <span>Instrucciones de entrega</span>

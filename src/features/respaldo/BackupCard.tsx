@@ -41,8 +41,8 @@ export const BackupCard: React.FC<{ company: Company }> = ({ company }) => {
           <label key={o.id} className={`flex items-start gap-2.5 rounded-lg border p-2.5 cursor-pointer ${selected.includes(o.id) ? 'border-primary/50 bg-primary/5' : 'border-border bg-surface-2'}`}>
             <input type="checkbox" checked={selected.includes(o.id)} onChange={() => toggle(o.id)} className="mt-0.5 accent-[rgb(var(--c-primary))]" />
             <span>
-              <span className="block text-xs font-semibold text-text-primary">{o.label}{o.sensitive && <span className="ml-1.5 text-[10px] font-normal text-warning">datos personales</span>}</span>
-              <span className="block text-[11px] text-text-muted">{o.hint}</span>
+              <span className="block text-xs font-semibold text-text-primary">{o.label}{o.sensitive && <span className="ml-1.5 text-tiny font-normal text-warning">datos personales</span>}</span>
+              <span className="block text-small text-text-muted">{o.hint}</span>
             </span>
           </label>
         ))}
@@ -63,14 +63,14 @@ export const BackupCard: React.FC<{ company: Company }> = ({ company }) => {
           <div className="h-2 rounded-full bg-surface-2 overflow-hidden" role="progressbar" aria-valuemin={0} aria-valuemax={state.total} aria-valuenow={state.done}>
             <div className="h-full bg-primary transition-all" style={{ width: `${Math.round((state.done / state.total) * 100)}%` }} />
           </div>
-          <p className="text-[11px] text-text-muted">{state.label} ({state.done} de {state.total})</p>
+          <p className="text-small text-text-muted">{state.label} ({state.done} de {state.total})</p>
         </div>
       )}
       {state.status === 'done' && <p role="status" className="text-xs text-emerald-400">{state.message}</p>}
       {state.status === 'error' && <p role="alert" className="text-xs text-danger">{state.message}</p>}
 
       <div className="flex items-center justify-between gap-3">
-        <p className="text-[11px] text-text-muted">Cada descarga queda registrada en la Auditoría.</p>
+        <p className="text-small text-text-muted">Cada descarga queda registrada en la Auditoría.</p>
         <Button disabled={running || selected.length === 0} onClick={() => void run(selected, period)}>
           {running ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />}<span>Descargar respaldo</span>
         </Button>

@@ -3,7 +3,7 @@ import type { ArcaEnvironment } from '../types';
 
 /** Pasos que hay que hacer en la web de ARCA con clave fiscal (Stockly no puede hacerlos). */
 export const ArcaCertificateHelp: React.FC<{ environment: ArcaEnvironment }> = ({ environment }) => (
-  <details className="rounded-lg border border-border bg-surface-2/40 text-[11px] text-text-secondary">
+  <details className="rounded-lg border border-border bg-surface-2/40 text-small text-text-secondary">
     <summary className="cursor-pointer select-none p-2.5 font-semibold text-text-primary">
       Cómo obtener el certificado en ARCA
     </summary>

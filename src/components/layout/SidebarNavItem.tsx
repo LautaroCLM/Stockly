@@ -68,7 +68,7 @@ export const SidebarNavItem: React.FC<SidebarNavItemProps> = ({ item, isActive, 
           <Badge
             variant={item.badgeVariant || 'neutral'}
             size="sm"
-            className="text-[10px] px-1.5 py-0 shrink-0"
+            className="text-tiny px-1.5 py-0 shrink-0"
           >
             {item.badge}
           </Badge>

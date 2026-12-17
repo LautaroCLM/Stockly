@@ -33,26 +33,26 @@ export const MovementRow: React.FC<{ movement: StockMovement; showWarehouse?: bo
       <td className="py-3 px-3">
         <div className="flex flex-col min-w-0 max-w-xs">
           <span className="font-medium text-text-primary truncate">{mov.productName}</span>
-          <span className="font-mono text-[11px] text-text-muted">{mov.productSku}</span>
+          <span className="font-mono text-small text-text-muted">{mov.productSku}</span>
         </div>
       </td>
       <td className="py-3 px-3">
         <Badge variant={reason.badge} size="sm">{reason.label}</Badge>
-        {showWarehouse && mov.warehouseName && <div className="text-[10px] text-text-muted mt-0.5">{mov.warehouseName}</div>}
+        {showWarehouse && mov.warehouseName && <div className="text-tiny text-text-muted mt-0.5">{mov.warehouseName}</div>}
       </td>
       <td className="py-3 px-3 text-right font-mono font-bold tabular-nums">
         <span className={isIncrease ? 'text-emerald-400' : 'text-danger'}>
           {isIncrease ? '+' : '-'}{mov.quantity}
         </span>
       </td>
-      <td className="py-3 px-3 text-center font-mono text-[11px] tabular-nums text-text-muted">
+      <td className="py-3 px-3 text-center font-mono text-small tabular-nums text-text-muted">
         <span>{mov.previousStock}</span>
         <span className="mx-1 text-text-muted/60">&rarr;</span>
         <span className={`font-bold ${mov.newStock < 0 ? 'text-danger font-extrabold' : 'text-text-primary'}`}>{mov.newStock}</span>
       </td>
       <td className="py-3 px-3">
         {reference ? (
-          <span className="inline-flex items-center gap-1 font-mono text-[11px] px-2 py-0.5 rounded bg-surface-2 text-text-secondary border border-border">
+          <span className="inline-flex items-center gap-1 font-mono text-small px-2 py-0.5 rounded bg-surface-2 text-text-secondary border border-border">
             <FileText size={11} className="text-text-muted" />
             {reference}
           </span>
@@ -60,13 +60,13 @@ export const MovementRow: React.FC<{ movement: StockMovement; showWarehouse?: bo
           <span className="text-text-muted">—</span>
         )}
       </td>
-      <td className="py-3 px-3 text-[11px] text-text-secondary whitespace-nowrap">
+      <td className="py-3 px-3 text-small text-text-secondary whitespace-nowrap">
         <span className="inline-flex items-center gap-1">
           <User size={11} className="text-text-muted" />
           <span>{mov.createdBy || 'Usuario'}</span>
         </span>
       </td>
-      <td className="py-3 px-4 text-[11px] text-text-muted max-w-xs truncate">{mov.notes || '—'}</td>
+      <td className="py-3 px-4 text-small text-text-muted max-w-xs truncate">{mov.notes || '—'}</td>
     </tr>
   );
 };

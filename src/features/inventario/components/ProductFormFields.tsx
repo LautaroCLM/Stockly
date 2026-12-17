@@ -41,7 +41,7 @@ export const ProductIdentityFields: React.FC<{
       </div>
       <div className="space-y-1">
         <label htmlFor="product-barcode" className={LABEL}>
-          Código de Barras <span className="text-text-muted text-[11px]">(Opcional)</span>
+          Código de Barras <span className="text-text-muted text-small">(Opcional)</span>
         </label>
         <input id="product-barcode" type="text" value={values.barcode} onChange={(e) => onChange('barcode', e.target.value)}
           placeholder="Ej. 7791234567890" className={`${FIELD} font-mono`} />
@@ -56,22 +56,22 @@ export const ProductIdentityFields: React.FC<{
             ))}
           </select>
         ) : (
-          <div className="p-2 bg-warning/10 border border-warning/30 rounded-lg text-[11px] text-warning leading-snug">
+          <div className="p-2 bg-warning/10 border border-warning/30 rounded-lg text-small text-warning leading-snug">
             No hay categorías registradas. Debe crear una desde el botón &quot;Categorías&quot;.
           </div>
         )}
-        <p className="text-[10px] text-text-muted">Para crear o editar categorías, use el módulo &quot;Categorías&quot; del inventario.</p>
+        <p className="text-tiny text-text-muted">Para crear o editar categorías, use el módulo &quot;Categorías&quot; del inventario.</p>
       </div>
       {suppliers.length > 0 && (
         <div className="space-y-1">
           <label htmlFor="product-supplier" className={LABEL}>
-            Proveedor habitual <span className="text-text-muted text-[11px]">(Opcional)</span>
+            Proveedor habitual <span className="text-text-muted text-small">(Opcional)</span>
           </label>
           <select id="product-supplier" value={values.supplierId} onChange={(e) => onChange('supplierId', e.target.value)} className={`${FIELD} cursor-pointer`}>
             <option value="">Sin proveedor</option>
             {suppliers.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
           </select>
-          <p className="text-[10px] text-text-muted">Se usa para armar los pedidos de reposición por proveedor.</p>
+          <p className="text-tiny text-text-muted">Se usa para armar los pedidos de reposición por proveedor.</p>
         </div>
       )}
     </div>
@@ -124,7 +124,7 @@ export const ProductVatField: React.FC<{ values: ProductFormValues; onChange: Ch
     <select id="product-vat" value={values.vatRate} onChange={(e) => onChange('vatRate', e.target.value)} className={`${FIELD} !w-40 cursor-pointer`}>
       {VAT_RATES.map((rate) => <option key={rate} value={String(rate)}>{formatVatRate(rate)}</option>)}
     </select>
-    <p className="text-[10px] text-text-muted">El precio de venta ya incluye este IVA. Se discrimina en las facturas A y B.</p>
+    <p className="text-tiny text-text-muted">El precio de venta ya incluye este IVA. Se discrimina en las facturas A y B.</p>
   </div>
 );
 
@@ -134,7 +134,7 @@ export const ProductExpiryField: React.FC<{ values: ProductFormValues; onChange:
     <input type="checkbox" checked={values.tracksExpiry} onChange={(e) => onChange('tracksExpiry', e.target.checked)} className="mt-0.5 accent-primary" />
     <span className="space-y-0.5">
       <span className="block text-xs font-semibold text-text-primary">Controla vencimiento</span>
-      <span className="block text-[10px] text-text-muted">
+      <span className="block text-tiny text-text-muted">
         Cada compra pide fecha de vencimiento y las ventas descuentan primero lo que vence antes.
         {hasStock && values.tracksExpiry && ' El stock actual queda "sin fecha"; podés cargarle la fecha en Inventario → Vencimientos.'}
       </span>
@@ -163,7 +163,7 @@ export const MarginBox: React.FC<{ costPrice: string; salePrice: string }> = ({ 
         </span>
       </div>
       {isNegativeMargin && (
-        <div className="pt-2 border-t border-border/50 text-[11px] text-amber-400 flex items-center gap-1.5">
+        <div className="pt-2 border-t border-border/50 text-small text-amber-400 flex items-center gap-1.5">
           <AlertTriangle size={13} className="shrink-0" />
           <span>Atención: El costo de compra supera el precio de venta (Margen negativo).</span>
         </div>

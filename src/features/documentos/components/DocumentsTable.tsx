@@ -28,7 +28,7 @@ export const DocumentsTable: React.FC<DocumentsTableProps> = ({ documents, onOpe
               <button onClick={() => onOpen(doc)} className="text-left focus:outline-none focus-visible:underline">
                 <span className="font-semibold text-text-primary">{DOC_TYPE_LABELS[doc.type]}</span>{' '}
                 <span className="text-text-secondary tabular-nums">{formatDocumentNumber(doc.pointOfSale, doc.number)}</span>
-                {doc.status === 'voided' && <span className="ml-2 px-1.5 py-0.5 rounded bg-danger/10 border border-danger/25 text-danger text-[10px] font-bold">ANULADO</span>}
+                {doc.status === 'voided' && <span className="ml-2 px-1.5 py-0.5 rounded bg-danger/10 border border-danger/25 text-danger text-tiny font-bold">ANULADO</span>}
               </button>
             </td>
             <td className="p-3 text-text-secondary">{formatDateShort(doc.issueDate)}</td>

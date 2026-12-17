@@ -42,7 +42,7 @@ export const PricePreviewTable: React.FC<PricePreviewTableProps> = ({ rows, excl
                   </td>
                   <td className="p-2.5">
                     <span className="block text-text-primary font-medium">{row.name}</span>
-                    <span className="block text-[10px] text-text-muted">{row.sku}</span>
+                    <span className="block text-tiny text-text-muted">{row.sku}</span>
                   </td>
                   <td className="p-2.5 text-right tabular-nums text-text-secondary">{formatCurrency(row.oldPrice)}</td>
                   <td className="p-2.5 text-right tabular-nums font-bold text-text-primary">{formatCurrency(row.newPrice)}</td>

@@ -4,7 +4,7 @@ import { Keyboard, X } from 'lucide-react';
 import { ModalFrame } from '@/components/motion/ModalFrame';
 import { SHORTCUT_GROUPS, isHelpKey } from '../shortcutsHelp';
 
-const KEY = 'inline-flex items-center justify-center min-w-[1.5rem] h-6 px-1.5 rounded-md border border-border bg-surface-2 text-[11px] font-semibold text-text-primary';
+const KEY = 'inline-flex items-center justify-center min-w-[1.5rem] h-6 px-1.5 rounded-md border border-border bg-surface-2 text-small font-semibold text-text-primary';
 
 interface Props {
   isOpen: boolean;
@@ -42,7 +42,7 @@ export const ShortcutsHelpModal: React.FC<Props> = ({ isOpen, setOpen }) => {
           <div className="min-h-0 flex-1 overflow-y-auto p-6 space-y-5">
             {SHORTCUT_GROUPS.map((group) => (
               <section key={group.title} className="space-y-2">
-                <h3 className="text-[10px] font-semibold tracking-wider uppercase text-text-muted">{group.title}</h3>
+                <h3 className="text-tiny font-semibold tracking-wider uppercase text-text-muted">{group.title}</h3>
                 <ul className="space-y-1.5">
                   {group.items.map((item) => (
                     <li key={item.label} className="flex items-center justify-between gap-4 text-xs">

@@ -54,7 +54,7 @@ export const CommissionsTable: React.FC<Props> = ({ summaries, canPay, onPay }) 
                         <HandCoins size={13} /><span>Pagar</span>
                       </Button>
                     ) : s.paid !== 0 && s.pending !== 0 ? (
-                      <span className="text-[10px] text-text-muted" title="Elegí solo las fechas sin pagar para pagar el resto">Pago parcial</span>
+                      <span className="text-tiny text-text-muted" title="Elegí solo las fechas sin pagar para pagar el resto">Pago parcial</span>
                     ) : s.paid !== 0 ? <Badge variant="success" size="sm">Pagado</Badge> : null}
                   </td>
                 )}

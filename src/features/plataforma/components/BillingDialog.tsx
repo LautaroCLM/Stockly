@@ -34,7 +34,7 @@ export const BillingDialog: React.FC<BillingDialogProps> = ({ company, onClose, 
       <input type="radio" name="billing-mode" checked={mode === value} onChange={() => setMode(value)} className="mt-0.5" />
       <span className="space-y-0.5">
         <span className="block text-xs font-semibold text-text-primary">{label}</span>
-        <span className="block text-[11px] text-text-muted">{help}</span>
+        <span className="block text-small text-text-muted">{help}</span>
       </span>
     </label>
   );
@@ -67,7 +67,7 @@ export const BillingDialog: React.FC<BillingDialogProps> = ({ company, onClose, 
         </label>
       )}
       {company.billingMode === 'exempt' && mode === 'monthly' && (
-        <p className="text-[11px] text-warning">
+        <p className="text-small text-warning">
           Si no registrás un pago, la empresa se bloquea cuando pasen los días de gracia desde hoy.
         </p>
       )}

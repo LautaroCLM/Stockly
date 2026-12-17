@@ -89,7 +89,7 @@ export const SplitPaymentPanel: React.FC<SplitPaymentPanelProps> = ({ allowCredi
       <div className="space-y-2">
         {splits.map((split, idx) => (
           <div key={split.id} className="p-3 bg-surface-2 border border-border rounded-xl flex items-center gap-2">
-            <span className="text-[11px] font-mono text-text-muted w-5">#{idx + 1}</span>
+            <span className="text-small font-mono text-text-muted w-5">#{idx + 1}</span>
             <select value={split.method} onChange={(e) => onUpdate(split.id, { method: e.target.value as PaymentMethod })}
               className="h-8 px-2 text-xs bg-surface-3 border border-border rounded-lg text-text-primary focus:outline-none flex-1">
               {optionsFor(allowCreditAccount).map((opt) => (

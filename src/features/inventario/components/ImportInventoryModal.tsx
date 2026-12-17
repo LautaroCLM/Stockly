@@ -148,7 +148,7 @@ const ImportInventoryModalBody: React.FC<ImportInventoryModalProps> = ({ onClose
                 onChange={(e) => { void loadFile(e.target.files?.[0]); e.target.value = ''; }} />
               <Button variant="primary" size="sm" disabled={isReading} onClick={() => fileInputRef.current?.click()}>Elegir archivo</Button>
             </div>
-            <p className="text-[11px] text-text-muted leading-relaxed">
+            <p className="text-small text-text-muted leading-relaxed">
               Consejo: exportá tu inventario actual, editalo en Excel (agregá filas o cambiá el stock) e importalo de nuevo.
               Después vas a poder elegir qué columnas importar.
             </p>
@@ -185,7 +185,7 @@ const ImportInventoryModalBody: React.FC<ImportInventoryModalProps> = ({ onClose
             <div className="h-2 rounded-full bg-surface-2 overflow-hidden" role="progressbar" aria-valuemin={0} aria-valuemax={progress.total} aria-valuenow={progress.done}>
               <div className="h-full bg-primary transition-all" style={{ width: `${Math.round((progress.done / progress.total) * 100)}%` }} />
             </div>
-            <p className="text-[11px] text-text-muted">Importando… {progress.done.toLocaleString('es-AR')} de {progress.total.toLocaleString('es-AR')} productos. No cierres esta ventana.</p>
+            <p className="text-small text-text-muted">Importando… {progress.done.toLocaleString('es-AR')} de {progress.total.toLocaleString('es-AR')} productos. No cierres esta ventana.</p>
           </div>
         )}
 

@@ -60,7 +60,7 @@ export const TodayTab: React.FC<TodayTabProps> = ({ employees, schedules, today,
             <div key={employee.id} className="p-3.5 flex flex-wrap items-center gap-3 text-xs">
               <div className="flex-1 min-w-[180px]">
                 <p className="font-semibold text-text-primary">{employee.fullName}</p>
-                <p className="text-[11px] text-text-muted">
+                <p className="text-small text-text-muted">
                   {employee.jobTitle && `${employee.jobTitle} · `}Hoy: {scheduleText ?? 'no tiene horario'}
                 </p>
               </div>

@@ -21,7 +21,7 @@ export const InvoicePreview: React.FC<{ invoice: InvoiceDetail }> = ({ invoice }
         </p>
       )}
       <div className="p-3 rounded-lg bg-surface-2 border border-border space-y-1">
-        <div className="text-[11px] uppercase tracking-wider text-text-muted">Receptor</div>
+        <div className="text-small uppercase tracking-wider text-text-muted">Receptor</div>
         <div className="font-semibold text-text-primary">{invoice.receiverName}</div>
         <div className="text-text-secondary">
           {[doc, CUSTOMER_VAT_CONDITION_LABELS[toCustomerVatCondition(invoice.receiverVatCondition)]].filter(Boolean).join(' · ')}
@@ -37,7 +37,7 @@ export const InvoicePreview: React.FC<{ invoice: InvoiceDetail }> = ({ invoice }
         <Line label="Total" value={formatCurrency(invoice.totalAmount)} strong />
       </div>
       {invoice.environment === 'homologacion' && (
-        <p className="text-[11px] text-warning">Ambiente de prueba (homologación): el comprobante no tiene validez fiscal.</p>
+        <p className="text-small text-warning">Ambiente de prueba (homologación): el comprobante no tiene validez fiscal.</p>
       )}
     </div>
   );

@@ -98,7 +98,7 @@ export const ListPricesTable: React.FC<Props> = ({ products, prices, canOperate,
           </tbody>
         </table>
       </div>
-      {rows.length === MAX_ROWS && <p className="text-[11px] text-text-muted">Se muestran los primeros {MAX_ROWS}. Buscá para encontrar otros.</p>}
+      {rows.length === MAX_ROWS && <p className="text-small text-text-muted">Se muestran los primeros {MAX_ROWS}. Buscá para encontrar otros.</p>}
     </div>
   );
 };

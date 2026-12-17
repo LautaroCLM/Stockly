@@ -63,7 +63,7 @@ const PurchaseDetailModalBody: React.FC<PurchaseDetailModalProps> = ({
                   {purchase.status === 'completed' ? 'Completada' : 'Cancelada'}
                 </Badge>
               </div>
-              <p className="text-[11px] text-text-muted">
+              <p className="text-small text-text-muted">
                 Registrada el {formatDateShort(purchase.purchaseDate || purchase.createdAt)}
               </p>
             </div>
@@ -82,12 +82,12 @@ const PurchaseDetailModalBody: React.FC<PurchaseDetailModalProps> = ({
           <div className="flex items-start gap-2">
             <Truck size={16} className="text-primary mt-0.5 shrink-0" />
             <div>
-              <span className="text-text-muted block text-[11px]">Proveedor:</span>
+              <span className="text-text-muted block text-small">Proveedor:</span>
               <span className="font-semibold text-text-primary">
                 {purchase.supplier?.name || 'Proveedor no disponible'}
               </span>
               {purchase.supplier?.taxId && (
-                <span className="text-[11px] text-text-muted block">
+                <span className="text-small text-text-muted block">
                   CUIT: {formatCuit(purchase.supplier.taxId)}
                 </span>
               )}
@@ -97,7 +97,7 @@ const PurchaseDetailModalBody: React.FC<PurchaseDetailModalProps> = ({
           <div className="flex items-start gap-2">
             <FileText size={16} className="text-text-muted mt-0.5 shrink-0" />
             <div>
-              <span className="text-text-muted block text-[11px]">Comprobante / Factura:</span>
+              <span className="text-text-muted block text-small">Comprobante / Factura:</span>
               <span className="font-semibold text-text-primary font-mono">
                 {purchase.invoiceNumber || 'Sin número de factura'}
               </span>
@@ -105,7 +105,7 @@ const PurchaseDetailModalBody: React.FC<PurchaseDetailModalProps> = ({
           </div>
 
           {purchase.notes && (
-            <div className="sm:col-span-2 bg-surface-2/40 p-2.5 rounded-lg border border-border/50 text-[11px] text-text-secondary">
+            <div className="sm:col-span-2 bg-surface-2/40 p-2.5 rounded-lg border border-border/50 text-small text-text-secondary">
               <span className="font-semibold text-text-primary">Notas: </span>
               {purchase.notes}
             </div>
@@ -120,7 +120,7 @@ const PurchaseDetailModalBody: React.FC<PurchaseDetailModalProps> = ({
 
           <div className="border border-border rounded-xl overflow-hidden">
             <table className="w-full text-left text-xs">
-              <thead className="bg-surface-2/70 border-b border-border text-[11px] font-semibold text-text-muted uppercase tracking-wider">
+              <thead className="bg-surface-2/70 border-b border-border text-small font-semibold text-text-muted uppercase tracking-wider">
                 <tr>
                   <th className="py-2.5 px-3">Producto</th>
                   <th className="py-2.5 px-3 text-right">Cantidad</th>
@@ -142,11 +142,11 @@ const PurchaseDetailModalBody: React.FC<PurchaseDetailModalProps> = ({
                         <div className="font-medium text-text-primary">
                           {item.product?.name || 'Producto'}
                         </div>
-                        <div className="text-[10px] text-text-muted font-mono">
+                        <div className="text-tiny text-text-muted font-mono">
                           SKU: {item.product?.sku || 'N/A'}
                         </div>
                         {item.expiresOn && (
-                          <div className="text-[10px] text-warning">
+                          <div className="text-tiny text-warning">
                             Vence {formatLotDate(item.expiresOn)}{item.lotCode ? ` · Lote ${item.lotCode}` : ''}
                           </div>
                         )}
@@ -171,7 +171,7 @@ const PurchaseDetailModalBody: React.FC<PurchaseDetailModalProps> = ({
         {/* Footer with totals */}
         <div className="shrink-0 p-4 sm:p-5 border-t border-border bg-surface-2/40 flex items-center justify-between">
           <div>
-            <span className="text-[11px] text-text-muted block">Total de la Compra</span>
+            <span className="text-small text-text-muted block">Total de la Compra</span>
             <span className="text-lg font-bold text-primary font-mono">
               {formatCurrency(purchase.totalAmount)}
             </span>

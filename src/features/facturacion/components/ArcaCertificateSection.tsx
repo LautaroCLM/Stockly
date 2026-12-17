@@ -64,19 +64,19 @@ export const ArcaCertificateSection: React.FC<Props> = ({ companyId, cuit, isMas
     <div className="space-y-3 border-t border-border/60 pt-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-xs font-bold text-text-primary flex items-center gap-1.5"><FileKey2 size={14} /> Certificado digital</h3>
-        <span className="text-[11px] text-text-muted">Ambiente: {ARCA_ENVIRONMENT_LABELS[status.environment]}</span>
+        <span className="text-small text-text-muted">Ambiente: {ARCA_ENVIRONMENT_LABELS[status.environment]}</span>
       </div>
       {arca.error && <p role="alert" className="text-xs text-danger">{arca.error}</p>}
       <p className="text-xs text-text-secondary">{certText}</p>
 
       {status.lastTestAt && (
-        <div className={`p-2.5 rounded-lg border text-[11px] flex items-start gap-2 ${status.lastTestOk ? 'bg-success/10 border-success/30 text-success' : 'bg-danger/10 border-danger/30 text-danger'}`}>
+        <div className={`p-2.5 rounded-lg border text-small flex items-start gap-2 ${status.lastTestOk ? 'bg-success/10 border-success/30 text-success' : 'bg-danger/10 border-danger/30 text-danger'}`}>
           {status.lastTestOk ? <CheckCircle2 size={14} className="shrink-0" /> : <XCircle size={14} className="shrink-0" />}
           <span>{status.lastTestMessage} <span className="opacity-70">({formatDateTime(status.lastTestAt)})</span></span>
         </div>
       )}
       {notice && (
-        <p role="status" className={`text-[11px] ${notice.ok ? 'text-success' : 'text-danger'}`}>{notice.message}</p>
+        <p role="status" className={`text-small ${notice.ok ? 'text-success' : 'text-danger'}`}>{notice.message}</p>
       )}
 
       {isMasterAdmin && (

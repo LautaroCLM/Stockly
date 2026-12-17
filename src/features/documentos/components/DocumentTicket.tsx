@@ -12,7 +12,7 @@ const DIVIDER = 'border-b border-dashed border-black';
  */
 export const DocumentTicket: React.FC<PrintableDocument> = ({ doc, items, company, settings, logo }) => (
   <div id="thermal-receipt"
-    className="bg-white text-black font-mono font-bold text-[11px] leading-snug p-6 rounded-xl border border-zinc-300 shadow-md max-w-[340px] mx-auto print:border-none print:shadow-none print:max-w-full print:p-0">
+    className="bg-white text-black font-mono font-bold text-small leading-snug p-6 rounded-xl border border-zinc-300 shadow-md max-w-[340px] mx-auto print:border-none print:shadow-none print:max-w-full print:p-0">
     <div className={`text-center pb-3 space-y-1.5 ${DIVIDER}`}>
       {logo && <img src={logo} alt="" className="mx-auto max-h-20 max-w-[60%] object-contain grayscale contrast-125" />}
       <div className="text-base font-extrabold uppercase">{company.name}</div>
@@ -27,7 +27,7 @@ export const DocumentTicket: React.FC<PrintableDocument> = ({ doc, items, compan
       {doc.status === 'voided' && (
         <div className="mt-1.5 py-1 border-4 border-black font-extrabold text-sm tracking-widest">
           ANULADO
-          {doc.voidReason && <span className="block text-[11px] tracking-normal">MOTIVO: {doc.voidReason}</span>}
+          {doc.voidReason && <span className="block text-small tracking-normal">MOTIVO: {doc.voidReason}</span>}
         </div>
       )}
     </div>

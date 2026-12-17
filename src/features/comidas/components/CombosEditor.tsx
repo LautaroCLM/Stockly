@@ -40,8 +40,8 @@ export const CombosEditor: React.FC<Props> = ({ companyId, catalog, actions }) =
         ) : (
           <li key={c.id} className={`rounded-xl border border-border bg-surface p-3 flex items-center gap-3 ${c.isActive ? '' : 'opacity-60'}`}>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold text-text-primary truncate">{c.name}{!c.isActive && <span className="ml-2 text-[10px] text-text-muted">Desactivado</span>}</p>
-              <p className="text-[11px] text-text-muted truncate">{c.items.map((i) => `${i.quantity} × ${names.get(i.productId) ?? '?'}`).join(' + ')}</p>
+              <p className="text-sm font-semibold text-text-primary truncate">{c.name}{!c.isActive && <span className="ml-2 text-tiny text-text-muted">Desactivado</span>}</p>
+              <p className="text-small text-text-muted truncate">{c.items.map((i) => `${i.quantity} × ${names.get(i.productId) ?? '?'}`).join(' + ')}</p>
             </div>
             <span className="text-sm font-bold tabular-nums text-primary">{formatCurrency(c.price)}</span>
             <Button variant="ghost" size="sm" onClick={() => setEditing(c.id)}>Editar</Button>

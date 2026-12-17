@@ -19,9 +19,9 @@ const AXIS = 'rgb(var(--c-chart-axis))';
 
 const Kpi: React.FC<{ label: string; value: string; detail?: string; tone?: string }> = ({ label, value, detail, tone }) => (
   <div className="rounded-xl border border-border bg-surface p-4 space-y-1">
-    <p className="text-[11px] font-semibold uppercase tracking-wide text-text-muted">{label}</p>
+    <p className="text-small font-semibold uppercase tracking-wide text-text-muted">{label}</p>
     <p className={`text-lg font-bold tabular-nums ${tone ?? 'text-text-primary'}`}><CountUpText text={value} /></p>
-    {detail && <p className="text-[11px] text-text-muted">{detail}</p>}
+    {detail && <p className="text-small text-text-muted">{detail}</p>}
   </div>
 );
 
@@ -47,7 +47,7 @@ export const ServiceStatsTab: React.FC<ServiceStatsTabProps> = ({ orders, today,
       </div>
       <section className="rounded-xl border border-border bg-surface p-4 space-y-2">
         <h2 className="text-sm font-bold text-text-primary">Facturado y cobrado por mes</h2>
-        <p className="text-[11px] text-text-muted">Por la fecha de cada {itemPlural === 'servicios' ? 'servicio' : 'orden'}; "cobrado" es lo que ya se cobró de esos registros.</p>
+        <p className="text-small text-text-muted">Por la fecha de cada {itemPlural === 'servicios' ? 'servicio' : 'orden'}; "cobrado" es lo que ya se cobró de esos registros.</p>
         <div className="h-72">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={series} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>

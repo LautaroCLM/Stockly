@@ -128,7 +128,7 @@ const PurchaseFormModalBody: React.FC<PurchaseFormModalProps> = ({ isOpen, onClo
             </div>
             <div>
               <h2 className="text-sm sm:text-base font-bold text-text-primary">Registrar Compra a Proveedor</h2>
-              <p className="text-[11px] text-text-muted">Ingreso formal de stock con costos congelados</p>
+              <p className="text-small text-text-muted">Ingreso formal de stock con costos congelados</p>
               <CurrentWarehouseNote label="Entra al depósito" />
             </div>
           </div>
@@ -177,7 +177,7 @@ const PurchaseFormModalBody: React.FC<PurchaseFormModalProps> = ({ isOpen, onClo
 
         <div className="shrink-0 p-4 sm:p-5 border-t border-border bg-surface-2/40 flex items-center justify-between">
           <div>
-            <span className="text-[11px] text-text-muted block">Total a Pagar / Asentar</span>
+            <span className="text-small text-text-muted block">Total a Pagar / Asentar</span>
             <span className="text-lg font-bold text-primary font-mono">{formatCurrency(totalAmount)}</span>
           </div>
           <div className="flex items-center gap-2">

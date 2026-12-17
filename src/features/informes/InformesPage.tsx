@@ -100,7 +100,7 @@ export const InformesPage: React.FC<InformesPageProps> = ({ company, canView }) 
       )}
       {report === 'productos' && (
         <>
-          <p className="text-[11px] text-text-muted">El facturado es el de las líneas de venta, antes de descuentos generales. Solo ventas no anuladas.</p>
+          <p className="text-small text-text-muted">El facturado es el de las líneas de venta, antes de descuentos generales. Solo ventas no anuladas.</p>
           <ReportPanel rows={products.rows} isLoading={products.isLoading} error={products.error} columns={PRODUCT_COLUMNS}
             totals={productTotals(products.rows ?? [])} rowKey={(r) => r.productId} filename={`${stamp}.csv`} onReload={() => void products.reload()}
             emptyText="No se vendieron productos en este período." />

@@ -35,7 +35,7 @@ export const FoodButtonGrid: React.FC<Props> = ({ groups, activeGroupId, onSelec
             <span className="text-sm font-semibold text-text-primary leading-snug line-clamp-2">{item.name}</span>
             <span className="flex items-center justify-between gap-2">
               <span className="text-sm font-bold text-primary tabular-nums">{formatCurrency(item.price)}</span>
-              {item.outOfStock ? <span className="text-[10px] font-semibold text-danger">Sin stock</span>
+              {item.outOfStock ? <span className="text-tiny font-semibold text-danger">Sin stock</span>
                 : item.inKitchen && <ChefHat size={14} className="text-text-muted" aria-label="Se prepara en cocina" />}
             </span>
             {count > 0 && (

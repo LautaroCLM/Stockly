@@ -85,7 +85,7 @@ const RestockModalBody: React.FC<RestockModalProps> = ({ companyName, products, 
           ))
         )}
         {plan.some((g) => !g.supplier) && (
-          <p className="text-[11px] text-text-muted">Los productos sin proveedor habitual quedan juntos: elegí a quién pedirle arriba de esa lista.</p>
+          <p className="text-small text-text-muted">Los productos sin proveedor habitual quedan juntos: elegí a quién pedirle arriba de esa lista.</p>
         )}
       </div>
     </ModalFrame>

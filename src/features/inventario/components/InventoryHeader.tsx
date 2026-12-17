@@ -45,7 +45,7 @@ export const InventoryHeader: React.FC<InventoryHeaderProps> = ({
       <div>
         <div className="flex items-center gap-2">
           <h1 className="text-xl font-bold tracking-tight text-text-primary">Inventario y Venta en Mostrador</h1>
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-surface-2 text-text-muted border border-border">
+          <span className="text-tiny font-mono px-2 py-0.5 rounded-full bg-surface-2 text-text-muted border border-border">
             {companyName}
           </span>
         </div>

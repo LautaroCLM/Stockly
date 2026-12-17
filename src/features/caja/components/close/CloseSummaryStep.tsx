@@ -14,7 +14,7 @@ export const CloseSummaryStep: React.FC<{ summary: CashSummary }> = ({ summary }
           <div key={line.label} className="flex items-start justify-between gap-3 px-3.5 py-2">
             <dt>
               <span className="text-text-secondary">{line.label}</span>
-              {line.hint && <span className="block text-[10px] text-text-muted">{line.hint}</span>}
+              {line.hint && <span className="block text-tiny text-text-muted">{line.hint}</span>}
             </dt>
             <dd className="tabular-nums text-text-primary">{line.sign === '-' ? '−' : line.sign}{formatCurrency(line.amount)}</dd>
           </div>
@@ -26,7 +26,7 @@ export const CloseSummaryStep: React.FC<{ summary: CashSummary }> = ({ summary }
       </dl>
       {otherPayments.length > 0 && (
         <div className="rounded-xl border border-border px-3.5 py-2.5 space-y-1">
-          <p className="text-[11px] font-semibold text-text-secondary">Cobrado por otros medios (no está en el cajón)</p>
+          <p className="text-small font-semibold text-text-secondary">Cobrado por otros medios (no está en el cajón)</p>
           {otherPayments.map(([method, amount]) => (
             <div key={method} className="flex justify-between text-text-muted">
               <span>{paymentMethodLabel(method)}</span>

@@ -36,7 +36,7 @@ export const ShortcutsRow: React.FC<ShortcutsRowProps> = ({ available, businessT
         );
       })}
       <button type="button" onClick={() => setEditing(true)} aria-label="Personalizar accesos rápidos" title="Personalizar accesos rápidos"
-        className="inline-flex items-center gap-1.5 h-9 px-2.5 rounded-xl text-[11px] text-text-muted hover:text-text-primary">
+        className="inline-flex items-center gap-1.5 h-9 px-2.5 rounded-xl text-small text-text-muted hover:text-text-primary">
         <SlidersHorizontal size={13} /><span className="hidden sm:inline">Personalizar</span>
       </button>
       <ShortcutsEditor isOpen={editing} onClose={() => setEditing(false)} available={available}

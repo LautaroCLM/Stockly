@@ -96,7 +96,7 @@ const MemberActionModalBody: React.FC<MemberActionModalProps> = ({
               <h2 className="text-sm sm:text-base font-bold text-text-primary">
                 {isDeactivate ? 'Desactivar Colaborador' : 'Reactivar Colaborador'}
               </h2>
-              <p className="text-[11px] text-text-muted">
+              <p className="text-small text-text-muted">
                 {member.email || member.fullName || `Usuario ${member.userId.substring(0, 8)}`}
               </p>
             </div>

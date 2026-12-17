@@ -82,7 +82,7 @@ const SupplierFormModalBody: React.FC<SupplierFormModalProps> = ({ isOpen, onClo
             </div>
             <div>
               <h2 className="text-sm sm:text-base font-bold text-text-primary">{supplier ? 'Editar Proveedor' : 'Nuevo Proveedor'}</h2>
-              <p className="text-[11px] text-text-muted">{supplier ? 'Actualizar ficha comercial' : 'Registrar proveedor en la empresa'}</p>
+              <p className="text-small text-text-muted">{supplier ? 'Actualizar ficha comercial' : 'Registrar proveedor en la empresa'}</p>
             </div>
           </div>
           <button type="button" onClick={onClose} disabled={isSubmitting} aria-label="Cerrar"

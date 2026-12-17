@@ -54,7 +54,7 @@ export const ClearInventoryCard: React.FC<{ company: Company }> = ({ company }) 
             <button key={a.mode} type="button" role="radio" aria-checked={mode === a.mode} disabled={running} onClick={() => choose(a.mode)}
               className={`w-full text-left rounded-lg border p-2.5 ${mode === a.mode ? 'border-danger/50 bg-danger/5' : 'border-border bg-surface-2'}`}>
               <span className="block text-xs font-semibold text-text-primary">{a.label}</span>
-              <span className="block text-[11px] text-text-muted">{a.hint}</span>
+              <span className="block text-small text-text-muted">{a.hint}</span>
             </button>
           ))}
         </div>
@@ -64,7 +64,7 @@ export const ClearInventoryCard: React.FC<{ company: Company }> = ({ company }) 
             <p className="text-xs text-text-secondary leading-relaxed">{action.warning}</p>
             {action.needsName && (
               <label className="block space-y-1">
-                <span className="text-[11px] text-text-muted">Para confirmar, escribí el nombre de la empresa: <strong className="text-text-secondary">{company.name}</strong></span>
+                <span className="text-small text-text-muted">Para confirmar, escribí el nombre de la empresa: <strong className="text-text-secondary">{company.name}</strong></span>
                 <input value={typed} onChange={(e) => setTyped(e.target.value)} disabled={running} autoComplete="off" spellCheck={false}
                   className="w-full h-9 rounded-lg border border-border bg-surface-2 px-3 text-sm text-text-primary" />
               </label>
@@ -82,7 +82,7 @@ export const ClearInventoryCard: React.FC<{ company: Company }> = ({ company }) 
             <div className="h-2 rounded-full bg-surface-2 overflow-hidden" role="progressbar" aria-valuemin={0} aria-valuemax={state.total} aria-valuenow={state.done}>
               <div className="h-full bg-primary transition-all" style={{ width: `${state.total > 0 ? Math.round((state.done / state.total) * 100) : 0}%` }} />
             </div>
-            <p className="text-[11px] text-text-muted">Procesando… {state.done.toLocaleString('es-AR')} de {state.total.toLocaleString('es-AR')}. No cierres esta ventana.</p>
+            <p className="text-small text-text-muted">Procesando… {state.done.toLocaleString('es-AR')} de {state.total.toLocaleString('es-AR')}. No cierres esta ventana.</p>
           </div>
         )}
         {state.status === 'done' && (

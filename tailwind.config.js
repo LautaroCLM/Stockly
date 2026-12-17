@@ -9,6 +9,13 @@ export default {
   ],
   theme: {
     extend: {
+      // Textos chicos en rem (no en px) para que crezcan con "Tamaño de la interfaz" (Mis preferencias).
+      // Al 100% miden lo mismo que antes: micro 9px, tiny 10px, small 11px.
+      fontSize: {
+        micro: '0.5625rem',
+        tiny: '0.625rem',
+        small: '0.6875rem',
+      },
       colors: {
         // Valores definidos en src/index.css (tema oscuro y claro)
         bg: 'rgb(var(--c-bg) / <alpha-value>)',

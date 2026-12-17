@@ -17,6 +17,6 @@ export const BackgroundTile: React.FC<BackgroundTileProps> = ({ label, selected,
     }`}>
       {children}
     </span>
-    <span className={`block text-[11px] truncate ${selected ? 'text-text-primary font-semibold' : 'text-text-muted'}`}>{label}</span>
+    <span className={`block text-small truncate ${selected ? 'text-text-primary font-semibold' : 'text-text-muted'}`}>{label}</span>
   </button>
 );

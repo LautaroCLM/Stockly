@@ -38,10 +38,10 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           {...props}
         />
         {error && (
-          <p className="animate-in fade-in slide-in-from-top text-[11px] text-danger font-medium">{error}</p>
+          <p className="animate-in fade-in slide-in-from-top text-small text-danger font-medium">{error}</p>
         )}
         {helperText && !error && (
-          <p className="text-[11px] text-text-muted">{helperText}</p>
+          <p className="text-small text-text-muted">{helperText}</p>
         )}
       </div>
     );

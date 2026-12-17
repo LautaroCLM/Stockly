@@ -114,11 +114,11 @@ const NegativeStockModalBody: React.FC<NegativeStockModalProps> = ({
               <span>Impacto operativo del cambio:</span>
             </p>
             {targetValue ? (
-              <p className="text-text-secondary text-[11px]">
+              <p className="text-text-secondary text-small">
                 Al activar esta política, el sistema <strong className="text-amber-400">admitirá saldos bajo cero</strong>. Las ventas y movimientos de egreso no serán bloqueados aunque las existencias registradas sean inferiores a la cantidad demandada.
               </p>
             ) : (
-              <p className="text-text-secondary text-[11px]">
+              <p className="text-text-secondary text-small">
                 Al desactivar esta política, el sistema pasa a modo <strong className="text-emerald-400">estricto</strong>. Las operaciones de checkout o egresos que excedan las existencias físicas disponibles en catálogo serán <strong className="text-text-primary">rechazadas inmediatamente por la base de datos</strong>.
               </p>
             )}
@@ -128,7 +128,7 @@ const NegativeStockModalBody: React.FC<NegativeStockModalProps> = ({
           <div className="space-y-1.5">
             <label className="text-xs font-semibold text-text-primary flex items-center justify-between">
               <span>Motivo justificatorio (Auditoría)</span>
-              <span className="text-[10px] text-danger font-medium">* Requerido</span>
+              <span className="text-tiny text-danger font-medium">* Requerido</span>
             </label>
             <textarea
               value={reason}
@@ -139,7 +139,7 @@ const NegativeStockModalBody: React.FC<NegativeStockModalProps> = ({
               disabled={isSubmitting}
               className="w-full bg-surface-2 border border-border rounded-xl p-3 text-xs text-text-primary placeholder:text-text-muted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors resize-none"
             />
-            <p className="text-[10px] text-text-muted">
+            <p className="text-tiny text-text-muted">
               Este motivo quedará asentado en el registro inmutable de auditoría corporativa (<span className="font-mono">audit_log</span>).
             </p>
           </div>

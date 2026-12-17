@@ -54,7 +54,7 @@ export const PaymentsDialog: React.FC<PaymentsDialogProps> = ({ company, today, 
   return (
     <PlatformDialog title="Pagos de mensualidad" subtitle={company.name} onClose={onClose} isBusy={isBusy} error={error}>
       {company.billingMode === 'exempt' && (
-        <p className="text-[11px] text-text-muted">La empresa es exenta: los pagos se guardan, pero no cambian su acceso.</p>
+        <p className="text-small text-text-muted">La empresa es exenta: los pagos se guardan, pero no cambian su acceso.</p>
       )}
       <PaymentForm
         companyId={company.id}

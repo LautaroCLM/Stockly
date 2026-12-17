@@ -62,3 +62,23 @@ html.lite .sidebar-island {
     animation: none;
   }
 }
+
+/* Búsqueda del encabezado: se adapta a su propio ancho (con la interfaz agrandada o en pantallas
+   angostas): primero esconde el atajo Ctrl K y, si sigue sin entrar, queda solo la lupa en un círculo. */
+.header-search {
+  container-type: inline-size;
+}
+@container (max-width: 15rem) {
+  .header-search kbd {
+    display: none;
+  }
+}
+@container (max-width: 7rem) {
+  .header-search .search-label {
+    display: none;
+  }
+  .header-search button {
+    justify-content: center;
+    padding: 0;
+  }
+}

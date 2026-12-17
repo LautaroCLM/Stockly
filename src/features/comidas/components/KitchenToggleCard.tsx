@@ -45,8 +45,8 @@ export const KitchenToggleCard: React.FC<Props> = ({ company }) => {
         </div>
         <Switch checked={enabled} onChange={() => void toggle()} label="Usar comanda de cocina" disabled={!isMasterAdmin || isSaving} />
       </div>
-      {isSaving && <p className="text-[11px] text-text-muted"><Loader2 size={11} className="inline animate-spin mr-1" />Guardando…</p>}
-      {!isMasterAdmin && <p className="text-[11px] text-text-muted">Solo el administrador puede cambiarlo.</p>}
+      {isSaving && <p className="text-small text-text-muted"><Loader2 size={11} className="inline animate-spin mr-1" />Guardando…</p>}
+      {!isMasterAdmin && <p className="text-small text-text-muted">Solo el administrador puede cambiarlo.</p>}
       {error && <p role="alert" className="text-xs text-danger">{error}</p>}
     </section>
   );

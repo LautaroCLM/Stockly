@@ -102,7 +102,7 @@ const InviteUserModalBody: React.FC<InviteUserModalProps> = ({
               <h2 className="text-sm sm:text-base font-bold text-text-primary">
                 Invitar Colaborador
               </h2>
-              <p className="text-[11px] text-text-muted">
+              <p className="text-small text-text-muted">
                 Generá un código de invitación para tu equipo
               </p>
             </div>
