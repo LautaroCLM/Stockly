@@ -21,16 +21,19 @@ html.ultra {
   --ambient-dots: rgb(255 255 255 / 0.045);
   --ambient-strength: 1;
 }
+/* Tema claro: el vidrio blanco necesita color detrás y bordes nítidos para notarse
+   (ver el bloque "Tema claro" al final del archivo) */
 html.ultra.light {
-  --glass-fill: rgb(255 255 255 / 0.5);
-  --glass-fill-strong: rgb(255 255 255 / 0.72);
-  --glass-nested: rgb(255 255 255 / 0.35);
-  --glass-edge: rgb(255 255 255 / 0.7);
-  --glass-highlight: rgb(255 255 255 / 0.9);
-  --glass-sheen: linear-gradient(135deg, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0) 50%);
-  --glass-shadow: 0 10px 40px -14px rgb(30 41 59 / 0.22);
-  --ambient-dots: rgb(15 23 42 / 0.05);
-  --ambient-strength: 0.6;
+  --glass-fill: rgb(255 255 255 / 0.42);
+  --glass-fill-strong: rgb(255 255 255 / 0.7);
+  --glass-nested: rgb(255 255 255 / 0.45);
+  --glass-edge: rgb(255 255 255 / 0.95);
+  --glass-highlight: rgb(255 255 255 / 1);
+  --glass-sheen: linear-gradient(135deg, rgb(255 255 255 / 0.65), rgb(255 255 255 / 0.05) 55%);
+  --glass-shadow: 0 12px 36px -12px rgb(var(--c-primary) / 0.22), 0 2px 6px rgb(15 23 42 / 0.05);
+  --glass-blur: blur(20px) saturate(180%);
+  --glass-blur-strong: blur(28px) saturate(190%);
+  --ambient-dots: rgb(15 23 42 / 0.07);
 }
 
 /* Fondo ambiental: un solo elemento fijo, sin filtros ni animación */
@@ -103,4 +106,27 @@ html.ultra .glass-panel {
 /* El fondo de las ventanas oscurece menos: se ve la pantalla desenfocada detrás del vidrio */
 html.ultra .modal-overlay {
   background-color: rgb(0 0 0 / 0.45);
+}
+
+/* ---------------------------------------------------------------------------
+   Tema claro
+   Un fondo blanco liso deja al vidrio sin nada que mostrar: se usa una base apenas tintada con
+   manchas pastel más saturadas, y el vidrio se marca con borde blanco nítido y sombra del color del tema.
+   --------------------------------------------------------------------------- */
+html.ultra.light .ultra-ambient {
+  background:
+    radial-gradient(32rem 26rem at 12% 10%, rgb(var(--c-primary) / 0.34), transparent 65%),
+    radial-gradient(30rem 26rem at 90% 88%, rgb(var(--c-accent) / 0.3), transparent 65%),
+    radial-gradient(26rem 22rem at 60% 40%, rgb(139 92 246 / 0.26), transparent 65%),
+    radial-gradient(22rem 18rem at 30% 90%, rgb(236 72 153 / 0.14), transparent 65%),
+    linear-gradient(160deg, rgb(234 239 250), rgb(243 240 252) 55%, rgb(236 246 250));
+}
+html.ultra.light .glass-shell {
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.6), 0 8px 30px -14px rgb(15 23 42 / 0.15);
+}
+html.ultra.light .glass-panel {
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 24px 60px -18px rgb(15 23 42 / 0.3) !important;
+}
+html.ultra.light .modal-overlay {
+  background-color: rgb(15 23 42 / 0.22);
 }
