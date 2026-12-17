@@ -146,13 +146,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </AnimatePresence>
         </nav>
 
-        <SidebarCollapseToggle collapsed={compact} onToggle={onToggleCollapsed} />
-
         <SidebarUserCard
           displayName={displayName}
           avatarInitials={avatarInitials}
           userEmail={userEmail}
           compact={compact}
+          collapseToggle={
+            <SidebarCollapseToggle
+              collapsed={compact}
+              onToggle={onToggleCollapsed}
+              className={compact ? 'mb-1' : 'px-1 pb-2'}
+            />
+          }
           isPreferencesActive={activeRoute === 'mis-preferencias'}
           onOpenPreferences={() => {
             onNavigate('mis-preferencias');

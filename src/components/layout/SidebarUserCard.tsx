@@ -8,6 +8,8 @@ interface SidebarUserCardProps {
   userEmail?: string;
   /** Menú contraído: avatar y botones apilados, sin nombre ni email. */
   compact: boolean;
+  /** Flecha para contraer o expandir el menú, arriba del avatar (solo en PC). */
+  collapseToggle?: React.ReactNode;
   isPreferencesActive: boolean;
   onOpenPreferences: () => void;
   onSignOut?: () => void;
@@ -21,6 +23,7 @@ export const SidebarUserCard: React.FC<SidebarUserCardProps> = ({
   avatarInitials,
   userEmail,
   compact,
+  collapseToggle,
   isPreferencesActive,
   onOpenPreferences,
   onSignOut,
@@ -60,6 +63,7 @@ export const SidebarUserCard: React.FC<SidebarUserCardProps> = ({
   if (compact) {
     return (
       <div className="py-3 border-t border-border shrink-0 bg-surface/50 flex flex-col items-center gap-1">
+        {collapseToggle}
         <SidebarTooltip label={userEmail ? `${displayName} · ${userEmail}` : displayName} enabled>
           <div className="mb-1">{avatar}</div>
         </SidebarTooltip>
@@ -71,6 +75,7 @@ export const SidebarUserCard: React.FC<SidebarUserCardProps> = ({
 
   return (
     <div className="p-3 border-t border-border shrink-0 bg-surface/50">
+      {collapseToggle}
       <div className="flex items-center justify-between gap-1 p-2 rounded-lg bg-surface-2/60 border border-border/60">
         <div className="flex items-center gap-2.5 min-w-0">
           {avatar}
