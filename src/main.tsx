@@ -7,6 +7,7 @@ import { applyLiteMode } from './lib/liteMode';
 import { installClickSounds } from './lib/sounds/clickSounds';
 import { initErrorReporting } from './lib/monitoring/errorReporting';
 import './index.css';
+import './styles/ultraGlass.css';
 
 // Se aplica antes de renderizar para que no parpadee el tema equivocado.
 applyTheme(getInitialTheme());

@@ -36,11 +36,11 @@ export const ModalFrame: React.FC<ModalFrameProps> = ({ ariaLabel, onBackdropCli
     animate="visible"
     exit="exit"
   >
-    <m.div variants={overlayVariants} className="fixed inset-0 bg-black/80 backdrop-blur-sm" onClick={onBackdropClick} />
+    <m.div variants={overlayVariants} className="modal-overlay fixed inset-0 bg-black/80 backdrop-blur-sm" onClick={onBackdropClick} />
     <m.div
       variants={ultra ? ultraModalPanelVariants : modalPanelVariants}
       className={cn(
-        'relative w-full max-w-md bg-surface border border-border rounded-2xl shadow-2xl shadow-black/90 z-10 overflow-hidden',
+        'glass-panel relative w-full max-w-md bg-surface border border-border rounded-2xl shadow-2xl shadow-black/90 z-10 overflow-hidden',
         // Nunca más alta que la pantalla: lo que sobra se desplaza por dentro y el encabezado y el pie quedan a la vista
         'flex flex-col max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-2rem)]',
         '[&>form]:min-h-0 [&>form]:flex-1 [&>form]:overflow-y-auto',

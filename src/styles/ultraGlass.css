@@ -1,0 +1,106 @@
+/* ---------------------------------------------------------------------------
+   Modo ultra: vidrio esmerilado (glassmorphism)
+   Solo actúa con la clase `ultra` en <html> (lib/liteMode.ts); en los otros modos no cambia nada.
+
+   - Detrás de todo hay un fondo ambiental fijo (manchas de color del tema y una trama de puntos):
+     sin algo detrás, el vidrio no se nota. Es estático: no gasta nada mientras se usa la app.
+   - El desenfoque (lo costoso) va solo en superficies de primer nivel: menú, encabezado, tarjetas
+     de la pantalla, ventanas y avisos. Lo que está dentro de una tarjeta no se vuelve a desenfocar.
+   --------------------------------------------------------------------------- */
+
+html.ultra {
+  --glass-fill: rgb(var(--c-surface) / 0.36);
+  --glass-fill-strong: rgb(var(--c-surface) / 0.6);
+  --glass-nested: rgb(255 255 255 / 0.03);
+  --glass-edge: rgb(255 255 255 / 0.11);
+  --glass-highlight: rgb(255 255 255 / 0.12);
+  --glass-sheen: linear-gradient(135deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0) 45%);
+  --glass-shadow: 0 10px 40px -12px rgb(0 0 0 / 0.55);
+  --glass-blur: blur(18px) saturate(160%);
+  --glass-blur-strong: blur(28px) saturate(170%);
+  --ambient-dots: rgb(255 255 255 / 0.045);
+  --ambient-strength: 1;
+}
+html.ultra.light {
+  --glass-fill: rgb(255 255 255 / 0.5);
+  --glass-fill-strong: rgb(255 255 255 / 0.72);
+  --glass-nested: rgb(255 255 255 / 0.35);
+  --glass-edge: rgb(255 255 255 / 0.7);
+  --glass-highlight: rgb(255 255 255 / 0.9);
+  --glass-sheen: linear-gradient(135deg, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0) 50%);
+  --glass-shadow: 0 10px 40px -14px rgb(30 41 59 / 0.22);
+  --ambient-dots: rgb(15 23 42 / 0.05);
+  --ambient-strength: 0.6;
+}
+
+/* Fondo ambiental: un solo elemento fijo, sin filtros ni animación */
+.ultra-ambient {
+  display: none;
+}
+html.ultra .ultra-ambient {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--ambient-strength);
+  background:
+    radial-gradient(34rem 28rem at 14% 12%, rgb(var(--c-primary) / 0.55), transparent 65%),
+    radial-gradient(32rem 28rem at 88% 86%, rgb(var(--c-accent) / 0.42), transparent 65%),
+    radial-gradient(26rem 22rem at 58% 42%, rgb(139 92 246 / 0.36), transparent 65%),
+    radial-gradient(22rem 18rem at 32% 92%, rgb(16 185 129 / 0.22), transparent 65%);
+}
+html.ultra .ultra-ambient::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--ambient-dots) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at 50% 40%, black 30%, transparent 80%);
+}
+/* El contenedor de la app deja ver el fondo ambiental */
+html.ultra .app-shell {
+  background-color: transparent;
+}
+
+/* Menú lateral y encabezado */
+html.ultra .glass-shell {
+  background-color: var(--glass-fill);
+  background-image: var(--glass-sheen);
+  -webkit-backdrop-filter: var(--glass-blur-strong);
+  backdrop-filter: var(--glass-blur-strong);
+  border-color: var(--glass-edge);
+}
+
+/* Tarjetas de primer nivel de cada pantalla */
+html.ultra main .bg-surface:is(.rounded-xl, .rounded-2xl):not(.glass-panel) {
+  background-color: var(--glass-fill);
+  background-image: var(--glass-sheen);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-color: var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
+}
+/* Lo que está dentro de una tarjeta: apenas un velo, sin volver a desenfocar */
+html.ultra main .bg-surface:is(.rounded-xl, .rounded-2xl) :is(.bg-surface, .bg-surface-2) {
+  background-color: var(--glass-nested);
+  background-image: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+/* Ventanas, avisos y paneles flotantes: vidrio más opaco, para que se lea bien lo de atrás */
+/* (!important: una ventana puede estar dentro de una tarjeta en el código y no debe heredar su velo) */
+html.ultra .glass-panel {
+  background-color: var(--glass-fill-strong) !important;
+  background-image: var(--glass-sheen) !important;
+  -webkit-backdrop-filter: var(--glass-blur-strong) !important;
+  backdrop-filter: var(--glass-blur-strong) !important;
+  border-color: var(--glass-edge) !important;
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 24px 60px -16px rgb(0 0 0 / 0.6) !important;
+}
+/* El fondo de las ventanas oscurece menos: se ve la pantalla desenfocada detrás del vidrio */
+html.ultra .modal-overlay {
+  background-color: rgb(0 0 0 / 0.45);
+}

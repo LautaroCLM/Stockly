@@ -73,7 +73,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       <aside
         style={{ bottom: 'var(--statusbar-h)' }}
-        className={`fixed top-0 left-0 z-40 bg-surface border-r border-border flex flex-col overflow-hidden transition-[width,transform] duration-200 ease-out lg:translate-x-0 ${
+        className={`glass-shell fixed top-0 left-0 z-40 bg-surface border-r border-border flex flex-col overflow-hidden transition-[width,transform] duration-200 ease-out lg:translate-x-0 ${
           compact ? 'w-16' : 'w-64'
         } ${isOpenMobile ? 'translate-x-0' : '-translate-x-full'}`}
       >

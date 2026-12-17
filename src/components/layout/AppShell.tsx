@@ -56,7 +56,9 @@ export const AppShell: React.FC<AppShellProps> = ({
   const isFullscreen = useFullscreen();
 
   return (
-    <div className="min-h-screen bg-bg text-text-primary flex" style={{ paddingBottom: 'var(--statusbar-h)' }}>
+    <div className="app-shell min-h-screen bg-bg text-text-primary flex" style={{ paddingBottom: 'var(--statusbar-h)' }}>
+      {/* Fondo ambiental del modo ultra (detrás del vidrio); en los otros modos no se muestra */}
+      <div className="ultra-ambient" aria-hidden />
       {/* Sidebar navigation */}
       <Sidebar
         sections={withCartBadge(sections, cartItemsCount)}

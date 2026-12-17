@@ -54,7 +54,7 @@ export const Header: React.FC<HeaderProps> = ({
   }, [cartItemsCount]);
 
   return (
-    <header className="h-16 bg-surface/90 backdrop-blur-md border-b border-border sticky top-0 z-30 px-4 lg:px-6 flex items-center justify-between gap-4">
+    <header className="glass-shell h-16 bg-surface/90 backdrop-blur-md border-b border-border sticky top-0 z-30 px-4 lg:px-6 flex items-center justify-between gap-4">
       {/* Left: Mobile hamburger + Tenant Context */}
       <div className="flex items-center gap-3">
         <button

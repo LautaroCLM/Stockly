@@ -40,7 +40,7 @@ export const ToastViewport: React.FC<ToastViewportProps> = ({ toasts, onDismiss,
             initial={{ opacity: 0, y: 12, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 8, scale: 0.98, transition: { duration: 0.14 } }}
             transition={ultra ? ULTRA_ENTER : ENTER}
             onMouseEnter={() => onPause(toast.id)} onMouseLeave={() => !isUndoing && onResume(toast)}
-            className="pointer-events-auto flex items-start gap-3 p-3 pr-2 rounded-xl bg-surface border border-border shadow-2xl shadow-black/60">
+            className="glass-panel pointer-events-auto flex items-start gap-3 p-3 pr-2 rounded-xl bg-surface border border-border shadow-2xl shadow-black/60">
             <Icon size={17} className={`shrink-0 mt-0.5 ${className}`} aria-hidden />
             <div className="flex-1 min-w-0">
               <p className="text-xs font-semibold text-text-primary">{toast.message}</p>
