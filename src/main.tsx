@@ -5,6 +5,7 @@ import { ErrorBoundary } from './components/shared/ErrorBoundary';
 import { applyTheme, getInitialTheme } from './lib/theme';
 import { applyLiteMode } from './lib/liteMode';
 import { installClickSounds } from './lib/sounds/clickSounds';
+import { installBackground } from './lib/background/applyBackground';
 import { initErrorReporting } from './lib/monitoring/errorReporting';
 import './index.css';
 import './styles/ultraGlass.css';
@@ -15,6 +16,8 @@ applyTheme(getInitialTheme());
 applyLiteMode();
 // Sonidos suaves al presionar (solo suenan en modo ultra y con los sonidos encendidos)
 installClickSounds();
+// Fondo con imagen del modo ultra (de fábrica o propio, guardado en este equipo)
+installBackground();
 
 // Alertas de errores (solo en producción y con clave de Sentry)
 initErrorReporting();

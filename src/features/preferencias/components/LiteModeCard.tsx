@@ -1,6 +1,7 @@
 import React, { useSyncExternalStore } from 'react';
 import { Gauge } from 'lucide-react';
 import { UltraSoundsToggle } from './UltraSoundsToggle';
+import { BackgroundPicker } from './BackgroundPicker';
 import {
   isLiteActive, isWeakDevice, readDeviceInfo, readLiteSetting, subscribeToLiteMode, writeLiteSetting, type LiteSetting,
 } from '@/lib/liteMode';
@@ -42,7 +43,12 @@ export const LiteModeCard: React.FC = () => {
             </button>
           ))}
         </div>
-        {setting === 'ultra' && <UltraSoundsToggle />}
+        {setting === 'ultra' && (
+          <>
+            <UltraSoundsToggle />
+            <BackgroundPicker />
+          </>
+        )}
       </div>
     </section>
   );

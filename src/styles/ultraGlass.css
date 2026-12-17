@@ -130,3 +130,21 @@ html.ultra.light .glass-panel {
 html.ultra.light .modal-overlay {
   background-color: rgb(15 23 42 / 0.22);
 }
+
+/* ---------------------------------------------------------------------------
+   Al final del archivo a propósito: con imagen, esto manda sobre el fondo de cada tema.
+   --------------------------------------------------------------------------- */
+/* Fondo con imagen (lib/background): reemplaza las manchas; el velo de encima (--ultra-bg-dim)
+   oscurece la foto (o la aclara en el tema claro) para que el texto sobre el vidrio se siga leyendo */
+html.ultra.has-bg-image .ultra-ambient {
+  opacity: 1;
+  background: var(--ultra-bg-image) center / cover no-repeat, rgb(var(--c-bg));
+}
+html.ultra.has-bg-image .ultra-ambient::after {
+  background-image: none;
+  mask-image: none;
+  background-color: rgb(0 0 0 / var(--ultra-bg-dim, 0.45));
+}
+html.ultra.light.has-bg-image .ultra-ambient::after {
+  background-color: rgb(255 255 255 / var(--ultra-bg-dim, 0.45));
+}
