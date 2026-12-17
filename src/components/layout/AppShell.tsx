@@ -51,11 +51,11 @@ export const AppShell: React.FC<AppShellProps> = ({
   const [isOpenMobile, setIsOpenMobile] = useState(false);
   // En PC el menú se puede minimizar a una isla flotante de íconos (flecha al pie o Ctrl+B)
   const sidebar = useSidebarCollapsed();
-  // En pantalla completa real (F11) se muestra la barra de estado; se reserva su lugar abajo
+  // En pantalla completa real (F11) se muestran la conexión, la fecha y la hora en pastillas al pie
   const isFullscreen = useFullscreen();
 
   return (
-    <div className="app-shell min-h-screen bg-bg text-text-primary flex" style={{ paddingBottom: 'var(--statusbar-h)' }}>
+    <div className="app-shell min-h-screen bg-bg text-text-primary flex">
       {/* Fondo ambiental del modo ultra (detrás del vidrio); en los otros modos no se muestra */}
       <div className="ultra-ambient" aria-hidden />
       {/* Sidebar navigation */}
@@ -98,8 +98,9 @@ export const AppShell: React.FC<AppShellProps> = ({
         <main className="flex-1 p-4 lg:p-6 overflow-y-auto">
           {children}
         </main>
+        {/* Pantalla completa (F11): conexión, fecha y hora en pastillas al pie */}
+        {isFullscreen && <StatusBar />}
       </div>
-      {isFullscreen && <StatusBar />}
     </div>
   );
 };

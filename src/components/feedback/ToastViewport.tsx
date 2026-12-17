@@ -30,7 +30,7 @@ export const ToastViewport: React.FC<ToastViewportProps> = ({ toasts, onDismiss,
 
   return (
   <div aria-live="polite" aria-label="Avisos"
-    className="fixed z-[70] bottom-4 left-4 right-4 sm:left-auto sm:w-96 flex flex-col gap-2 pointer-events-none">
+    className="toast-viewport fixed z-[70] bottom-4 left-4 right-4 sm:left-auto sm:w-96 flex flex-col gap-2 pointer-events-none">
     <AnimatePresence initial={false}>
       {toasts.map((toast) => {
         const { icon: Icon, className } = TONE[toast.tone];

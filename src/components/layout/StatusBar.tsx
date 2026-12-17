@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { AlertTriangle, Loader2, Wifi, WifiOff } from 'lucide-react';
 import { useConnectionStatus } from '@/features/realtime/hooks/useConnectionStatus';
 import type { ConnectionStatus } from '@/features/realtime/connectionStatus';
+import { CHIP } from './headerChip';
 
 const CLOCK_REFRESH_MS = 10_000;
 
@@ -21,7 +22,13 @@ const CONNECTION: Record<ConnectionStatus, { label: string; className: string; i
   offline: { label: 'Sin conexión', className: 'text-danger', icon: <WifiOff size={14} /> },
 };
 
-/** Barra fina de abajo, solo en pantalla completa: fecha, hora y estado de la conexión (como la barra de Windows). */
+const PILL = `${CHIP} h-9 px-3.5 rounded-full flex items-center gap-1.5 pointer-events-auto`;
+
+/**
+ * Solo en pantalla completa (F11): estado de la conexión abajo a la izquierda y fecha y hora abajo a
+ * la derecha, en pastillas flotantes como las del encabezado. Va al pie de la columna del contenido
+ * (pegada abajo al bajar la página), así no pisa el menú lateral ni la isla.
+ */
 export const StatusBar: React.FC = () => {
   const [now, setNow] = useState(() => new Date());
   const status = useConnectionStatus();
@@ -34,9 +41,9 @@ export const StatusBar: React.FC = () => {
 
   return (
     <div role="status" aria-label="Barra de estado"
-      className="fixed bottom-0 inset-x-0 z-30 h-7 px-4 flex items-center justify-between gap-4 bg-surface border-t border-border text-small text-text-secondary select-none">
-      <span className={`flex items-center gap-1.5 font-medium ${connection.className}`}>{connection.icon}{connection.label}</span>
-      <span className="flex items-center gap-3 tabular-nums">
+      className="sticky bottom-3 z-30 mt-auto px-4 lg:px-6 pb-3 flex items-center justify-between gap-3 text-small select-none pointer-events-none">
+      <span className={`${PILL} font-medium ${connection.className}`}>{connection.icon}{connection.label}</span>
+      <span className={`${PILL} gap-3 tabular-nums text-text-secondary`}>
         <span>{formatStatusDate(now)}</span>
         <time dateTime={now.toISOString()} className="font-semibold text-text-primary">{timeFormat.format(now)}</time>
       </span>

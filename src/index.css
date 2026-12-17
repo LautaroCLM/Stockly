@@ -138,12 +138,10 @@ html.lite [class*='shadow-'] {
   --tw-shadow-colored: 0 0 #0000 !important;
 }
 
-/* Barra de estado (solo en pantalla completa real): alto que se reserva abajo */
-:root {
-  --statusbar-h: 0px;
-}
-html.statusbar-on {
-  --statusbar-h: 1.75rem;
+/* Pantalla completa real (F11): las pastillas de conexión y hora ocupan el pie;
+   los avisos emergentes suben para no taparlas */
+html.statusbar-on .toast-viewport {
+  bottom: 4rem;
 }
 
 @page {

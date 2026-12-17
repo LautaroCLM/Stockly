@@ -11,7 +11,7 @@ const read = () => isFullscreenViewport({
 
 /**
  * ¿Está la app en pantalla completa real (F11)? Mientras lo esté, la raíz de la página lleva la clase
- * `statusbar-on`, que reserva el lugar de la barra de estado (ver index.css).
+ * `statusbar-on`, que sube los avisos emergentes para no tapar las pastillas del pie (ver index.css).
  */
 export function useFullscreen(): boolean {
   const [isFullscreen, setIsFullscreen] = useState(read);

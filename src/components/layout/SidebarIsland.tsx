@@ -27,7 +27,7 @@ export const SidebarIsland: React.FC<SidebarIslandProps> = ({ sections, activeRo
         className="hidden lg:block fixed top-3 left-3 z-40 w-10 h-10 rounded-xl object-contain shadow-lg shadow-primary/25" />
 
       <aside aria-label="Menú"
-        style={{ maxHeight: 'calc(100vh - 6.5rem - var(--statusbar-h))', top: 'calc(50% + 1.75rem - var(--statusbar-h) / 2)' }}
+        style={{ maxHeight: 'calc(100vh - 6.5rem)', top: 'calc(50% + 1.75rem)' }}
         className="sidebar-island glass-shell hidden lg:flex fixed left-3 z-40 -translate-y-1/2 w-14 flex-col rounded-[1.75rem] border border-border bg-surface/90 backdrop-blur-md shadow-xl shadow-black/30">
         <nav ref={scrollRef} aria-label="Módulos" onScroll={update}
           style={{ maskImage: mask, WebkitMaskImage: mask }}
