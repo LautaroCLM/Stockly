@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Company } from '@/types';
 import { ChevronDown, Check, Building2, Store, Plus, KeyRound } from 'lucide-react';
 import { CompanyLogo } from '@/features/logo/components/CompanyLogo';
+import { PILL } from '@/components/layout/headerChip';
 import { useCompanyLogo } from '@/features/logo/hooks/useCompanyLogo';
 import { OnboardingModal } from '@/features/companies/components/OnboardingModal';
 
@@ -36,11 +37,12 @@ export const TenantSwitcher: React.FC<TenantSwitcherProps> = ({
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-surface-2/80 hover:bg-surface-2 border border-border/80 hover:border-border transition-all text-left group focus:outline-none focus:ring-1 focus:ring-primary/40"
+        className={`${PILL} flex items-center gap-2.5 pl-1 pr-1 sm:pr-3 text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50`}
         title="Cambiar empresa activa"
       >
-        <CompanyLogo logo={logo} initials={activeCompany.initials} name={activeCompany.name} className="w-10 h-10" />
-        <div className="flex flex-col min-w-0 pr-1">
+        <CompanyLogo logo={logo} initials={activeCompany.initials} name={activeCompany.name} className="w-8 h-8 !rounded-full" />
+        {/* En el celular queda solo el logo, para que entren todos los botones */}
+        <div className="hidden sm:flex flex-col min-w-0 pr-1">
           <div className="flex items-center gap-1.5">
             <span className="text-xs font-semibold text-text-primary truncate max-w-[170px]">
               {activeCompany.name}
@@ -60,13 +62,13 @@ export const TenantSwitcher: React.FC<TenantSwitcherProps> = ({
               </span>
             )}
           </div>
-          <span className="text-[11px] text-text-muted truncate max-w-[170px]">
+          <span className="text-[10px] leading-tight text-text-muted truncate max-w-[170px]">
             {activeCompany.cuit ? `CUIT ${activeCompany.cuit}` : 'Sin CUIT'}
           </span>
         </div>
         <ChevronDown
           size={14}
-          className={`text-text-muted group-hover:text-text-primary transition-transform duration-200 ${
+          className={`hidden sm:block text-text-muted group-hover:text-text-primary transition-transform duration-200 ${
             isOpen ? 'rotate-180' : ''
           }`}
         />

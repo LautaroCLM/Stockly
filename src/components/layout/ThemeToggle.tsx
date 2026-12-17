@@ -2,6 +2,7 @@ import React from 'react';
 import { AnimatePresence, m } from 'motion/react';
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from '@/lib/useTheme';
+import { CIRCLE } from './headerChip';
 
 export const ThemeToggle: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
@@ -20,7 +21,7 @@ export const ThemeToggle: React.FC = () => {
       onClick={handleClick}
       title={label}
       aria-label={label}
-      className="h-9 w-9 flex items-center justify-center rounded-lg border border-border/80 bg-surface-2 text-text-secondary hover:text-text-primary hover:bg-surface-3 transition-colors focus:outline-none overflow-hidden"
+      className={`${CIRCLE} overflow-hidden`}
     >
       {/* El ícono gira y se achica al salir; el nuevo entra girando desde el otro lado */}
       <AnimatePresence mode="wait" initial={false}>

@@ -11,6 +11,9 @@ import type { Notice } from '@/features/avisos/types';
 import { HeaderSearch } from './HeaderSearch';
 import { ConnectionBadge } from './ConnectionBadge';
 import { ThemeToggle } from './ThemeToggle';
+import { HeaderProfileMenu } from './HeaderProfileMenu';
+import { CIRCLE, PILL } from './headerChip';
+import { useScrolledPast } from './useScrolledPast';
 
 interface HeaderProps {
   companies: Company[];
@@ -20,7 +23,6 @@ interface HeaderProps {
   onSelectCompany: (company: Company) => void;
   onOpenMobileSidebar: () => void;
   onQuickSaleClick: () => void;
-  /** Buscar productos desde el encabezado (abre Inventario filtrado). */
   /** Abre la búsqueda global (Ctrl+K). */
   onOpenSearch: () => void;
   onOpenCart?: () => void;
@@ -29,6 +31,11 @@ interface HeaderProps {
   onNoticeSelect?: (route: RouteId) => void;
   /** Contenido extra junto a la empresa (ej. depósito de esta PC). */
   contextSlot?: React.ReactNode;
+  userName?: string;
+  userEmail?: string;
+  isPreferencesActive: boolean;
+  onOpenPreferences: () => void;
+  onSignOut?: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -44,6 +51,11 @@ export const Header: React.FC<HeaderProps> = ({
   notices = [],
   onNoticeSelect,
   contextSlot,
+  userName,
+  userEmail,
+  isPreferencesActive,
+  onOpenPreferences,
+  onSignOut,
 }) => {
   // El botón del carrito rebota cuando le suman un producto (no al cargar la pantalla)
   const cartButtonRef = useRef<HTMLButtonElement>(null);
@@ -53,58 +65,43 @@ export const Header: React.FC<HeaderProps> = ({
     previousCount.current = cartItemsCount;
   }, [cartItemsCount]);
 
+  const scrolled = useScrolledPast();
+
   return (
-    <header className="glass-shell h-16 bg-surface/90 backdrop-blur-md border-b border-border sticky top-0 z-30 px-4 lg:px-6 flex items-center justify-between gap-4">
-      {/* Left: Mobile hamburger + Tenant Context */}
-      <div className="flex items-center gap-3">
-        <button
-          onClick={onOpenMobileSidebar}
-          className="lg:hidden p-2 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-2 focus:outline-none"
-          aria-label="Abrir menú"
-        >
-          <Menu size={20} />
+    // Sin barra de fondo: cada control flota como pastilla o círculo. Al bajar la página aparece un
+    // esfumado detrás (.header-float en index.css) para que el contenido no se mezcle con los botones.
+    <header data-scrolled={scrolled || undefined}
+      className="header-float sticky top-0 z-30 h-16 px-3 sm:px-4 lg:px-6 flex items-center justify-between gap-2 sm:gap-3">
+      {/* Izquierda: menú (celular), empresa y depósito */}
+      <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+        <button type="button" onClick={onOpenMobileSidebar} className={`${CIRCLE} lg:hidden`} aria-label="Abrir menú">
+          <Menu size={18} />
         </button>
-
-        <div className="hidden xl:flex items-center gap-2 text-xs text-text-muted font-medium">
-          <img
-            src="/stockly.png"
-            alt="Logo de Stockly"
-            className="w-6 h-6 rounded-md object-contain shrink-0"
-          />
-          <span className="text-text-secondary font-semibold hidden sm:inline">Stockly</span>
-          <span className="mx-1 text-border-active hidden sm:inline">/</span>
-        </div>
-
-        <TenantSwitcher
-          companies={companies}
-          activeCompany={activeCompany}
-          onSelectCompany={onSelectCompany}
-        />
+        <TenantSwitcher companies={companies} activeCompany={activeCompany} onSelectCompany={onSelectCompany} />
         {contextSlot}
       </div>
 
-      {/* Middle: búsqueda de productos */}
-      <div className="hidden md:flex items-center flex-1 min-w-0 max-w-md mx-4">
+      {/* Centro: búsqueda global */}
+      <div className="hidden md:flex items-center flex-1 min-w-0 max-w-md mx-2">
         <HeaderSearch onOpen={onOpenSearch} />
       </div>
 
-      {/* Right: Quick actions, cart badge, notifications, status */}
-      <div className="flex items-center gap-2.5">
-        {/* Cart button in header */}
+      {/* Derecha: venta, carrito, tema, avisos, conexión y perfil */}
+      <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <Button variant="primary" size="sm" onClick={onQuickSaleClick}
+          className="hidden xl:inline-flex items-center gap-1.5 h-10 px-4 rounded-full shadow-md shadow-primary/25">
+          <span>Nueva Venta</span>
+        </Button>
+
         {onOpenCart && (
-          <button
-            ref={cartButtonRef}
-            data-cart-target
-            onClick={onOpenCart}
-            className={`flex items-center gap-2 h-9 px-3 rounded-lg border text-xs font-semibold transition-all ${
-              cartItemsCount > 0
-                ? 'bg-primary/15 border-primary/40 text-primary-light hover:bg-primary/25 shadow-sm'
-                : 'bg-surface-2 border-border/80 text-text-secondary hover:text-text-primary hover:bg-surface-3'
-            }`}
-            title="Abrir carrito de venta"
-          >
-            <div className="relative">
-              <ShoppingCart size={15} />
+          // Vacío es un círculo; con productos se estira a pastilla y muestra el total
+          <button ref={cartButtonRef} type="button" data-cart-target onClick={onOpenCart} title="Abrir carrito de venta"
+            aria-label={cartItemsCount > 0 ? `Carrito: ${cartItemsCount} productos` : 'Carrito vacío'}
+            className={cartItemsCount > 0
+              ? `${PILL} flex items-center gap-2 px-3.5 text-xs font-semibold !bg-primary/15 !border-primary/40 text-primary-light`
+              : CIRCLE}>
+            <span className="relative flex">
+              <ShoppingCart size={16} />
               <AnimatePresence initial={false}>
                 {cartItemsCount > 0 && (
                   <m.span key="badge" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }}
@@ -118,29 +115,18 @@ export const Header: React.FC<HeaderProps> = ({
                   </m.span>
                 )}
               </AnimatePresence>
-            </div>
+            </span>
             {cartItemsCount > 0 && (
               <AnimatedCurrency value={cartTotal} className="tabular-nums font-bold text-text-primary hidden xl:inline" />
             )}
           </button>
         )}
 
-        <Button
-          variant="primary"
-          size="sm"
-          onClick={onQuickSaleClick}
-          className="hidden xl:inline-flex items-center gap-1.5 shadow-md shadow-primary/20"
-        >
-          <span>Nueva Venta</span>
-        </Button>
-
-        <div className="h-4 w-[1px] bg-border mx-1 hidden sm:block" />
-
         <ThemeToggle />
-
         <NoticesBell companyId={activeCompany.id} notices={notices} onSelect={(route) => onNoticeSelect?.(route)} />
-
         <ConnectionBadge />
+        <HeaderProfileMenu userName={userName} userEmail={userEmail} isPreferencesActive={isPreferencesActive}
+          onOpenPreferences={onOpenPreferences} onSignOut={onSignOut} />
       </div>
     </header>
   );

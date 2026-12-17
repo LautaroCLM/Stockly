@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, m, useAnimationControls } from 'motion/react';
 import { Bell, CheckCircle2 } from 'lucide-react';
 import { popoverVariants } from '@/lib/motion';
+import { CIRCLE } from '@/components/layout/headerChip';
 import type { RouteId } from '@/types';
 import { canDismiss, fingerprint } from '../dismissals';
 import { useNoticeDismissals } from '../hooks/useNoticeDismissals';
@@ -63,14 +64,14 @@ export const NoticesBell: React.FC<NoticesBellProps> = ({ companyId, notices, on
     <div ref={containerRef} className="relative">
       <button
         type="button"
-        className="relative p-2 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-2 transition-colors"
+        className={`${CIRCLE} relative`}
         title={visible.length > 0 ? `${visible.length} ${visible.length === 1 ? 'aviso' : 'avisos'}` : 'Sin avisos'}
         aria-label={`Avisos: ${visible.length}`}
         aria-haspopup="dialog"
         aria-expanded={isOpen}
         onClick={() => setIsOpen((open) => !open)}
       >
-        <m.span animate={bell} className="block origin-top"><Bell size={18} /></m.span>
+        <m.span animate={bell} className="block origin-top"><Bell size={16} /></m.span>
         <AnimatePresence>
           {visible.length > 0 && (
             <m.span key={visible.length}

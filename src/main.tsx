@@ -9,6 +9,7 @@ import { installBackground } from './lib/background/applyBackground';
 import { initErrorReporting } from './lib/monitoring/errorReporting';
 import './index.css';
 import './styles/ultraGlass.css';
+import './styles/headerFloat.css';
 
 // Se aplica antes de renderizar para que no parpadee el tema equivocado.
 applyTheme(getInitialTheme());

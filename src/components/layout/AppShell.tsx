@@ -18,7 +18,6 @@ interface AppShellProps {
   cartItemsCount?: number;
   cartTotal?: number;
   onOpenCart?: () => void;
-  /** Búsqueda de productos desde el encabezado. */
   /** Abre la búsqueda global (Ctrl+K). */
   onOpenSearch: () => void;
   userName?: string;
@@ -50,7 +49,7 @@ export const AppShell: React.FC<AppShellProps> = ({
   headerContext,
 }) => {
   const [isOpenMobile, setIsOpenMobile] = useState(false);
-  // En PC el menú se puede contraer a solo íconos (flecha encima del perfil o Ctrl+B)
+  // En PC el menú se puede minimizar a una isla flotante de íconos (flecha al pie o Ctrl+B)
   const sidebar = useSidebarCollapsed();
   // En pantalla completa real (F11) se muestra la barra de estado; se reserva su lugar abajo
   const isFullscreen = useFullscreen();
@@ -68,15 +67,12 @@ export const AppShell: React.FC<AppShellProps> = ({
         onCloseMobile={() => setIsOpenMobile(false)}
         collapsed={sidebar.collapsed}
         onToggleCollapsed={sidebar.toggle}
-        userName={userName}
-        userEmail={userEmail}
-        onSignOut={onSignOut}
       />
 
       {/* Main content wrapper */}
       <div
         className={`flex-1 flex flex-col min-w-0 transition-[padding] duration-200 ease-out ${
-          sidebar.collapsed ? 'lg:pl-16' : 'lg:pl-64'
+          sidebar.collapsed ? 'lg:pl-20' : 'lg:pl-64'
         }`}
       >
         <Header
@@ -92,6 +88,11 @@ export const AppShell: React.FC<AppShellProps> = ({
           notices={notices}
           onNoticeSelect={onNavigate}
           contextSlot={headerContext}
+          userName={userName}
+          userEmail={userEmail}
+          isPreferencesActive={activeRoute === 'mis-preferencias'}
+          onOpenPreferences={() => onNavigate('mis-preferencias')}
+          onSignOut={onSignOut}
         />
 
         <main className="flex-1 p-4 lg:p-6 overflow-y-auto">

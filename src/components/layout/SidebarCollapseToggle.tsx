@@ -5,14 +5,13 @@ import { SidebarTooltip } from './SidebarTooltip';
 interface SidebarCollapseToggleProps {
   collapsed: boolean;
   onToggle: () => void;
-  /** Espaciado según dónde se ubique (el bloque del perfil cambia entre contraído y expandido). */
+  /** Alineación según el estado del menú (centrada si está contraído). */
   className?: string;
 }
 
 /**
- * Flecha debajo de la línea gris y encima del perfil que contrae o expande el menú (solo en PC).
- * Queda en el mismo lugar en los dos estados, centrada sobre el avatar del menú contraído;
- * al contraer, la flecha gira para apuntar hacia afuera.
+ * Flecha al pie del menú que lo contrae o expande (solo en PC).
+ * Al contraer, la flecha gira para apuntar hacia afuera.
  */
 export const SidebarCollapseToggle: React.FC<SidebarCollapseToggleProps> = ({ collapsed, onToggle, className = '' }) => {
   const label = collapsed ? 'Expandir menú' : 'Contraer menú';

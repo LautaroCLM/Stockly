@@ -2,6 +2,7 @@ import React from 'react';
 import { Loader2, WifiOff, Zap, AlertTriangle } from 'lucide-react';
 import { useConnectionStatus } from '@/features/realtime/hooks/useConnectionStatus';
 import type { ConnectionStatus } from '@/features/realtime/connectionStatus';
+import { CHIP } from './headerChip';
 
 const STATUS_META: Record<
   ConnectionStatus,
@@ -11,13 +12,13 @@ const STATUS_META: Record<
     label: 'En línea',
     title: 'Conectado: los cambios de otros usuarios aparecen al instante.',
     className: 'text-text-muted',
-    icon: <Zap size={12} className="text-emerald-400" />,
+    icon: <Zap size={14} className="text-emerald-400" />,
   },
   connecting: {
     label: 'Conectando…',
     title: 'Estableciendo la conexión en vivo con el servidor.',
     className: 'text-text-muted',
-    icon: <Loader2 size={12} className="animate-spin text-primary" />,
+    icon: <Loader2 size={14} className="animate-spin text-primary" />,
   },
   degraded: {
     label: 'Sin actualización en vivo',
@@ -33,19 +34,26 @@ const STATUS_META: Record<
   },
 };
 
-/** Indicador del encabezado con el estado real de la conexión. */
+/**
+ * Indicador del encabezado con el estado real de la conexión. Con todo bien es un círculo con el
+ * rayito (el detalle está en el tooltip); si hay un problema se estira a pastilla con el texto.
+ */
 export const ConnectionBadge: React.FC = () => {
   const status = useConnectionStatus();
   const meta = STATUS_META[status];
+  const quiet = status === 'online' || status === 'connecting';
 
   return (
     <div
       role="status"
       title={meta.title}
-      className={`flex items-center gap-2 px-2.5 py-1 rounded-full bg-surface-2/60 border border-border/60 text-[11px] ${meta.className}`}
+      aria-label={meta.label}
+      className={`${CHIP} h-10 rounded-full flex items-center justify-center gap-2 text-[11px] shrink-0 ${
+        quiet ? 'w-10' : 'px-3.5'
+      } ${meta.className}`}
     >
       {meta.icon}
-      <span className={status === 'online' || status === 'connecting' ? 'hidden xl:inline' : ''}>{meta.label}</span>
+      {!quiet && <span>{meta.label}</span>}
     </div>
   );
 };
