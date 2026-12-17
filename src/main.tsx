@@ -11,6 +11,7 @@ import { initErrorReporting } from './lib/monitoring/errorReporting';
 import './index.css';
 import './styles/ultraGlass.css';
 import './styles/headerFloat.css';
+import './styles/ticketPrint.css';
 
 // Se aplica antes de renderizar para que no parpadee el tema equivocado.
 applyTheme(getInitialTheme());

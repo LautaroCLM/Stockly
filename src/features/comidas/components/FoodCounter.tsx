@@ -91,7 +91,8 @@ export const FoodCounter: React.FC<Props> = ({ company, catalog, customers, canC
       {printing.stage === 'kitchen' && printing.lastOrder && (
         <KitchenPrint key={printing.lastOrder.saleId + printing.lastOrder.createdAt} order={printing.lastOrder} onDone={printing.kitchenDone} />
       )}
-      <ReceiptModal isOpen={printing.stage === 'receipt' && printing.sale !== null} sale={printing.sale} company={company}
+      {/* Solo se llega acá después de cobrar: el ticket siempre sale "impreso" */}
+      <ReceiptModal isOpen={printing.stage === 'receipt' && printing.sale !== null} sale={printing.sale} company={company} fresh
         onClose={printing.closeReceipt} />
     </>
   );

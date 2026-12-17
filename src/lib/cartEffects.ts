@@ -1,10 +1,10 @@
 /**
- * Efectos al agregar al carrito (vuelo hasta el carrito y sonido). Son una comodidad de cada equipo:
+ * Efectos de la venta (vuelo hasta el carrito, sonido y ticket que sale impreso). Son una comodidad de cada equipo:
  * se guardan en el navegador y, si no se puede guardar o leer, quedan los valores por defecto.
  */
-export type CartEffect = 'fly' | 'sound';
+export type CartEffect = 'fly' | 'sound' | 'ticket';
 
-const DEFAULTS: Record<CartEffect, boolean> = { fly: true, sound: true };
+const DEFAULTS: Record<CartEffect, boolean> = { fly: true, sound: true, ticket: true };
 const storageKey = (effect: CartEffect) => `stockly_cart_effect_${effect}`;
 
 export function readCartEffect(effect: CartEffect): boolean {

@@ -1,0 +1,46 @@
+/*
+ * Ticket que sale impreso (features/inventario/components/PrintedTicket.tsx): el comprobante baja
+ * desde una ranura en cuatro tirones, como el papel de una impresora térmica.
+ */
+.ticket-slot {
+  position: relative;
+  z-index: 1;
+  height: 0.7rem;
+  margin: 0 -0.25rem -0.35rem;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0.85), rgb(20 20 24 / 0.7));
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.7), 0 1px 0 rgb(255 255 255 / 0.08);
+}
+.ticket-feed-clip {
+  overflow: hidden;
+}
+.ticket-feed {
+  animation: ticket-feed 1050ms 180ms both;
+  animation-timing-function: cubic-bezier(0.25, 0.8, 0.35, 1);
+}
+/* Cada tramo avanza y se detiene un instante (el ease vale por tramo) */
+@keyframes ticket-feed {
+  0% { transform: translateY(-100%); }
+  14% { transform: translateY(-76%); }
+  24% { transform: translateY(-76%); }
+  38% { transform: translateY(-52%); }
+  48% { transform: translateY(-52%); }
+  62% { transform: translateY(-28%); }
+  72% { transform: translateY(-28%); }
+  88% { transform: translateY(-3%); }
+  100% { transform: translateY(0); }
+}
+
+@media print {
+  .ticket-feed {
+    animation: none !important;
+    transform: none !important;
+  }
+  .ticket-feed-clip {
+    overflow: visible;
+  }
+  /* El papel sale siempre igual, sin importar el "Tamaño de la interfaz" de este equipo */
+  html {
+    font-size: 100% !important;
+  }
+}

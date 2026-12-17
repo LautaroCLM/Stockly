@@ -28,6 +28,12 @@ export function useSaleFlow({ companyId, cart, products, customers, reloadProduc
   const invoicing = useCheckoutInvoicing(companyId, canInvoice);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [receiptSale, setReceiptSale] = useState<Sale | null>(null);
+  // El comprobante de una venta recién cobrada sale "impreso"; el que se reabre desde el historial, no
+  const [receiptFresh, setReceiptFresh] = useState(false);
+  const viewReceipt = useCallback((sale: Sale | null) => {
+    setReceiptFresh(false);
+    setReceiptSale(sale);
+  }, []);
 
   const closeReceiptAndReload = useCallback(() => {
     setReceiptSale(null);
@@ -38,7 +44,10 @@ export function useSaleFlow({ companyId, cart, products, customers, reloadProduc
     setIsCartOpen(false);
     // Con "Facturar" marcado se abre la factura (que se emite sola) en lugar del ticket
     if (sale && invoicing.takeSale(sale)) setReceiptSale(null);
-    else setReceiptSale(sale);
+    else {
+      setReceiptFresh(true);
+      setReceiptSale(sale);
+    }
     if (sale) notifySale(sale);
   }, [notifySale, invoicing]);
 
@@ -58,5 +67,5 @@ export function useSaleFlow({ companyId, cart, products, customers, reloadProduc
     [cart.items]
   );
 
-  return { isCartOpen, openCart, closeCart, receiptSale, setReceiptSale, checkout, pricing, sellers, invoicing, getItemQuantityInCart };
+  return { isCartOpen, openCart, closeCart, receiptSale, receiptFresh, setReceiptSale, viewReceipt, checkout, pricing, sellers, invoicing, getItemQuantityInCart };
 }

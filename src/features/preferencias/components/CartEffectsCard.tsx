@@ -1,16 +1,17 @@
 import React, { useState } from 'react';
-import { Sparkles, Volume2 } from 'lucide-react';
+import { Receipt, Sparkles, Volume2 } from 'lucide-react';
 import { Switch } from '@/components/ui/Switch';
 import { readCartEffect, writeCartEffect, type CartEffect } from '@/lib/cartEffects';
 
 const OPTIONS: { effect: CartEffect; label: string; help: string; Icon: typeof Sparkles }[] = [
   { effect: 'fly', label: 'Animación al agregar al carrito', help: 'Una chispa viaja hasta el carrito cuando sumás un producto.', Icon: Sparkles },
   { effect: 'sound', label: 'Sonido al agregar al carrito', help: 'Un toque suave y corto. Se puede apagar si trabajás con mucho volumen de ventas.', Icon: Volume2 },
+  { effect: 'ticket', label: 'Ticket que sale impreso', help: 'Al terminar una venta, el comprobante sale de a poco como de una impresora (con el sonido activado, suena).', Icon: Receipt },
 ];
 
 /** Efectos de la venta de este equipo (se guardan en el navegador, no en la cuenta). */
 export const CartEffectsCard: React.FC = () => {
-  const [values, setValues] = useState<Record<CartEffect, boolean>>(() => ({ fly: readCartEffect('fly'), sound: readCartEffect('sound') }));
+  const [values, setValues] = useState<Record<CartEffect, boolean>>(() => ({ fly: readCartEffect('fly'), sound: readCartEffect('sound'), ticket: readCartEffect('ticket') }));
   const change = (effect: CartEffect, enabled: boolean) => {
     writeCartEffect(effect, enabled);
     setValues((v) => ({ ...v, [effect]: enabled }));

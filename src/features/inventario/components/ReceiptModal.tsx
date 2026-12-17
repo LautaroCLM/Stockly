@@ -4,6 +4,7 @@ import { Sale } from '../types';
 import { Company } from '@/types';
 import { Button } from '@/components/ui/Button';
 import { ReceiptTicket } from './ReceiptTicket';
+import { PrintedTicket } from './PrintedTicket';
 import { WhatsAppShare } from './WhatsAppShare';
 import { useCompanyLogo } from '@/features/logo/hooks/useCompanyLogo';
 import { useDocumentSettings } from '@/features/documentos/hooks/useDocumentSettings';
@@ -22,6 +23,8 @@ interface ReceiptModalProps {
   company: Company;
   /** Celular del cliente de la venta (para completar el envío por WhatsApp). */
   customerPhone?: string | null;
+  /** Venta recién hecha: el ticket sale como impreso (si el efecto está activo en este equipo). */
+  fresh?: boolean;
   onClose: () => void;
 }
 
@@ -37,6 +40,7 @@ const ReceiptModalBody: React.FC<ReceiptModalBodyProps> = ({
   settings,
   logo,
   customerPhone,
+  fresh = false,
   onClose,
 }) => {
   // Handle escape key
@@ -86,7 +90,9 @@ const ReceiptModalBody: React.FC<ReceiptModalBodyProps> = ({
 
         {/* Printable Ticket Content Container (80mm Thermal simulator) */}
         <div className="min-h-0 flex-1 overflow-y-auto p-6 print:max-h-none print:overflow-visible">
-          <ReceiptTicket sale={sale} company={company} settings={settings} logo={logo} />
+          <PrintedTicket fresh={fresh}>
+            <ReceiptTicket sale={sale} company={company} settings={settings} logo={logo} />
+          </PrintedTicket>
         </div>
 
         <WhatsAppShare key={sale.id} sale={sale} companyName={company.name} defaultPhone={customerPhone} />

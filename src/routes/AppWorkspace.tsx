@@ -98,7 +98,7 @@ export const AppWorkspace: React.FC<AppWorkspaceProps> = ({
     isAdmin: isMasterAdmin,
     canInvoice: atLeast(effectiveLevel(isMasterAdmin, permissions.levels, 'facturacion'), 'operate'),
   });
-  const { checkout, receiptSale, setReceiptSale, getItemQuantityInCart } = sale;
+  const { checkout, receiptSale, receiptFresh, setReceiptSale, viewReceipt, getItemQuantityInCart } = sale;
 
   // Campana del encabezado: stock bajo, deudas viejas, entradas sin salida y caja abierta de un día anterior.
   // Cada fuente se consulta solo si la persona tiene acceso a ese módulo.
@@ -195,7 +195,7 @@ export const AppWorkspace: React.FC<AppWorkspaceProps> = ({
             removeOne: (product) => cart.updateQuantity(product.id, getItemQuantityInCart(product.id) - 1),
             open: sale.openCart,
           }}
-          onViewReceipt={setReceiptSale}
+          onViewReceipt={viewReceipt}
           permittedSections={nav.permitted}
           preferences={preferences}
           menuOrder={menuOrder}
@@ -249,6 +249,7 @@ export const AppWorkspace: React.FC<AppWorkspaceProps> = ({
       <ReceiptModal
         isOpen={receiptSale !== null}
         sale={receiptSale}
+        fresh={receiptFresh}
         company={activeCompany}
         customerPhone={customers.customers.find((c) => c.id === receiptSale?.customerId)?.phone}
         onClose={() => setReceiptSale(null)}
